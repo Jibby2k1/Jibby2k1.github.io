@@ -185,6 +185,13 @@
                 "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct. The [matched evidence report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/PRETRAINED_ENDPOINT_CHOICE.md#both-earlier-passages-visible) shows the paired results and the scope of the two-pass rule.",
                 "Choosing the earlier passage first restored much of the order consistency for both adapters. A separate [TabMWP study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/TABMWP_ARCHIVE_NOISE.md) found that putting a plausible archived table nearest the question reduced KAM from 64.06% to 38.02% and dot from 65.10% to 36.46%. On a 94-question subset at the same input length, a different-topic archive recovered 28.01 points for KAM and 22.70 for dot. Together the studies motivate testing explicit source selection and measuring its end-to-end cost."
               ]
+            },
+            {
+              "heading": "What fits under a 60 ms routing deadline?",
+              "body": [
+                "On 128 fresh MuSiQue questions from the benchmark’s published training split, we timed the model calls and choice on HPG with a fixed set of passages. A question counted as solved only if all four passage placements were correct and each decision took at most 60 ms. Mirrored scoring solved 61.20% for KAM and 61.72% for dot. Live sequential retrieval solved 44.01% and 49.74% under the same deadline. The [live routing study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/OVERNIGHT_ROUTING.md#live-musique-results) reports the latency distribution and the smaller development split separately.",
+                "On 128 fresh TabMWP questions, selecting the current table by its supplied record ID gave 50.78% verified accuracy for KAM and 49.48% for dot. Reading both tables with the archive nearest the question gave 27.86% and 24.48%. The [source-selection study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/OVERNIGHT_ROUTING.md#fresh-tabmwp-results) measures the gain available when the source ID is known."
+              ]
             }
           ],
           "faq": [
