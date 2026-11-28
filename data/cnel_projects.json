@@ -170,6 +170,13 @@
                 { "label": "SmolLM2, KL weight 4", "text": "22.80% untouched, 23.53% KAM, 22.80% dot. The paired KAM–dot difference was +0.73 percentage points." },
                 { "label": "Llama 3, KL weight 0.5", "text": "29.40% untouched, 27.67% KAM, 28.13% dot. The paired KAM–dot difference was −0.47 percentage points." }
               ]
+            },
+            {
+              "heading": "When early stopping lowers GPU time",
+              "body": [
+                "A fixed repetition rule stops a response at token 384 when its recent text repeats heavily. A replay across the 478-item balanced MATH cohort preserved every previously verified answer across the three Llama adapter seeds.",
+                "On a separate measured HPG RTX PRO 6000 profile, the rule shortened three requests for each adapter in the same 48-request panel. At batch size eight, the measured elapsed time decreased by 12.95% for KAM and 24.10% for dot. One KAM batch and two dot batches got shorter because a fixed batch runs until the longest remaining request finishes. The [timing report and figure](https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATH_DECODING_DIAGNOSTICS.md#measured-latency-at-small-batch-widths) show the individual batch lengths and the separate singleton results."
+              ]
             }
           ],
           "faq": [
