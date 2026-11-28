@@ -163,7 +163,8 @@
               "heading": "November 2026 checkpoint · Grading mathematical equivalence",
               "body": [
                 "Our matched HiPerGator comparison reuses three KAM and three dot-attention adapters per frozen backbone. The KL weight was selected on separate development questions and held fixed. The full MATH-500 evaluation used one neutral prompt, greedy generation up to 1,024 tokens, and a shared symbolic equivalence grader that accepts different answer forms.",
-                "Both full-set KAM–dot intervals span zero. In the Llama runs, dot led on integer-answer questions and KAM led on noninteger-answer questions across all three seeds. This subgroup result motivates a held-out replication. The [full report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/FULL_MATH500.md) includes the paired results, token-budget checks, and reproducibility records."
+                "Both full-set KAM–dot intervals span zero. In the Llama runs, dot led on integer-answer questions and KAM led on noninteger-answer questions across all three seeds. This subgroup result motivates a held-out replication. The [full report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/FULL_MATH500.md) includes the paired results, token-budget checks, and reproducibility records.",
+                "A separate study on 512 unused GSM8K questions changed only the grader on the same marked Llama answers. Shared mathematical equivalence gave KAM 87.37% and dot 84.64%. Strict marker grading gave KAM 53.45% and dot 58.92%. The [grading experiment](https://github.com/Jibby2k1/KAM/blob/main/docs/research/GSM8K_FORMAT_EFFECTS.md) separates this shift from the effect of requesting a marker."
               ],
               "breakdown": [
                 { "label": "SmolLM2, KL weight 4", "text": "22.80% untouched, 23.53% KAM, 22.80% dot. The paired KAM–dot difference was +0.73 percentage points." },
