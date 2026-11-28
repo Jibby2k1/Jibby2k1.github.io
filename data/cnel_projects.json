@@ -182,7 +182,8 @@
               "heading": "When evidence order changes the result",
               "body": [
                 "In a HiPerGator study on 168 MuSiQue questions, each Llama adapter saw two plausible earlier passages and two possible endpoints. With the verified earlier passage first, dot led by 11.31 percentage points on independent choices in both endpoint orders. Moving it to the second slot gave KAM an 8.33-point lead with the same evidence.",
-                "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct. The [matched evidence report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/PRETRAINED_ENDPOINT_CHOICE.md#both-earlier-passages-visible) shows the paired results and the scope of the two-pass rule."
+                "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct. The [matched evidence report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/PRETRAINED_ENDPOINT_CHOICE.md#both-earlier-passages-visible) shows the paired results and the scope of the two-pass rule.",
+                "Choosing the earlier passage first restored much of the order consistency for both adapters. A separate [TabMWP study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/TABMWP_ARCHIVE_NOISE.md) found that putting a plausible archived table nearest the question reduced KAM from 64.06% to 38.02% and dot from 65.10% to 36.46%. Together the studies motivate testing explicit source selection and measuring its end-to-end cost."
               ]
             }
           ],
