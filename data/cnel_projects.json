@@ -177,6 +177,13 @@
                 "A fixed repetition rule stops a response at token 384 when its recent text repeats heavily. A replay across the 478-item balanced MATH cohort preserved every previously verified answer across the three Llama adapter seeds.",
                 "On a separate measured HPG RTX PRO 6000 profile, the rule shortened three requests for each adapter in the same 48-request panel. At batch size eight, the measured elapsed time decreased by 12.95% for KAM and 24.10% for dot. One KAM batch and two dot batches got shorter because a fixed batch runs until the longest remaining request finishes. The [timing report and figure](https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATH_DECODING_DIAGNOSTICS.md#measured-latency-at-small-batch-widths) show the individual batch lengths and the separate singleton results."
               ]
+            },
+            {
+              "heading": "When evidence order changes the result",
+              "body": [
+                "In a HiPerGator study on 168 MuSiQue questions, each Llama adapter saw two plausible earlier passages and two possible endpoints. With the verified earlier passage first, dot led by 11.31 percentage points on independent choices in both endpoint orders. Moving it to the second slot gave KAM an 8.33-point lead with the same evidence.",
+                "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct. The [matched evidence report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/PRETRAINED_ENDPOINT_CHOICE.md#both-earlier-passages-visible) shows the paired results and the scope of the two-pass rule."
+              ]
             }
           ],
           "faq": [
