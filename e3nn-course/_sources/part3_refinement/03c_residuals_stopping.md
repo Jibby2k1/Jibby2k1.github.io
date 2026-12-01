@@ -5,7 +5,7 @@
 The full notebook for this lesson is **coming soon**. The learning goals and outline below are fixed; the
 notebook will follow the course template. Section 1 is already here: a short derivation with an animation.
 Until the rest arrives, the residual convention and three stopping rules are in
-[Lesson 03a](03a_fixed_point.md), Sections 6 and 7.
+[Lesson 03a](03a_fixed_point.ipynb), Sections 6 and 7.
 :::
 
 ## What you will learn

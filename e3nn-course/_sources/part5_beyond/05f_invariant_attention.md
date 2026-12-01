@@ -103,6 +103,10 @@ $$
 The bias is how the geometry enters. Without it, a token knows its own distance and angle to the query point but
 not where the other neighbours are relative to it.
 
+```{raw} html
+:file: ../demos/attention_zoom.html
+```
+
 **Step 3: invariant coefficients times polar basis vectors.** After the transformer blocks, a linear head turns
 each token into two numbers $(\alpha_j, \beta_j)$, and the prediction is
 
@@ -130,6 +134,12 @@ any O(3)-equivariant vector function of the vectors $\{\mathbf x_{fj}, \mathbf e
 those vectors with invariant coefficients {cite}`villar2021scalars`. A0 and B share the *form*. The difference
 is what the coefficients may depend on: in A0, $\alpha_j$ and $\beta_j$ depend on neighbour $j$ alone, and in
 B they depend on all $M$ neighbours.
+
+Put together, the three steps give the research model. Here it is layer by layer, at the size used for the results in Section 5:
+
+```{raw} html
+:file: ../demos/b_layers.html
+```
 
 Let us generate six toy suspensions and gather one batch of inputs. As in Lesson 05a, the shielding rule
 will be applied later, to the $M$ neighbours a model sees, so the suspensions themselves are generated
@@ -693,6 +703,12 @@ that B without the pair bias is still exactly equivariant, yet it gives up part 
 expressiveness is not free. Attention compares every pair of neighbours, so its cost per query point grows like
 $M^2$ rather than $M$. [Lesson 06a](../part6_practice/06a_speed.md) returns to this.
 [Lesson 05g](05g_negative_results.md) collects variants that did not work as hoped.
+
+For the record, here is how the research models compare on the DNS case behind the paper. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the two footnotes: the A0 scores come from a tuned A0, and the score without pair bias from a separately tuned model.
+
+```{raw} html
+:file: ../demos/compare.html
+```
 
 ```{code-cell} ipython3
 :tags: [remove-cell]

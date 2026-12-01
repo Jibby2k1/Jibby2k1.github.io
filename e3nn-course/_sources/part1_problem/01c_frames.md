@@ -433,6 +433,10 @@ except AssertionError as err:
     print("caught:", err)
 ```
 
+```{raw} html
+:file: ../demos/rotate_frame.html
+```
+
 A bias vector also cannot follow a mean that changes between snapshots. A measured frame over a region that
 turns with the suspension does both: it is equivariant, and it is recomputed per snapshot.
 

@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part2_a0/02d_e3nn_vs_pytorch';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="States as unknowns: refinement as a fixed-point problem" href="../part3_refinement/03a_fixed_point.html" />
     <link rel="prev" title="Every message lies in span(x, e)" href="02c_span_property.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-first-an-ordinary-linear-layer-on-vector-components">1. Failure first: an ordinary linear layer on vector components</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#o3-linear-on-vectors-is-one-weight-matrix-per-irrep-type">2. <code class="docutils literal notranslate"><span class="pre">o3.Linear</span></code> on vectors is one weight matrix per irrep type</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seeing-the-block-structure">2.1 Seeing the block structure</a></li>
@@ -473,7 +437,7 @@ restates everything it needs and can be read on its own. From the MolSSI e3nn co
 and <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/notebooks/04_nonlinearities_and_gates.html">04, norm activations</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -499,7 +463,7 @@ linear map with 72 weights and a bias. It mixes x into y and has a preferred dir
 catches it:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">dense</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
 <span class="n">dense_fn</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">dense</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
@@ -511,11 +475,12 @@ catches it:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  nn.Linear on flattened components: max error 2.0e+00 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: nn.Linear on flattened components: equivariance error 1.993e+00 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>What constrains a linear layer so that it <em>does</em> pass this check? That is the next section.</p>
 </section>
@@ -540,7 +505,7 @@ fixed direction.</p>
 formula.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">lin</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="s2">"2x1o"</span><span class="p">,</span> <span class="s2">"4x1o"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">lin</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"instructions:"</span><span class="p">,</span> <span class="n">lin</span><span class="o">.</span><span class="n">instructions</span><span class="p">)</span>
@@ -557,13 +522,14 @@ formula.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Linear(2x1o -&gt; 4x1o | 8 weights)
 instructions: [Instruction(i_in=0, i_out=0, path_shape=(2, 4), path_weight=0.7071067811865476)]
 PASS  o3.Linear == C_in^-1/2 * sum_u W_uw v_u: max error 8.9e-16 (tol 1e-12)
 path weight 0.7071067811865476 = 1/sqrt(C_in) = 0.7071067811865475
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The printed path weight is <span class="math notranslate nohighlight">\(1/\sqrt 2\)</span> for <span class="math notranslate nohighlight">\(C_{\rm in}=2\)</span>. There are <span class="math notranslate nohighlight">\(C_{\rm in} C_{\rm out}=8\)</span> weights, not
 <span class="math notranslate nohighlight">\(6\times 12 = 72\)</span> as a general linear map on the 6 numbers would have.</p>
@@ -573,7 +539,7 @@ path weight 0.7071067811865476 = 1/sqrt(C_in) = 0.7071067811865475
 and vectors (<code class="docutils literal notranslate"><span class="pre">2x0e+2x1o</span> <span class="pre">-&gt;</span> <span class="pre">3x0e+3x1o</span></code>) so that every kind of block appears.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">mixed</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="s2">"2x0e+2x1o"</span><span class="p">,</span> <span class="s2">"3x0e+3x1o"</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">D</span> <span class="o">=</span> <span class="n">mixed</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">mixed</span><span class="o">.</span><span class="n">irreps_in</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>   <span class="c1"># (out dim, in dim) = (12, 8)</span>
@@ -594,13 +560,14 @@ and vectors (<code class="docutils literal notranslate"><span class="pre">2x0e+2
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  scalar block == W_s^T: max error 1.1e-16 (tol 1e-12)
 PASS  vector block == kron(W_v^T, I_3): max error 2.2e-16 (tol 1e-12)
 PASS  0e &lt;- 1o block is zero: max error 0.0e+00 (tol 1e-12)
 PASS  1o &lt;- 0e block is zero: max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The vector block is a <strong>Kronecker product</strong> <span class="math notranslate nohighlight">\(W^\top\otimes I_3\)</span>. Every <span class="math notranslate nohighlight">\(3\times 3\)</span> sub-block is a multiple of the
 identity, so components are never mixed. That has a useful consequence. e3nn orders the components of an <code class="docutils literal notranslate"><span class="pre">l=1</span></code>
@@ -609,16 +576,17 @@ Cartesian <span class="math notranslate nohighlight">\((x, y, z)\)</span> straig
 reflections included:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">lin</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">lin</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
                    <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"o3.Linear 2x1o-&gt;4x1o"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  o3.Linear 2x1o-&gt;4x1o: max error 2.8e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Here is the <code class="docutils literal notranslate"><span class="pre">o3.Linear</span></code> matrix next to the <code class="docutils literal notranslate"><span class="pre">nn.Linear</span></code> one from Section 1 and the mixed layer above:</p>
 <div class="cell tag_hide-input docutils container">
@@ -628,7 +596,7 @@ reflections included:</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">D_lin</span> <span class="o">=</span> <span class="n">lin</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
     <span class="n">D_dense</span> <span class="o">=</span> <span class="n">dense</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width_ratios</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">]))</span>
@@ -654,8 +622,9 @@ reflections included:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/f4e41a82b3b38b0ed56021b6ee3b99a95127e07b3705e7df326d58be68fcade1.png" src="../_images/f4e41a82b3b38b0ed56021b6ee3b99a95127e07b3705e7df326d58be68fcade1.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/f4e41a82b3b38b0ed56021b6ee3b99a95127e07b3705e7df326d58be68fcade1.png" src="../_images/f4e41a82b3b38b0ed56021b6ee3b99a95127e07b3705e7df326d58be68fcade1.png"/>
+</div></div>
 </div>
 <p>Cells that are <strong>exactly zero</strong> are left blank (see-through) and marked with a small dot; every coloured cell,
 even a gray-looking one, holds a nonzero number. On the left, every <span class="math notranslate nohighlight">\(3\times 3\)</span> tile is a scaled identity: only its
@@ -681,7 +650,7 @@ for any scalar function of the length (MolSSI
 argument).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">C</span> <span class="o">=</span> <span class="mi">4</span>
 <span class="n">na</span> <span class="o">=</span> <span class="n">enn</span><span class="o">.</span><span class="n">NormActivation</span><span class="p">(</span><span class="n">o3</span><span class="o">.</span><span class="n">Irreps</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">C</span><span class="si">}</span><span class="s2">x1o"</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
@@ -703,11 +672,12 @@ argument).</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  NormActivation == tanh(|v|+b) v/|v|: max error 1.1e-16 (tol 1e-12)
 PASS  NormActivation: max error 5.6e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -716,7 +686,7 @@ PASS  NormActivation: max error 5.6e-16 (tol 1e-12)  [5 random g in O(3), det = 
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]):</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="n">b</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"bias b = </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -732,8 +702,9 @@ PASS  NormActivation: max error 5.6e-16 (tol 1e-12)  [5 random g in O(3), det = 
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/d9716bbe447d9ab4ddedda350e121324f488a94c83b1e0e6858307e36d90f206.png" src="../_images/d9716bbe447d9ab4ddedda350e121324f488a94c83b1e0e6858307e36d90f206.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/d9716bbe447d9ab4ddedda350e121324f488a94c83b1e0e6858307e36d90f206.png" src="../_images/d9716bbe447d9ab4ddedda350e121324f488a94c83b1e0e6858307e36d90f206.png"/>
+</div></div>
 </div>
 <p>A negative output length means the vector flips direction. That is still equivariant, because the flip depends only
 on an invariant. Note the other end of the curve too: with a positive bias, an input of nearly zero length still
@@ -749,7 +720,7 @@ coefficient is <span class="math notranslate nohighlight">\(1/\sqrt3\)</span> ti
 module then multiplies by a path weight of <span class="math notranslate nohighlight">\(\sqrt{3}\)</span> (component normalisation), so the result is just <span class="math notranslate nohighlight">\(y_u v_u\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cg</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">wigner_3j</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>                     <span class="c1"># (3, 3) Clebsch-Gordan block for 0 x 1 -&gt; 1</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cg</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">wigner_3j</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>                     <span class="c1"># (3, 3) Clebsch-Gordan block for 0 x 1 -&gt; 1</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"wigner_3j(0, 1, 1):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">cg</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">cg_err</span> <span class="o">=</span> <span class="p">(</span><span class="n">cg</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="s2">"CG coefficient == I / sqrt(3)"</span><span class="p">,</span> <span class="n">cg_err</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">),</span> <span class="s2">"| Frobenius norm:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cg</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -766,6 +737,7 @@ module then multiplies by a path weight of <span class="math notranslate nohighl
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>wigner_3j(0, 1, 1):
  [[0.5774 0.     0.    ]
  [0.     0.5774 0.    ]
@@ -775,7 +747,7 @@ ElementwiseTensorProduct(6x0e x 6x1o -&gt; 6x1o | 6 paths | 0 weights) | path we
 PASS  ElementwiseTensorProduct(y, v) == y_u * v_u: max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The plain-PyTorch code can therefore write <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">*</span> <span class="pre">v</span></code> and never mention <span class="math notranslate nohighlight">\(\sqrt 3\)</span>.</p>
 </section>
@@ -787,7 +759,7 @@ PASS  ElementwiseTensorProduct(y, v) == y_u * v_u: max error 0.0e+00 (tol 1e-12)
 so the weights of one can be copied into the other.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">3</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">3</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">m_e3nn</span> <span class="o">=</span> <span class="n">MiniA0E3nn</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>                           <span class="c1"># make the norm-activation biases nonzero so they are tested too</span>
@@ -803,6 +775,7 @@ so the weights of one can be copied into the other.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>parameter                              shape
 lyr_list1.0.weight                   (16, 3)
 lyr_list1.0.bias                       (16,)
@@ -819,12 +792,12 @@ lyr_list2.2.non_lin.biases             (16,)
 final_lin_vec.weight                   (16,)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Real inputs come from a toy snapshot (Part I). We use 400 query points with <span class="math notranslate nohighlight">\(M=16\)</span> neighbours each.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snap</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snap</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">ds</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_dataset</span><span class="p">([</span><span class="n">snap</span><span class="p">],</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"exterior"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"base"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"scalars"</span><span class="p">,</span> <span class="s2">"e_j"</span><span class="p">,</span> <span class="s2">"x_fj"</span><span class="p">),</span> <span class="n">args</span><span class="p">)})</span>
@@ -832,10 +805,11 @@ final_lin_vec.weight                   (16,)
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'scalars': (400, 16, 3), 'e_j': (400, 16, 3), 'x_fj': (400, 16, 3)}
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <section id="failure-first-a-component-wise-bias">
 <h3>4.1 Failure first: a component-wise bias<a class="headerlink" href="#failure-first-a-component-wise-bias" title="Link to this heading">#</a></h3>
@@ -845,7 +819,7 @@ not from a slip in re-writing the forward pass, we first run the re-written mode
 check that it reproduces <code class="docutils literal notranslate"><span class="pre">MiniA0</span></code> exactly:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">outputs_with_component_bias</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">comp_bias</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">outputs_with_component_bias</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">comp_bias</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""MiniA0's forward pass (summed over neighbours) with a per-component bias added after the first linear layer."""</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">m_plain</span><span class="o">.</span><span class="n">scalar_branch</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
     <span class="n">B</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
@@ -877,12 +851,13 @@ check that it reproduces <code class="docutils literal notranslate"><span class=
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  re-written forward, zero bias == MiniA0 (relative): max error 0.0e+00 (tol 1e-12)
 FAIL  A0 + component-wise vector bias: max error 6.5e-01 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: A0 + component-wise vector bias: equivariance error 6.470e-01 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The bias is a fixed vector per channel. It does not rotate with the inputs, so the outputs of a rotated
 configuration are no longer the rotated outputs. The zero-bias line above shows that the rest of the re-written
@@ -893,7 +868,7 @@ code is right, so the bias alone is to blame.</p>
 <p>Without the bias, the e3nn model and the plain one should compute the same thing, message by message. They do:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">msg_e3nn</span><span class="p">,</span> <span class="n">msg_plain</span> <span class="o">=</span> <span class="n">m_e3nn</span><span class="o">.</span><span class="n">messages</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">),</span> <span class="n">m_plain</span><span class="o">.</span><span class="n">messages</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
     <span class="n">out_e3nn</span><span class="p">,</span> <span class="n">out_plain</span> <span class="o">=</span> <span class="n">m_e3nn</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">),</span> <span class="n">m_plain</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
 <span class="n">scale</span> <span class="o">=</span> <span class="n">msg_e3nn</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
@@ -906,32 +881,34 @@ code is right, so the bias alone is to blame.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  messages: e3nn vs plain (relative): max error 1.6e-15 (tol 1e-12)  [6400 messages]
 PASS  outputs:  e3nn vs plain (relative): max error 4.4e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Both are exactly O(3)-equivariant, reflections included:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="n">m_e3nn</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kinds</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MiniA0E3nn"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="n">m_e3nn</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kinds</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MiniA0E3nn"</span><span class="p">)</span>
 <span class="n">check_equivariance</span><span class="p">(</span><span class="n">m_plain</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kinds</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MiniA0 (copied weights)"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  MiniA0E3nn: max error 1.4e-15 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  MiniA0 (copied weights): max error 1.0e-15 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The construction order of the two classes is also identical. So building both from the same seed already gives the
 same weights, with no copying:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span> <span class="n">a</span> <span class="o">=</span> <span class="n">MiniA0E3nn</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span> <span class="n">a</span> <span class="o">=</span> <span class="n">MiniA0E3nn</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">MiniA0</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">err</span> <span class="o">=</span> <span class="p">((</span><span class="n">a</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span> <span class="o">-</span> <span class="n">b</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">))</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">a</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
@@ -941,10 +918,11 @@ same weights, with no copying:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  same seed, no copy: e3nn vs plain: max error 6.3e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -953,7 +931,7 @@ same weights, with no copying:</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">msg_e3nn</span> <span class="o">-</span> <span class="n">msg_plain</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">/</span> <span class="n">scale</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">msg_e3nn</span> <span class="o">-</span> <span class="n">msg_plain</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">/</span> <span class="n">scale</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
 <span class="n">nz</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">nz</span><span class="o">.</span><span class="n">numpy</span><span class="p">()),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
@@ -968,8 +946,9 @@ same weights, with no copying:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/aa185450f5c59ff19da48b300a8338ae08fbb66d832ebb339944c77eecf47bd8.png" src="../_images/aa185450f5c59ff19da48b300a8338ae08fbb66d832ebb339944c77eecf47bd8.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/aa185450f5c59ff19da48b300a8338ae08fbb66d832ebb339944c77eecf47bd8.png" src="../_images/aa185450f5c59ff19da48b300a8338ae08fbb66d832ebb339944c77eecf47bd8.png"/>
+</div></div>
 </div>
 <p>The remaining differences sit at the level of float64 rounding. They come from summing the same numbers in a
 different order.</p>
@@ -987,7 +966,7 @@ is no reshaping and no interleaving.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Cdemo</span> <span class="o">=</span> <span class="mi">4</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Cdemo</span> <span class="o">=</span> <span class="mi">4</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">comp</span><span class="p">,</span> <span class="n">chan</span> <span class="ow">in</span> <span class="p">[</span>
     <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"e3nn layout: one row of 3C numbers, channel-major"</span><span class="p">,</span> <span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">Cdemo</span><span class="p">)],</span>
@@ -1008,15 +987,16 @@ is no reshaping and no interleaving.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/4829e95081f0e49ed1740ff2344727c47ecd374872e928ae4959c7de41810be0.png" src="../_images/4829e95081f0e49ed1740ff2344727c47ecd374872e928ae4959c7de41810be0.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/4829e95081f0e49ed1740ff2344727c47ecd374872e928ae4959c7de41810be0.png" src="../_images/4829e95081f0e49ed1740ff2344727c47ecd374872e928ae4959c7de41810be0.png"/>
+</div></div>
 </div>
 <p>The two layouts hold the same numbers. We check that layer by layer, giving both codes <strong>the same input</strong> at
 every layer (the e3nn activations, re-laid out for the plain code), so that each check tests one layer and nothing
 accumulates:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">to_plain</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>            <span class="c1"># e3nn (B, M, 3C) channel-major -&gt; plain (3, B*M, C) component-major</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">to_plain</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>            <span class="c1"># e3nn (B, M, 3C) channel-major -&gt; plain (3, B*M, C) component-major</span>
     <span class="k">return</span> <span class="n">v</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">B</span> <span class="o">*</span> <span class="n">M</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">to_e3nn</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>             <span class="c1"># plain (3, B*M, C) -&gt; e3nn (B, M, 3C)</span>
@@ -1041,6 +1021,7 @@ accumulates:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  input: plain layout round trip: max error 0.0e+00 (tol 1e-12)
 PASS  layer 1 linear   (3, rows, C) == e3nn: max error 1.8e-15 (tol 1e-12)
 PASS  layer 1 + norm activation      == e3nn: max error 1.4e-15 (tol 1e-12)
@@ -1051,7 +1032,7 @@ PASS  layer 3 + norm activation      == e3nn: max error 2.8e-15 (tol 1e-12)
 max output length over all channels: 0.995 (&lt; 1)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Every layer agrees to round-off. One caution if you ever compare the two stacks end to end instead: the activation
 divides by <span class="math notranslate nohighlight">\(\lVert v\rVert\)</span> to get the direction, so a vector with a very short pre-activation length amplifies
@@ -1066,7 +1047,7 @@ and batch size, so measure it yourself. The numbers below are printed by this no
 are not research results.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_forward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">reps</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">repeats</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_forward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">reps</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">repeats</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Best of `repeats` timings, each the mean of `reps` calls (the minimum is the least noisy estimate)."""</span>
     <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
         <span class="n">model</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>                       <span class="c1"># one-off warm-up (TorchScript optimisation, memory allocator)</span>
@@ -1096,13 +1077,14 @@ are not research results.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width  16: e3nn    6.12 ms   plain    2.41 ms   ratio 2.54   (2000 points x 16 neighbours, float32, CPU)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width  64: e3nn   40.36 ms   plain   25.25 ms   ratio 1.60   (2000 points x 16 neighbours, float32, CPU)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1111,7 +1093,7 @@ are not research results.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">timings</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xs</span> <span class="o">-</span> <span class="mf">0.18</span><span class="p">,</span> <span class="p">[</span><span class="mf">1e3</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">timings</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span> <span class="mf">0.36</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"e3nn modules"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xs</span> <span class="o">+</span> <span class="mf">0.18</span><span class="p">,</span> <span class="p">[</span><span class="mf">1e3</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">timings</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span> <span class="mf">0.36</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"plain PyTorch"</span><span class="p">)</span>
@@ -1124,8 +1106,9 @@ are not research results.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/be146a8c9d17df7915311169d8dc5a85864e44c14dc3ce46a17739c03e4d9402.png" src="../_images/be146a8c9d17df7915311169d8dc5a85864e44c14dc3ce46a17739c03e4d9402.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/be146a8c9d17df7915311169d8dc5a85864e44c14dc3ce46a17739c03e4d9402.png" src="../_images/be146a8c9d17df7915311169d8dc5a85864e44c14dc3ce46a17739c03e4d9402.png"/>
+</div></div>
 </div>
 <p>Part VI returns to speed, including profiling and GPU kernels.</p>
 </section>
@@ -1173,7 +1156,7 @@ each vector by a function of its own length. This works because every feature is
 <code class="docutils literal notranslate"><span class="pre">2x1o</span> <span class="pre">-&gt;</span> <span class="pre">3x0e</span></code> gives a layer with <strong>no weights at all</strong>, whose output is always zero:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lin_bad</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="s2">"2x1o"</span><span class="p">,</span> <span class="s2">"3x0e"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lin_bad</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="s2">"2x1o"</span><span class="p">,</span> <span class="s2">"3x0e"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">lin_bad</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"output on random input:"</span><span class="p">,</span> <span class="n">lin_bad</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">)))</span>
@@ -1181,12 +1164,13 @@ each vector by a function of its own length. This works because every feature is
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Linear(2x1o -&gt; 3x0e | 0 weights)
 output on random input: tensor([[0., 0., 0.],
         [0., 0., 0.]])
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>By Schur’s lemma there is no nonzero equivariant <em>linear</em> map between different irreps. Getting from <code class="docutils literal notranslate"><span class="pre">1o</span></code> to <code class="docutils literal notranslate"><span class="pre">0e</span></code>
 takes a product of two features, which is exactly what a tensor product is.</p>
@@ -1195,7 +1179,7 @@ takes a product of two features, which is exactly what a tensor product is.</p>
 <h3>5.2 The fix: <code class="docutils literal notranslate"><span class="pre">1o</span> <span class="pre">x</span> <span class="pre">1o</span> <span class="pre">=</span> <span class="pre">0e</span> <span class="pre">+</span> <span class="pre">1e</span> <span class="pre">+</span> <span class="pre">2e</span></code><a class="headerlink" href="#the-fix-1o-x-1o-0e-1e-2e" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tp</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">FullTensorProduct</span><span class="p">(</span><span class="s2">"1x1o"</span><span class="p">,</span> <span class="s2">"1x1o"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tp</span> <span class="o">=</span> <span class="n">o3</span><span class="o">.</span><span class="n">FullTensorProduct</span><span class="p">(</span><span class="s2">"1x1o"</span><span class="p">,</span> <span class="s2">"1x1o"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">tp</span><span class="o">.</span><span class="n">irreps_out</span><span class="p">)</span>
 <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="n">out</span> <span class="o">=</span> <span class="n">tp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
@@ -1208,12 +1192,13 @@ takes a product of two features, which is exactly what a tensor product is.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FullTensorProduct(1x1o x 1x1o -&gt; 1x0e+1x1e+1x2e | 3 paths | 0 weights) -&gt; 1x0e+1x1e+1x2e
 PASS  0e part == a.b / sqrt(3): max error 2.2e-16 (tol 1e-12)
 PASS  1e part == (a x b) / sqrt(2): max error 8.9e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>We fed Cartesian <span class="math notranslate nohighlight">\((x, y, z)\)</span> components, while e3nn reads an <code class="docutils literal notranslate"><span class="pre">l=1</span></code> feature as <span class="math notranslate nohighlight">\((y, z, x)\)</span>. That relabelling is a
 cyclic permutation, which is a proper rotation, and dot and cross products commute with proper rotations, so the
@@ -1222,7 +1207,7 @@ under a reflection relative to an ordinary vector. (The <code class="docutils li
 only its length, which must be invariant.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_invariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">tp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"TP 0e part (dot)"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_invariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">tp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"TP 0e part (dot)"</span><span class="p">)</span>
 <span class="n">check_equivariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">tp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">],</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span> <span class="n">out_kind</span><span class="o">=</span><span class="s2">"pseudovector"</span><span class="p">,</span>
                    <span class="n">name</span><span class="o">=</span><span class="s2">"TP 1e part as pseudovector"</span><span class="p">)</span>
 <span class="n">check_invariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">tp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[:,</span> <span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span>
@@ -1236,6 +1221,7 @@ only its length, which must be invariant.)</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  TP 0e part (dot): max error 4.0e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  TP 1e part as pseudovector: max error 5.9e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  TP |2e part|: max error 3.5e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
@@ -1243,7 +1229,7 @@ FAIL  TP 1e part as polar vector: max error 2.1e+00 (tol 1e-12)  [5 random g in 
 caught: TP 1e part as polar vector: equivariance error 2.069e+00 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="why-a0-does-without-one">
@@ -1398,7 +1384,7 @@ given in Section 5.2.</p>
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/notebooks/03a_tensor_products_theory.html">03a, tensor products in theory</a>,
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/notebooks/03b_tensor_products_e3nn.html">03b, tensor products in e3nn</a>,
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/notebooks/04_nonlinearities_and_gates.html">04, nonlinearities and gates</a>.</p></li>
-<li><p>M. Geiger and T. Smidt, <em>e3nn: Euclidean Neural Networks</em>, arXiv:2207.09453 (2022) <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id12" title="Mario Geiger and Tess Smidt. E3nn: euclidean neural networks. arXiv preprint arXiv:2207.09453, 2022.">Geiger and Smidt, 2022</a>]</span>.</p></li>
+<li><p>M. Geiger and T. Smidt, <em>e3nn: Euclidean Neural Networks</em>, arXiv:2207.09453 (2022) <span id="id1">[<a class="reference internal" href="../appendix/references.html#id12" title="Mario Geiger and Tess Smidt. E3nn: euclidean neural networks. arXiv preprint arXiv:2207.09453, 2022.">Geiger and Smidt, 2022</a>]</span>.</p></li>
 <li><p>e3nn documentation: <a class="reference external" href="https://docs.e3nn.org/en/stable/">overview</a>,
 <a class="reference external" href="https://docs.e3nn.org/en/stable/api/o3/o3_tp.html"><code class="docutils literal notranslate"><span class="pre">o3.TensorProduct</span></code></a>,
 <a class="reference external" href="https://docs.e3nn.org/en/stable/api/nn/nn_normact.html"><code class="docutils literal notranslate"><span class="pre">nn.NormActivation</span></code></a>.</p></li>
@@ -1462,17 +1448,15 @@ given in Section 5.2.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-first-an-ordinary-linear-layer-on-vector-components">1. Failure first: an ordinary linear layer on vector components</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#o3-linear-on-vectors-is-one-weight-matrix-per-irrep-type">2. <code class="docutils literal notranslate"><span class="pre">o3.Linear</span></code> on vectors is one weight matrix per irrep type</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seeing-the-block-structure">2.1 Seeing the block structure</a></li>
@@ -1545,8 +1529,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

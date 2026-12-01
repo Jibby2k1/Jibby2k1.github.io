@@ -141,6 +141,12 @@ ax.set_title("A0 for one neighbour j: two branches, one product, one head, one s
 plt.show()
 ```
 
+The sketch above is one neighbour's view. Below is the full network of the paper, with every layer, its type and its number of parameters. The lesson's `MiniA0` has the same layout at a smaller width.
+
+```{raw} html
+:file: ../demos/a0_layers.html
+```
+
 We work with a seeded, untrained `MiniA0` in float64 for the identities and checks, and with real toy inputs: 200
 query points in one snapshot, $M = 16$ neighbours each, and the toy's exact slip as the state.
 

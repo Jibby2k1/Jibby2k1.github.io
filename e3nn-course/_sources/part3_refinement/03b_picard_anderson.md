@@ -5,7 +5,7 @@
 The full notebook for this lesson is **coming soon**. The learning goals and outline below are fixed; the
 notebook will follow the course template. Sections 1 and 2 are already here: two short derivations, each with
 an animation. Until the rest arrives, the code for both solvers is in
-[Lesson 03a](03a_fixed_point.md), Sections 4 and 5.
+[Lesson 03a](03a_fixed_point.ipynb), Sections 4 and 5.
 :::
 
 ## What you will learn
@@ -140,4 +140,4 @@ that count is what Anderson reduces.
 ## References
 
 - H. F. Walker and P. Ni, Anderson acceleration for fixed-point iterations {cite}`walker2011anderson`.
-- [Lesson 03a](03a_fixed_point.md), Sections 4 and 5: both solvers in code on the same toy.
+- [Lesson 03a](03a_fixed_point.ipynb), Sections 4 and 5: both solvers in code on the same toy.

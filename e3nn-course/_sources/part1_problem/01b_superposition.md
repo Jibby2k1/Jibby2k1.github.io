@@ -407,6 +407,12 @@ print(report("consistency (same construction): toy field == U_b + sum_j G(x - r_
              np.abs(superpose(snap.slip) - true).max(), 1e-12))
 ```
 
+To get a feel for the sum, move the spheres and the query point below. Each coloured arrow is one term $G(\mathbf x_f - \mathbf r_j)\,\mathbf s_j$, and the terms add tip to tail into the total.
+
+```{raw} html
+:file: ../demos/superposition.html
+```
+
 ### 2.2 Two spheres: the obvious guess fails
 
 Take two spheres, both moving down with velocity $\mathbf v$, with centres a distance $D$ apart. The obvious

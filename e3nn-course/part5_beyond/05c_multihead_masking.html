@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05c_multihead_masking';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Why attention suits sets of particles" href="05d_permutation.html" />
     <link rel="prev" title="Attention from scratch: queries, keys, values" href="05b_attention_from_scratch.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-head-is-one-weighted-average">1. One head is one weighted average</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-attention-split-attend-concatenate">2. Multi-head attention: split, attend, concatenate</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that one head cannot do</a><ul class="nav section-nav flex-column">
@@ -463,11 +427,11 @@ the causal mask of language models has no place in a model of particles.</p></li
 </div>
 <p><strong>Prerequisites:</strong> <a class="reference internal" href="05b_attention_from_scratch.html"><span class="std std-doc">Lesson 05b</span></a> (queries, keys, values and one head of
 scaled dot-product attention). <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a> explains why we want attention between
-neighbours at all. The transformer chapter of the original paper <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id13" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span> is a good
+neighbours at all. The transformer chapter of the original paper <span id="id1">[<a class="reference internal" href="../appendix/references.html#id18" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span> is a good
 companion read.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Rectangle</span>
@@ -541,6 +505,87 @@ A^{(h)} = \sum_k w^{(h)}_k\,v_k, \qquad
 \]</div>
 <p>Two heads with different scores give two different summaries of one neighbourhood, and <span class="math notranslate nohighlight">\(W_O\)</span> decides how they
 are combined. A single softmax row can only produce one.</p>
+<p>With realistic sizes, here are the shapes at every step, for the widths used by the research model B:</p>
+<div class="dm-figure">
+  <div class="dm-kicker">Diagram · shapes through one multi-head attention layer</div>
+  <div class="dm-title">Project, split into heads, attend in each head, concatenate, mix</div>
+  <div class="dm-legend"><span class="dm-mono">example sizes: research model B, L = M = 96 tokens, D = 48, H = 4 heads, d<sub>h</sub> = D/H = 12</span></div>
+  <div class="dm-scroll">
+  <svg viewBox="0 0 760 470" role="img" aria-label="Multi-head attention: tokens of width 48 are projected to queries, keys and values, split into four heads of width 12, each head computes its own softmax and weighted sum, and the four results are concatenated back to width 48 and mixed by an output matrix">
+    <defs><marker id="mh-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fs"/></marker>
+    <marker id="mh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fa"/></marker></defs>
+    <rect x="190.0" y="10" width="380" height="44" rx="10" class="bs"/>
+    <text x="380.0" y="30" text-anchor="middle" font-size="13.5" class="t-mono t-s">tokens h: 96 × 48</text>
+    <text x="380.0" y="46" text-anchor="middle" font-size="11" class="t-mute">one row per neighbour (after LayerNorm in a pre-norm block)</text>
+    <path d="M380.0 54 v18" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="175.0" y="76" width="410" height="40" rx="10" class="box"/>
+    <text x="380.0" y="93" text-anchor="middle" font-size="13" class="t-mono">one Linear 48 → 144, split into Q | K | V</text>
+    <text x="380.0" y="109" text-anchor="middle" font-size="11" class="t-mono t-mute">Q, K, V: 96 × 48 each · 48·144 + 144 = 7,056 params</text>
+    <path d="M380.0 116 C 380.0 140, 101.0 130, 101.0 150" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="16.0" y="154" width="170" height="210" rx="12" class="grp"/>
+    <text x="101.0" y="172" text-anchor="middle" font-size="12.5" font-weight="650">head 1</text>
+    <text x="101.0" y="190" text-anchor="middle" font-size="11" class="t-mono t-mute">columns 1–12</text>
+    <rect x="28.0" y="198" width="146" height="34" rx="8" class="bs"/>
+    <text x="101.0" y="219" text-anchor="middle" font-size="10.5" class="t-mono t-s">Q, K, V: 96×12 each</text>
+    <path d="M101.0 232 v12" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="28.0" y="248" width="146" height="48" rx="8" class="ba"/>
+    <text x="101.0" y="267" text-anchor="middle" font-size="11.5" class="t-mono t-a">QKᵀ/√12 + b</text>
+    <text x="101.0" y="285" text-anchor="middle" font-size="10" class="t-mono t-mute">96×96, row softmax</text>
+    <path d="M101.0 296 v12" class="la" marker-end="url(#mh-a)"/>
+    <rect x="28.0" y="312" width="146" height="34" rx="8" class="bs"/>
+    <text x="101.0" y="333" text-anchor="middle" font-size="11.5" class="t-mono t-s">A = w V: 96 × 12</text>
+    <path d="M101.0 364 C 101.0 384, 380.0 374, 380.0 392" class="ls" marker-end="url(#mh-s)"/>
+    <path d="M380.0 116 C 380.0 140, 287.0 130, 287.0 150" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="202.0" y="154" width="170" height="210" rx="12" class="grp"/>
+    <text x="287.0" y="172" text-anchor="middle" font-size="12.5" font-weight="650">head 2</text>
+    <text x="287.0" y="190" text-anchor="middle" font-size="11" class="t-mono t-mute">columns 13–24</text>
+    <rect x="214.0" y="198" width="146" height="34" rx="8" class="bs"/>
+    <text x="287.0" y="219" text-anchor="middle" font-size="10.5" class="t-mono t-s">Q, K, V: 96×12 each</text>
+    <path d="M287.0 232 v12" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="214.0" y="248" width="146" height="48" rx="8" class="ba"/>
+    <text x="287.0" y="267" text-anchor="middle" font-size="11.5" class="t-mono t-a">QKᵀ/√12 + b</text>
+    <text x="287.0" y="285" text-anchor="middle" font-size="10" class="t-mono t-mute">96×96, row softmax</text>
+    <path d="M287.0 296 v12" class="la" marker-end="url(#mh-a)"/>
+    <rect x="214.0" y="312" width="146" height="34" rx="8" class="bs"/>
+    <text x="287.0" y="333" text-anchor="middle" font-size="11.5" class="t-mono t-s">A = w V: 96 × 12</text>
+    <path d="M287.0 364 C 287.0 384, 380.0 374, 380.0 392" class="ls" marker-end="url(#mh-s)"/>
+    <path d="M380.0 116 C 380.0 140, 473.0 130, 473.0 150" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="388.0" y="154" width="170" height="210" rx="12" class="grp"/>
+    <text x="473.0" y="172" text-anchor="middle" font-size="12.5" font-weight="650">head 3</text>
+    <text x="473.0" y="190" text-anchor="middle" font-size="11" class="t-mono t-mute">columns 25–36</text>
+    <rect x="400.0" y="198" width="146" height="34" rx="8" class="bs"/>
+    <text x="473.0" y="219" text-anchor="middle" font-size="10.5" class="t-mono t-s">Q, K, V: 96×12 each</text>
+    <path d="M473.0 232 v12" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="400.0" y="248" width="146" height="48" rx="8" class="ba"/>
+    <text x="473.0" y="267" text-anchor="middle" font-size="11.5" class="t-mono t-a">QKᵀ/√12 + b</text>
+    <text x="473.0" y="285" text-anchor="middle" font-size="10" class="t-mono t-mute">96×96, row softmax</text>
+    <path d="M473.0 296 v12" class="la" marker-end="url(#mh-a)"/>
+    <rect x="400.0" y="312" width="146" height="34" rx="8" class="bs"/>
+    <text x="473.0" y="333" text-anchor="middle" font-size="11.5" class="t-mono t-s">A = w V: 96 × 12</text>
+    <path d="M473.0 364 C 473.0 384, 380.0 374, 380.0 392" class="ls" marker-end="url(#mh-s)"/>
+    <path d="M380.0 116 C 380.0 140, 659.0 130, 659.0 150" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="574.0" y="154" width="170" height="210" rx="12" class="grp"/>
+    <text x="659.0" y="172" text-anchor="middle" font-size="12.5" font-weight="650">head 4</text>
+    <text x="659.0" y="190" text-anchor="middle" font-size="11" class="t-mono t-mute">columns 37–48</text>
+    <rect x="586.0" y="198" width="146" height="34" rx="8" class="bs"/>
+    <text x="659.0" y="219" text-anchor="middle" font-size="10.5" class="t-mono t-s">Q, K, V: 96×12 each</text>
+    <path d="M659.0 232 v12" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="586.0" y="248" width="146" height="48" rx="8" class="ba"/>
+    <text x="659.0" y="267" text-anchor="middle" font-size="11.5" class="t-mono t-a">QKᵀ/√12 + b</text>
+    <text x="659.0" y="285" text-anchor="middle" font-size="10" class="t-mono t-mute">96×96, row softmax</text>
+    <path d="M659.0 296 v12" class="la" marker-end="url(#mh-a)"/>
+    <rect x="586.0" y="312" width="146" height="34" rx="8" class="bs"/>
+    <text x="659.0" y="333" text-anchor="middle" font-size="11.5" class="t-mono t-s">A = w V: 96 × 12</text>
+    <path d="M659.0 364 C 659.0 384, 380.0 374, 380.0 392" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="180.0" y="396" width="400" height="30" rx="8" class="bs"/>
+    <text x="380.0" y="416" text-anchor="middle" font-size="12.5" class="t-mono t-s">concatenate the 4 heads: 96 × 48</text>
+    <path d="M380.0 426 v10" class="ls" marker-end="url(#mh-s)"/>
+    <rect x="210.0" y="440" width="340" height="28" rx="8" class="box"/>
+    <text x="380.0" y="459" text-anchor="middle" font-size="12.5" class="t-mono">W_O: Linear 48 → 48 · 2,352 params</text>
+  </svg>
+  </div>
+  <p class="dm-cap">Splitting costs nothing: the four heads together use exactly the parameters of one wide head (one 48 → 144 map and one 48 → 48 map). What changes is that each head forms its own 96 × 96 weight matrix with its own softmax, so one token can average over different neighbours for different reasons, and W<sub>O</sub> decides how the four summaries combine. In model B each head also gets its own pair-geometry bias map b<sup>(h)</sup> (Lesson 05f); in this lesson the bias slot holds the masks of Sections 5 and 6. The scale is 1/√d<sub>h</sub> = 1/√12 in model B.</p>
+</div>
 <div class="course-anim" style="margin:1.2em 0 0.4em">
 <video controls playsinline preload="metadata" poster="../_static/media/T3_multihead/T3_multihead.png" aria-label="A query point and twelve neighbours drawn twice; in one copy the neighbours are weighted by nearness, with rings of equal score, in the other by direction, with a cone; each copy takes its own weighted average; the two results are placed side by side and mixed by a matrix; then neighbours beyond a cutoff circle are masked and their weight bars drop to zero." style="display:block;width:100%;border-radius:14px;background:#0f1419;box-shadow:0 4px 18px rgba(0,0,0,.25)">
 <source src="../_static/media/T3_multihead/T3_multihead.webm" type="video/webm">
@@ -555,7 +600,7 @@ single head of width <span class="math notranslate nohighlight">\(D\)</span> use
 softmax rows per token instead of one. In code, the split is a <code class="docutils literal notranslate"><span class="pre">reshape</span></code> and the concatenation is its inverse.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mha_inline</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mha_inline</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Multi-head self-attention written with reshapes. h (B, L, D) -&gt; (B, L, D); Wq etc. are D x D (= W_Q^T)."""</span>
     <span class="n">B</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">W</span> <span class="o">//</span> <span class="n">H</span>
@@ -592,34 +637,36 @@ softmax rows per token instead of one. In code, the split is a <code class="docu
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  reshape version vs loop over heads: max error 6.7e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The reshapes must agree with the course helpers <code class="docutils literal notranslate"><span class="pre">split_heads</span></code> and <code class="docutils literal notranslate"><span class="pre">merge_heads</span></code>, and merging must undo
 splitting exactly. Both are pure index shuffles, so the comparison is exact, with no round-off at all:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">q_ours</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">@</span> <span class="n">Wq</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">B_</span><span class="p">,</span> <span class="n">L_</span><span class="p">,</span> <span class="n">H_</span><span class="p">,</span> <span class="n">W_</span> <span class="o">//</span> <span class="n">H_</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">q_ours</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">@</span> <span class="n">Wq</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">B_</span><span class="p">,</span> <span class="n">L_</span><span class="p">,</span> <span class="n">H_</span><span class="p">,</span> <span class="n">W_</span> <span class="o">//</span> <span class="n">H_</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"split_heads matches our reshape exactly:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">split_heads</span><span class="p">(</span><span class="n">h</span> <span class="o">@</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">H_</span><span class="p">),</span> <span class="n">q_ours</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"merge_heads(split_heads(x)) == x exactly:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">merge_heads</span><span class="p">(</span><span class="n">split_heads</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">H_</span><span class="p">)),</span> <span class="n">h</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>split_heads matches our reshape exactly: True
 merge_heads(split_heads(x)) == x exactly: True
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The course’s <code class="docutils literal notranslate"><span class="pre">MultiHeadSelfAttention</span></code> and PyTorch’s <code class="docutils literal notranslate"><span class="pre">nn.MultiheadAttention</span></code> store the same four matrices in
 their own layouts (one fused <span class="math notranslate nohighlight">\(D\times 3D\)</span> input projection, plus biases we set to zero here). Copy ours in and all
 three must agree to round-off:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cu_mha</span> <span class="o">=</span> <span class="n">MultiHeadSelfAttention</span><span class="p">(</span><span class="n">W_</span><span class="p">,</span> <span class="n">H_</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cu_mha</span> <span class="o">=</span> <span class="n">MultiHeadSelfAttention</span><span class="p">(</span><span class="n">W_</span><span class="p">,</span> <span class="n">H_</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="n">th_mha</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">MultiheadAttention</span><span class="p">(</span><span class="n">W_</span><span class="p">,</span> <span class="n">H_</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">cu_mha</span><span class="o">.</span><span class="n">qkv</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>    <span class="c1"># nn.Linear computes x @ weight.T</span>
@@ -636,28 +683,30 @@ three must agree to round-off:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  ours vs course_utils MultiHeadSelfAttention: max error 3.3e-16 (tol 1e-12)
 PASS  ours vs torch.nn.MultiheadAttention: max error 6.7e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The parameter count does not depend on <span class="math notranslate nohighlight">\(H\)</span>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">H</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">H</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"width 16, </span><span class="si">{</span><span class="n">H</span><span class="si">}</span><span class="s2"> head(s): </span><span class="si">{</span><span class="n">param_count</span><span class="p">(</span><span class="n">MultiHeadSelfAttention</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">H</span><span class="p">))</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> parameters"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width 16, 1 head(s): 1,088 parameters
 width 16, 2 head(s): 1,088 parameters
 width 16, 4 head(s): 1,088 parameters
 width 16, 8 head(s): 1,088 parameters
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Here is the split drawn out for one set of tokens. The <span class="math notranslate nohighlight">\(D = 8\)</span> columns of <span class="math notranslate nohighlight">\(\mathbf Q\)</span> are cut into two blocks,
 each block gets its own score matrix and its own softmax (middle), and the head outputs are laid side by side
@@ -669,7 +718,7 @@ again (right) before <span class="math notranslate nohighlight">\(W_O\)</span> m
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.4</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.4</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">,</span>
                          <span class="n">gridspec_kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width_ratios</span><span class="o">=</span><span class="p">[</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">]))</span>
 <span class="n">head_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">cplt</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cplt</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
 <span class="n">d</span> <span class="o">=</span> <span class="n">W_</span> <span class="o">//</span> <span class="n">H_</span>
@@ -702,8 +751,9 @@ again (right) before <span class="math notranslate nohighlight">\(W_O\)</span> m
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/8043b2973125e1284ab52811c7db652a7c38ee538edce8facd5c8cd89da5f873.png" src="../_images/8043b2973125e1284ab52811c7db652a7c38ee538edce8facd5c8cd89da5f873.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/8043b2973125e1284ab52811c7db652a7c38ee538edce8facd5c8cd89da5f873.png" src="../_images/8043b2973125e1284ab52811c7db652a7c38ee538edce8facd5c8cd89da5f873.png"/>
+</div></div>
 </div>
 <p>Different heads produce different attention patterns from the same tokens, because each head sees a different
 slice of the projected features. Training decides what each slice should encode. The next section gives the
@@ -712,16 +762,17 @@ heads a reason to differ.</p>
 way (Lesson <a class="reference internal" href="05d_permutation.html"><span class="std std-doc">05d</span></a> explains why). A quick check:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">mha_inline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">H_</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">h</span><span class="p">,),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"equivariant"</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">mha_inline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">H_</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">h</span><span class="p">,),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"equivariant"</span><span class="p">,</span>
                   <span class="n">name</span><span class="o">=</span><span class="s2">"multi-head self-attention"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  multi-head self-attention: max error 2.0e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="a-task-that-one-head-cannot-do">
@@ -757,7 +808,7 @@ is about doing that correctly. For now, take the mask as given.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">R_CUT</span><span class="p">,</span> <span class="n">N_MAX</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">16</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">R_CUT</span><span class="p">,</span> <span class="n">N_MAX</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">16</span>
 
 <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">snaps</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
@@ -795,33 +846,35 @@ is about doing that correctly. For now, take the mask as given.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>generated 5 snapshots in 1.1 s; 96 spheres each
 train sets 3156, test sets 793; neighbours per set: min 2, mean 7.3, max 14
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The real neighbours are always the first slots, because <code class="docutils literal notranslate"><span class="pre">neighbour_inputs</span></code> sorts them nearest first. So the real
 part of each row is a prefix, and the course helper <code class="docutils literal notranslate"><span class="pre">padding_mask(lengths,</span> <span class="pre">n)</span></code> builds the same mask from the
 counts alone:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">same</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">padding_mask</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">N_MAX</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">same</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">padding_mask</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">N_MAX</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"padding_mask(lengths) reproduces the cutoff mask:"</span><span class="p">,</span> <span class="n">same</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>padding_mask(lengths) reproduces the cutoff mask: True
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The features enter the network standardised (zero mean, unit spread over the real training tokens). Padded slots
 are filled with zeros, an arbitrary choice that Section 5 will show does not matter.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">real_tr</span> <span class="o">=</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">real_tr</span> <span class="o">=</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">]</span>
 <span class="n">STATS</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">train_raw</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">real_tr</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">train_raw</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">real_tr</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">)}</span>
 
 
@@ -837,10 +890,11 @@ are filled with zeros, an arbitrary choice that Section 5 will show does not mat
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>feature tensor: (3156, 16, 3) | mask: (3156, 16)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -849,7 +903,7 @@ are filled with zeros, an arbitrary choice that Section 5 will show does not mat
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">meridional</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">meridional</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Neighbours of set i in the (along g, across g) half-plane: axial and radial distance from the point."""</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span>
     <span class="n">rr</span><span class="p">,</span> <span class="n">cc</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"r"</span><span class="p">][</span><span class="n">i</span><span class="p">][</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">][</span><span class="n">i</span><span class="p">][</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
@@ -897,8 +951,9 @@ are filled with zeros, an arbitrary choice that Section 5 will show does not mat
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/83712b6fff4618814914be03253612fda9f835acdf34c854a3e7fee08ddb3c22.png" src="../_images/83712b6fff4618814914be03253612fda9f835acdf34c854a3e7fee08ddb3c22.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/83712b6fff4618814914be03253612fda9f835acdf34c854a3e7fee08ddb3c22.png" src="../_images/83712b6fff4618814914be03253612fda9f835acdf34c854a3e7fee08ddb3c22.png"/>
+</div></div>
 </div>
 <p>The left panels fold each neighbourhood into a half-plane around the query point (star): the horizontal axis is
 the distance along the settling direction, the vertical axis the distance across it. Every neighbour on the right
@@ -925,7 +980,7 @@ Each head’s softmax performs that division itself. This is a deliberate choice
 easy to see; Exercise 5 adds a nonlinear readout and measures how much of the gap it closes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QueryTokenNet</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QueryTokenNet</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""[query token, neighbour tokens] -&gt; MLP embedding -&gt; one masked MHSA layer -&gt; readout at the query token."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
@@ -957,7 +1012,7 @@ easy to see; Exercise 5 adds a nonlinear readout and measures how much of the ga
 <p>Training is plain Adam on the mean squared error of the standardised targets, in float32:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Y_MEAN</span><span class="p">,</span> <span class="n">Y_STD</span> <span class="o">=</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Y_MEAN</span><span class="p">,</span> <span class="n">Y_STD</span> <span class="o">=</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">train_raw</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">heads</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">use_mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">net_cls</span><span class="o">=</span><span class="n">QueryTokenNet</span><span class="p">):</span>
@@ -998,13 +1053,14 @@ easy to see; Exercise 5 adds a nonlinear readout and measures how much of the ga
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H = 1: 1,810 parameters, test R2 ahead 0.843, behind 0.828  (2 s)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H = 2: 1,810 parameters, test R2 ahead 0.969, behind 0.966  (2 s)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1013,7 +1069,7 @@ easy to see; Exercise 5 adds a nonlinear readout and measures how much of the ga
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
 <span class="n">xpos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">H</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
     <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xpos</span> <span class="o">+</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.36</span><span class="p">,</span> <span class="n">scores</span><span class="p">[</span><span class="n">H</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.34</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cplt</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
@@ -1032,8 +1088,9 @@ easy to see; Exercise 5 adds a nonlinear readout and measures how much of the ga
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/01f650a6e8c4e96053ad238bbcafc8281688ecaa6f3e2c0c68893e6e3079686d.png" src="../_images/01f650a6e8c4e96053ad238bbcafc8281688ecaa6f3e2c0c68893e6e3079686d.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/01f650a6e8c4e96053ad238bbcafc8281688ecaa6f3e2c0c68893e6e3079686d.png" src="../_images/01f650a6e8c4e96053ad238bbcafc8281688ecaa6f3e2c0c68893e6e3079686d.png"/>
+</div></div>
 </div>
 <p>The two networks have exactly the same parameters and the same training. The only difference is whether the
 query token’s 16 channels are scored with one softmax or with two. The single head ends up clearly worse on
@@ -1051,7 +1108,7 @@ angle <span class="math notranslate nohighlight">\(c_j\)</span>. To compare sets
 they do: the head with the larger share of weight ahead is called the <em>ahead head</em>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">head_shares</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feats</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">head_shares</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feats</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Mean weight each head gives to the neighbours ahead and behind (query token row). Defaults: the current test set."""</span>
     <span class="n">raw</span> <span class="o">=</span> <span class="n">test_raw</span> <span class="k">if</span> <span class="n">raw</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">raw</span>
     <span class="n">feats</span> <span class="o">=</span> <span class="n">test_f</span> <span class="k">if</span> <span class="n">feats</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">feats</span>
@@ -1077,12 +1134,13 @@ they do: the head with the larger share of weight ahead is called the <em>ahead 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1 head : weight on neighbours ahead 0.46, behind 0.47
 2 heads, head 2 (ahead head): weight ahead 0.95, behind 0.05
 2 heads, head 1 (behind head): weight ahead 0.04, behind 0.96
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1091,7 +1149,7 @@ they do: the head with the larger share of weight ahead is called the <em>ahead 
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">real_t</span> <span class="o">=</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">real_t</span> <span class="o">=</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">]</span>
 <span class="n">n_t</span> <span class="o">=</span> <span class="n">real_t</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="n">c_all</span> <span class="o">=</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">][</span><span class="n">real_t</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
 <span class="n">rel1</span> <span class="o">=</span> <span class="p">(</span><span class="n">w1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n_t</span><span class="p">)[</span><span class="n">real_t</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
@@ -1129,8 +1187,9 @@ they do: the head with the larger share of weight ahead is called the <em>ahead 
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/826c956b387fd4842b9931ce0b3cbfe1d2fa2b1d3f74b93f8d1f1d9f948dea17.png" src="../_images/826c956b387fd4842b9931ce0b3cbfe1d2fa2b1d3f74b93f8d1f1d9f948dea17.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/826c956b387fd4842b9931ce0b3cbfe1d2fa2b1d3f74b93f8d1f1d9f948dea17.png" src="../_images/826c956b387fd4842b9931ce0b3cbfe1d2fa2b1d3f74b93f8d1f1d9f948dea17.png"/>
+</div></div>
 </div>
 <p>The picture is a step function in each of the two heads. One head gives the neighbours ahead most of its weight
 and almost nothing to those behind; the other head does the reverse. The single head (left) compromises with a
@@ -1140,7 +1199,7 @@ Multiply each weight by the size of the half it falls in, <span class="math notr
 mean over that half would give”:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c_rt</span> <span class="o">=</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">][</span><span class="n">real_t</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c_rt</span> <span class="o">=</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">][</span><span class="n">real_t</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">rel</span><span class="p">,</span> <span class="n">side</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(((</span><span class="n">rel2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">c_rt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">rel2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">c_rt</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">))):</span>
     <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">rel</span> <span class="o">/</span> <span class="n">n_t</span><span class="o">.</span><span class="n">expand_as</span><span class="p">(</span><span class="n">test_raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">])[</span><span class="n">real_t</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">*</span> <span class="n">n_half</span><span class="p">)[</span><span class="n">side</span><span class="p">]</span>      <span class="c1"># n_half x weight, own half</span>
     <span class="n">p10</span><span class="p">,</span> <span class="n">p50</span><span class="p">,</span> <span class="n">p90</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">90</span><span class="p">])</span>
@@ -1150,11 +1209,12 @@ mean over that half would give”:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ahead head, neighbours in its own half: n_half x weight median 0.96, 10-90% range 0.76 to 1.17
 behind head, neighbours in its own half: n_half x weight median 0.97, 10-90% range 0.81 to 1.14
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>So the specialised heads are close to, not exactly, uniform within their half: the middle 80% of neighbours get
 between about 0.75 and 1.2 times the share a mean over the half would give. The bump near <span class="math notranslate nohighlight">\(|c_j|\approx 0.3\)</span> in the scatter plot is where the
@@ -1173,7 +1233,7 @@ Below it, the same neighbours after the softmax:</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">net</span> <span class="o">=</span> <span class="n">nets</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">net</span> <span class="o">=</span> <span class="n">nets</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">tok</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="n">test_f</span><span class="o">.</span><span class="n">float</span><span class="p">()))</span>
     <span class="n">q2</span><span class="p">,</span> <span class="n">k2</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="p">(</span><span class="n">split_heads</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">net</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv</span><span class="p">(</span><span class="n">tok</span><span class="p">)</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
@@ -1200,8 +1260,9 @@ Below it, the same neighbours after the softmax:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/a825cc72787736b33bbae89b8ca703b9dd5ca522d82440b5df543b4a3c2b6bf7.png" src="../_images/a825cc72787736b33bbae89b8ca703b9dd5ca522d82440b5df543b4a3c2b6bf7.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/a825cc72787736b33bbae89b8ca703b9dd5ca522d82440b5df543b4a3c2b6bf7.png" src="../_images/a825cc72787736b33bbae89b8ca703b9dd5ca522d82440b5df543b4a3c2b6bf7.png"/>
+</div></div>
 </div>
 <p>Each head has learned a score that is roughly flat on its own side and falls off steeply, almost linearly in
 <span class="math notranslate nohighlight">\(c_j\)</span>, on the other side; the two heads are mirror images. The drop is ten or more units, and the softmax
@@ -1219,7 +1280,7 @@ it, separately per head:</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># two test sets with plenty of neighbours and none sitting right on the dividing line</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># two test sets with plenty of neighbours and none sitting right on the dividing line</span>
 <span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_t</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="p">((</span><span class="n">test_raw</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">real_t</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">show</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">ok</span><span class="p">)[:</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.4</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
@@ -1237,8 +1298,9 @@ it, separately per head:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/9341691e45cb9bc247f221ae9f2505a1eab3fa374af15c91ce11f982dcf62b00.png" src="../_images/9341691e45cb9bc247f221ae9f2505a1eab3fa374af15c91ce11f982dcf62b00.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/9341691e45cb9bc247f221ae9f2505a1eab3fa374af15c91ce11f982dcf62b00.png" src="../_images/9341691e45cb9bc247f221ae9f2505a1eab3fa374af15c91ce11f982dcf62b00.png"/>
+</div></div>
 </div>
 <p>Two lessons from this small experiment carry over to real transformers.</p>
 <ul class="simple">
@@ -1268,7 +1330,7 @@ training and can learn to live with it.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">net_nm</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">use_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>                                      <span class="c1"># trained with padding visible</span>
 <span class="n">r2_mask</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">nets</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 <span class="n">r2_nm</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">net_nm</span><span class="p">,</span> <span class="n">use_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1287,13 +1349,14 @@ training and can learn to live with it.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>trained and tested with mask        : test R2 ahead 0.969, behind 0.966
 trained and tested without mask     : test R2 ahead 0.858, behind 0.860  (2 s to train)
 trained with mask, tested without it: test R2 ahead 0.624, behind 0.604
 unmasked network: the query token puts on average 0.33 of its weight on padding (largest 0.86)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The network trained without a mask is clearly worse than the masked one, though not catastrophically: with zeros
 in every padded slot, the padding is a consistent signal, and the number of padded slots even tells the network
@@ -1303,7 +1366,7 @@ padded slots, a choice that has nothing to do with the physics. The same network
 three different fill values:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_padding</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">real</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_padding</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">real</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">feats</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
 
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
@@ -1316,12 +1379,13 @@ three different fill values:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>unmasked net, padded slots filled with +0: first prediction [0.8244 0.6733], test R2 [0.858 0.86 ]
 unmasked net, padded slots filled with +1: first prediction [1.0834 0.6696], test R2 [-1.105  0.269]
 unmasked net, padded slots filled with -3: first prediction [1.0447 0.1296], test R2 [ 0.748 -9.181]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>A model whose answer changes when you edit slots that hold no particle is not a model of the particles. The mask
 removes this dependence exactly, as the next section proves.</p>
@@ -1347,7 +1411,7 @@ renormalises over the tokens that remain.</p>
 <p><strong>Claim 1: padded slots get weight exactly zero.</strong></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">net64</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">nets</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">net64</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">nets</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="n">f64</span><span class="p">,</span> <span class="n">real64</span> <span class="o">=</span> <span class="n">test_f</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">test_raw</span><span class="p">[</span><span class="s2">"real"</span><span class="p">]</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">out_ref</span> <span class="o">=</span> <span class="n">net64</span><span class="p">(</span><span class="n">f64</span><span class="p">,</span> <span class="n">real64</span><span class="p">)</span>
@@ -1363,17 +1427,18 @@ renormalises over the tokens that remain.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>229,228 weights on padded keys (all heads, all rows); number that are not exactly 0.0: 0
 PASS  rows still sum to one over the real keys: max error 4.4e-16 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Claim 2: the output does not depend on the padded values, not even in the last bit.</strong> We overwrite every padded
 slot with large random numbers and compare the outputs for exact equality:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gpad</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gpad</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">garbage</span> <span class="o">=</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">f64</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gpad</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">f_garbage</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real64</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">f64</span><span class="p">,</span> <span class="n">garbage</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
@@ -1385,16 +1450,17 @@ slot with large random numbers and compare the outputs for exact equality:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>padded features changed by up to 4552; largest output change: 0.0
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Claim 3: the gradient with respect to the padded inputs is exactly zero</strong>, so the padding cannot leak into
 training either:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f_req</span> <span class="o">=</span> <span class="n">f_garbage</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f_req</span> <span class="o">=</span> <span class="n">f_garbage</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">net64</span><span class="p">(</span><span class="n">f_req</span><span class="p">,</span> <span class="n">real64</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
 <span class="n">g_pad</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f_req</span><span class="o">.</span><span class="n">grad</span><span class="p">[</span><span class="o">~</span><span class="n">real64</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 <span class="n">g_real</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f_req</span><span class="o">.</span><span class="n">grad</span><span class="p">[</span><span class="n">real64</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
@@ -1404,17 +1470,18 @@ training either:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>largest |d output / d input|: padded slots 0.0, real slots 8.65e+00
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Claim 4: padding plus mask equals no padding at all.</strong> Each set, cut to its real neighbours and run on its own
 with no mask, must give the same prediction as its row in the padded batch. Here the shapes differ, so the
 library may add up the same numbers in a different order, and we compare to round-off:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
         <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">real64</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
@@ -1425,33 +1492,35 @@ library may add up the same numbers in a different order, and we compare to roun
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  padded + mask vs each set alone (200 sets): max error 1.4e-15 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Claim 5: where the padding sits does not matter.</strong> Shuffling the slots of every set, real and padded together,
 with the mask shuffled the same way, must leave the output unchanged. This is the permutation invariance of
 Lesson 05d, now with padding:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="n">net64</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="p">(</span><span class="n">f64</span><span class="p">[:</span><span class="mi">64</span><span class="p">],</span> <span class="n">real64</span><span class="p">[:</span><span class="mi">64</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"invariant"</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="n">net64</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="p">(</span><span class="n">f64</span><span class="p">[:</span><span class="mi">64</span><span class="p">],</span> <span class="n">real64</span><span class="p">[:</span><span class="mi">64</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"invariant"</span><span class="p">,</span>
                   <span class="n">name</span><span class="o">=</span><span class="s2">"masked net, slots shuffled with their mask"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  masked net, slots shuffled with their mask: max error 4.2e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Our hand-written <code class="docutils literal notranslate"><span class="pre">attention</span></code> must agree with PyTorch’s <code class="docutils literal notranslate"><span class="pre">F.scaled_dot_product_attention</span></code>, which uses the same
 convention (True = may attend) for a boolean <code class="docutils literal notranslate"><span class="pre">attn_mask</span></code>. In float64 on the CPU it runs its plain math path, not a
 fused GPU kernel (Lesson 05b, Section 7):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">tok</span> <span class="o">=</span> <span class="n">net64</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span><span class="n">net64</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="n">f64</span><span class="p">[:</span><span class="mi">64</span><span class="p">]))</span>
     <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">split_heads</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">net64</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv</span><span class="p">(</span><span class="n">tok</span><span class="p">)</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">keep</span><span class="p">[:</span><span class="mi">64</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
@@ -1462,10 +1531,11 @@ fused GPU kernel (Lesson 05b, Section 7):</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  course attention vs F.scaled_dot_product_attention, bool mask: max error 1.3e-15 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="warning admonition">
 <p class="admonition-title">Watch the convention</p>
@@ -1475,7 +1545,7 @@ mask of real tokens there silently masks the real tokens and keeps the padding.<
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lengths</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lengths</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
 <span class="n">real_mask</span> <span class="o">=</span> <span class="n">padding_mask</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="n">L_</span><span class="p">)</span>                                    <span class="c1"># (B, 1, 1, L), True = real</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">ref</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mha_inline</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">Wq</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">Wv</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">H_</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">real_mask</span><span class="p">)</span>
@@ -1487,11 +1557,12 @@ mask of real tokens there silently masks the real tokens and keeps the padding.<
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  nn.MultiheadAttention with key_padding_mask = ~real: max error 6.7e-16 (tol 1e-12)
 nn.MultiheadAttention with key_padding_mask = real: max error 3.66  (wrong!)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="two-ways-to-break-an-exact-mask">
@@ -1502,7 +1573,7 @@ nn.MultiheadAttention with key_padding_mask = real: max error 3.66  (wrong!)
 zero length) spreads to every output:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f_nan</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real64</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">f64</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">f64</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f_nan</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real64</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">f64</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">f64</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)))</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">out_nan</span> <span class="o">=</span> <span class="n">net64</span><span class="p">(</span><span class="n">f_nan</span><span class="p">,</span> <span class="n">real64</span><span class="p">)</span>
     <span class="n">out_clean</span> <span class="o">=</span> <span class="n">net64</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real64</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">f_nan</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">f_nan</span><span class="p">)),</span> <span class="n">real64</span><span class="p">)</span>
@@ -1513,11 +1584,12 @@ zero length) spreads to every output:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NaN in padded slots      -&gt; outputs that are NaN: 793 of 793
 same, zeroed before use  -&gt; outputs that are NaN: 0 | equal to the reference: True
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The fix is the line we already had in <code class="docutils literal notranslate"><span class="pre">features</span></code>: overwrite padded slots with a finite value (zero) before they
 enter the network.</p>
@@ -1526,7 +1598,7 @@ which is NaN. With a cutoff radius, a query point with no neighbour inside <span
 Our network never hits this, because the query token is always real, so every row has at least one key:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">qe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">qe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"attention over a row with every key masked:"</span><span class="p">,</span>
       <span class="n">attention</span><span class="p">(</span><span class="n">qe</span><span class="p">,</span> <span class="n">qe</span><span class="p">,</span> <span class="n">qe</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">))[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span>
 <span class="n">empty</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N_MAX</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">)</span>                          <span class="c1"># a query point with no neighbours</span>
@@ -1536,11 +1608,12 @@ Our network never hits this, because the query token is always real, so every ro
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>attention over a row with every key masked: tensor([nan, nan, nan], dtype=torch.float64)
 QueryTokenNet on a set with zero neighbours: tensor([[0.8186, 0.8530]], dtype=torch.float64)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>One more consequence of the mask: the rows of the <em>padded</em> tokens (padded slots acting as queries) are still
 computed, and their outputs are meaningless. That is harmless as long as nothing reads them. Our readout uses
@@ -1563,7 +1636,7 @@ The boolean mask is the limit <span class="math notranslate nohighlight">\(b_{jk
 arguments, <code class="docutils literal notranslate"><span class="pre">mask</span></code> and <code class="docutils literal notranslate"><span class="pre">bias</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gz</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gz</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gz</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gz</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">lhs</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">z</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
@@ -1579,11 +1652,12 @@ arguments, <code class="docutils literal notranslate"><span class="pre">mask</sp
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  softmax(z + b) == softmax(z) e^b, renormalised: max error 5.6e-17 (tol 1e-12)
 bias of -inf on the padded keys == boolean mask, bit for bit: True
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>A <em>finite</em> large negative bias is a soft mask: it leaves a tiny weight on the masked keys. How tiny depends on
 the size of the bias and on the floating-point format:</p>
@@ -1594,7 +1668,7 @@ the size of the bias and on the floating-point format:</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="mi">400</span><span class="p">)</span>                             <span class="c1"># bias sizes 1 ... 2000</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="mi">400</span><span class="p">)</span>                             <span class="c1"># bias sizes 1 ... 2000</span>
 <span class="n">z_logits</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.8</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
 <span class="n">styles</span> <span class="o">=</span> <span class="p">{</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">cplt</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
@@ -1628,8 +1702,9 @@ the size of the bias and on the floating-point format:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/93a9d78942808a5b2939c88b2f7091adc46a6d26cf59d18160352dcad1971e49.png" src="../_images/93a9d78942808a5b2939c88b2f7091adc46a6d26cf59d18160352dcad1971e49.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/93a9d78942808a5b2939c88b2f7091adc46a6d26cf59d18160352dcad1971e49.png" src="../_images/93a9d78942808a5b2939c88b2f7091adc46a6d26cf59d18160352dcad1971e49.png"/>
+</div></div>
 </div>
 <p>The two formats agree until float32 runs out of range, and both follow <span class="math notranslate nohighlight">\(e^{-b}\)</span> up to a factor of order one (on
 this scale the dotted guide disappears under the curves): each unit of negative bias divides the leaked weight by
@@ -1664,11 +1739,12 @@ page themes. The full animation S5, with an interactive 3D version, plays in
 <strong>causal mask</strong> allows <span class="math notranslate nohighlight">\(m_{jk} = \text{True}\)</span> only for <span class="math notranslate nohighlight">\(k \le j\)</span>, a lower triangle:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">causal_mask</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">int</span><span class="p">())</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">causal_mask</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">int</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tensor([[1, 0, 0, 0, 0, 0],
         [1, 1, 0, 0, 0, 0],
         [1, 1, 1, 0, 0, 0],
@@ -1677,7 +1753,7 @@ page themes. The full animation S5, with an interactive 3D version, plays in
         [1, 1, 1, 1, 1, 1]], dtype=torch.int32)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>For particles this mask is wrong, and the reason is the theme of Lesson 05d. The neighbours of a point form a
 <strong>set</strong>: the slot a particle lands in (here: its rank by distance) is a bookkeeping choice. A causal mask turns
@@ -1685,7 +1761,7 @@ that choice into physics. The nearest neighbour could not attend to anyone else,
 neighbours would change the answer. The permutation check catches it:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">mhsa</span> <span class="o">=</span> <span class="n">MultiHeadSelfAttention</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="n">hh</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">mhsa</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">hh</span><span class="p">,),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"equivariant"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MHSA, no mask"</span><span class="p">)</span>
@@ -1698,26 +1774,28 @@ neighbours would change the answer. The permutation check catches it:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  MHSA, no mask: max error 1.1e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 FAIL  MHSA with a causal mask: max error 1.0e+00 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 caught: MHSA with a causal mask: permutation error 1.001e+00 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>A padding mask passes the same check (Claim 5) because it is attached to the tokens and moves with them when they
 are relabelled. A causal mask is attached to the <em>slots</em>, so it does not.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lesson runtime so far: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lesson runtime so far: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>lesson runtime so far: 8 s
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="summary">
@@ -1871,15 +1949,15 @@ exactly. A feed-forward layer and more heads are complementary, which is why eve
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Multi-head attention and masking in the original transformer: <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id13" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>.</p></li>
+<li><p>Multi-head attention and masking in the original transformer: <span id="id2">[<a class="reference internal" href="../appendix/references.html#id18" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>.</p></li>
 <li><p>Attention over sets, including pooling by attention with a learned query (the idea behind our query token):
-<span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id14" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>.</p></li>
+<span id="id3">[<a class="reference internal" href="../appendix/references.html#id16" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>.</p></li>
 <li><p>PyTorch documentation for
 <a class="reference external" href="https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html"><code class="docutils literal notranslate"><span class="pre">scaled_dot_product_attention</span></code></a>
 (<code class="docutils literal notranslate"><span class="pre">attn_mask</span></code>: True = attend, or a float bias) and
 <a class="reference external" href="https://pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html"><code class="docutils literal notranslate"><span class="pre">nn.MultiheadAttention</span></code></a>
 (<code class="docutils literal notranslate"><span class="pre">key_padding_mask</span></code>: True = ignore).</p></li>
-<li><p>MolSSI e3nn course <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for the symmetry background used from Lesson 05f on:
+<li><p>MolSSI e3nn course <span id="id4">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for the symmetry background used from Lesson 05f on:
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">https://molssi-ai.github.io/e3nn-course/book/intro.html</a>.</p></li>
 </ul>
 </section>
@@ -1940,17 +2018,15 @@ exactly. A feed-forward layer and more heads are complementary, which is why eve
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-head-is-one-weighted-average">1. One head is one weighted average</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-attention-split-attend-concatenate">2. Multi-head attention: split, attend, concatenate</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that one head cannot do</a><ul class="nav section-nav flex-column">
@@ -2017,8 +2093,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

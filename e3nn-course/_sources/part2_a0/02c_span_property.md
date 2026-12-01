@@ -765,6 +765,12 @@ plt.show()
 The per-pair form is therefore not a weakness of A0. Under $O(3)$ it is the *only* form a pair message can take.
 What can differ between models is the information that goes into $a_j$ and $b_j$.
 
+The whole argument fits in one diagram. It is the reason why a model that computes *only* invariants, such as model B in Part V, is still exactly equivariant: the vectors bypass the learned part and come back at the end.
+
+```{raw} html
+:file: ../demos/scalarization.html
+```
+
 ## 6. What the plane costs, and how the sum pays some of it back
 
 ### 6.1 Per neighbour: the normal direction is out of reach

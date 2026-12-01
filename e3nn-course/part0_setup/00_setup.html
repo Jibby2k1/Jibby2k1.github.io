@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part0_setup/00_setup';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Settling particles and what a simulation gives us" href="../part1_problem/01a_settling_particles.html" />
     <link rel="prev" title="Equivariant surrogates for particle-laden flow" href="../intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-environment">1. Install the environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-course-utils">2. Finding <code class="docutils literal notranslate"><span class="pre">course_utils</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-look-at-the-toy-problem">3. A first look at the toy problem</a></li>
@@ -460,7 +424,7 @@ jupyter-book<span class="w"> </span>build<span class="w"> </span>course/<span cl
 <p>Let us check the versions this book was built with.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">platform</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">platform</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="o">,</span><span class="w"> </span><span class="nn">scipy</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span><span class="o">,</span><span class="w"> </span><span class="nn">torch</span><span class="o">,</span><span class="w"> </span><span class="nn">e3nn</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"python     </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
@@ -471,6 +435,7 @@ jupyter-book<span class="w"> </span>build<span class="w"> </span>course/<span cl
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>python     3.12.13 (Linux)
 numpy      2.5.5
 scipy      1.18.1
@@ -480,7 +445,7 @@ e3nn       0.6.0
 CUDA available: False (not needed for this course)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="finding-course-utils">
@@ -491,7 +456,7 @@ every lesson walks up the directory tree until it finds the package. In later le
 here it is shown once.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 
 <span class="n">_root</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
 <span class="k">while</span> <span class="ow">not</span> <span class="p">(</span><span class="n">_root</span> <span class="o">/</span> <span class="s2">"course_utils"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="n">_root</span> <span class="o">!=</span> <span class="n">_root</span><span class="o">.</span><span class="n">parent</span><span class="p">:</span>
@@ -505,10 +470,11 @@ here it is shown once.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>course_utils 0.1.0 from the course/ folder
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The package contains:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -547,7 +513,7 @@ positions, each settling with its own velocity and dragging the fluid around it.
 and its simplifications; here we only check that generation and plotting work.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">snap</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">n_particles</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -564,11 +530,12 @@ and its simplifications; here we only check that generation and plotting work.</
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>64 spheres, volume fraction 0.098
 </pre></div>
 </div>
-<img alt="../_images/09b20518cba8d448f3b0672f70540d845373c50827519108206c2d94a64d58a2.png" src="../_images/09b20518cba8d448f3b0672f70540d845373c50827519108206c2d94a64d58a2.png" />
-</div>
+<img alt="../_images/09b20518cba8d448f3b0672f70540d845373c50827519108206c2d94a64d58a2.png" src="../_images/09b20518cba8d448f3b0672f70540d845373c50827519108206c2d94a64d58a2.png"/>
+</div></div>
 </div>
 </section>
 <section id="one-line-to-check-equivariance">
@@ -579,13 +546,56 @@ velocity rotates or reflects with it,</p>
 \[
 f(g \cdot \text{input}) = g\, f(\text{input}) \qquad \text{for every } g \in O(3).
 \]</div>
+<p>The two words used throughout the course, side by side:</p>
+<div class="dm-figure">
+  <div class="dm-kicker">Two words used everywhere in this course</div>
+  <div class="dm-two">
+    <div class="dm-panel">
+      <svg class="dm-svg" viewBox="0 0 320 170" role="img" aria-label="Invariant: rotating two vectors leaves the cosine between them unchanged">
+        <defs><marker id="ive-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fv"/></marker>
+        <marker id="ive-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fm"/></marker></defs>
+        <circle cx="60" cy="80" r="6" class="fp"/><line x1="60" y1="80" x2="110" y2="55" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="60" y1="80" x2="100" y2="115" class="lv" marker-end="url(#ive-v)"/>
+        <path d="M128 80 h52" class="lm" marker-end="url(#ive-m)"/><text x="154" y="72" text-anchor="middle" font-size="12" class="t-mute">rotate g</text>
+        <text x="114" y="52" font-size="12" class="t-mono t-v">a</text><text x="104" y="128" font-size="12" class="t-mono t-v">b</text>
+        <circle cx="230" cy="80" r="6" class="fp"/><line x1="230" y1="80" x2="247.7" y2="27.0" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="230" y1="80" x2="283.0" y2="76.5" class="lv" marker-end="url(#ive-v)"/>
+        <text x="252" y="24" font-size="12" class="t-mono t-v">ga</text><text x="288" y="82" font-size="12" class="t-mono t-v">gb</text>
+        <circle cx="30" cy="150" r="5" class="fs"/><text x="41" y="154" font-size="12" class="t-mono t-s">cos(a,b) = 0.38</text>
+        <circle cx="192" cy="150" r="5" class="fs"/><text x="203" y="154" font-size="12" class="t-mono t-s">cos(a,b) = 0.38</text>
+      </svg>
+      <h4 class="dm-s">Invariant: the number stays put</h4>
+      <div class="dm-formula">f(g·input) = f(input)</div>
+      <p class="dm-note">Lengths, dot products, cosines, and the scalars |q<sub>j</sub>|, ρ, φ<sub>j</sub>. For any orthogonal g: (ga)·(gb) = a·b.</p>
+    </div>
+    <div class="dm-panel">
+      <svg class="dm-svg" viewBox="0 0 320 170" role="img" aria-label="Equivariant: rotating the input rotates the vector output by the same g">
+        <defs><marker id="ive-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fo"/></marker></defs>
+        <circle cx="60" cy="80" r="6" class="fp"/><line x1="60" y1="80" x2="110" y2="55" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="60" y1="80" x2="100" y2="115" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="60" y1="80" x2="125" y2="88" class="lo" stroke-width="3.2" marker-end="url(#ive-o)"/>
+        <path d="M132 80 h52" class="lm" marker-end="url(#ive-m)"/><text x="158" y="72" text-anchor="middle" font-size="12" class="t-mute">rotate g</text>
+        <text x="114" y="52" font-size="12" class="t-mono t-v">a</text><text x="104" y="128" font-size="12" class="t-mono t-v">b</text>
+        <circle cx="230" cy="80" r="6" class="fp"/><line x1="230" y1="80" x2="247.7" y2="27.0" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="230" y1="80" x2="283.0" y2="76.5" class="lv" marker-end="url(#ive-v)"/>
+        <line x1="230" y1="80" x2="281.6" y2="39.7" class="lo" stroke-width="3.2" marker-end="url(#ive-o)"/>
+        <text x="236" y="24" font-size="12" class="t-mono t-v">ga</text><text x="288" y="82" font-size="12" class="t-mono t-v">gb</text>
+        <text x="92" y="154" font-size="13" class="t-mono t-o" text-anchor="middle">u</text>
+        <text x="245" y="154" font-size="13" class="t-mono t-o" text-anchor="middle">g u</text>
+      </svg>
+      <h4 class="dm-v">Equivariant: the arrow turns with it</h4>
+      <div class="dm-formula">f(g·input) = g f(input)</div>
+      <p class="dm-note">The predicted velocity must behave like this. A0 and model B both do, to float64 round-off (errors around 1e−16).</p>
+    </div>
+  </div>
+</div>
 <p>We never take such a claim on trust. <code class="docutils literal notranslate"><span class="pre">check_equivariance</span></code> draws random orthogonal matrices (about half of them
 with <span class="math notranslate nohighlight">\(\det g = -1\)</span>, so reflections are always included), applies them to the inputs, and compares in float64.
 The A0 model takes three tensors per query point and neighbour: scalars (unchanged by <span class="math notranslate nohighlight">\(g\)</span>), the particle state
 direction <span class="math notranslate nohighlight">\(e_j\)</span> and the offset <span class="math notranslate nohighlight">\(x_{fj}\)</span> (both vectors).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MiniA0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.equivariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_equivariance</span>
 
@@ -600,10 +610,11 @@ direction <span class="math notranslate nohighlight">\(e_j\)</span> and the offs
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  MiniA0: max error 1.1e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The error is at the level of float64 round-off (about <span class="math notranslate nohighlight">\(10^{-16}\)</span>): the symmetry holds exactly, by construction.</p>
 <section id="failure-before-success">
@@ -613,7 +624,7 @@ vector to its output, as an ordinary <code class="docutils literal notranslate">
 the input, so it breaks rotation equivariance:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bias</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bias</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 <span class="n">broken</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">model</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">bias</span>
 
 <span class="k">try</span><span class="p">:</span>
@@ -624,13 +635,46 @@ the input, so it breaks rotation equivariance:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  MiniA0 + bias: max error 1.9e-01 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: MiniA0 + bias: equivariance error 1.940e-01 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>This is why the vector layers of A0 have no bias. Lesson 02b returns to this point.</p>
+<p>The same failure, in a picture you can turn. The model below is built the way every model in this course is: invariant numbers times the input vectors. Rotate it, mirror it, then add the constant vector.</p>
+<div class="dm-figure" data-dm="rotate" data-bias="0,0.55">
+  <div class="dm-kicker">Interactive · rotate the input</div>
+  <div class="dm-title">Invariant numbers stay put, the velocity arrow turns, and a fixed vector breaks it</div>
+  <div class="dm-legend"><span><i class="dm-dot"></i>invariant (unchanged by any rotation or mirror)</span><span><i class="dm-arr"></i>vector (turns with the input)</span><span><i class="dm-dot" style="background:var(--dm-particle)"></i>particle</span><span><i class="dm-dot" style="background:var(--dm-out)"></i>query point x<sub>f</sub>, prediction u</span></div>
+  <div class="dm-grid-demo">
+    <div>
+      <svg class="dm-svg dm-stage" viewBox="-200 -170 400 340" role="img" aria-label="Four particles with slip arrows around a query point; rotating the configuration rotates the predicted velocity u"></svg>
+      <div class="dm-controls">
+        <label>rotate g <input data-role="rot" type="range" min="0" max="360" value="0" step="1" aria-label="rotation angle in degrees"><span data-role="rotv" class="dm-val">0°</span></label>
+        <label><input data-role="mir" type="checkbox"> mirror (det g = −1)</label>
+        <label><input data-role="naive" type="checkbox" style="accent-color:var(--dm-bad)"> add a fixed bias vector b, as an <code>nn.Linear</code> bias would</label>
+      </div>
+      <div data-role="readout" class="dm-readout" aria-live="polite"></div>
+    </div>
+    <div>
+      <h4>What the learned part sees</h4>
+      <div class="dm-tbl"><table class="dm-table" aria-label="invariant inputs and coefficients">
+        <thead><tr><th>j</th><th>|x<sub>fj</sub>|</th><th>x̂<sub>fj</sub>·e<sub>j</sub></th><th>a<sub>j</sub></th><th>b<sub>j</sub></th></tr></thead>
+        <tbody data-role="invtab"></tbody></table></div>
+      <p class="dm-note">The blue numbers never change while you drag. They are all a model built from invariants gets.</p>
+      <h4 style="margin-top:.7rem">What does change</h4>
+      <div class="dm-tbl"><table class="dm-table" aria-label="lab-frame components">
+        <thead><tr><th>lab-frame component</th><th>value</th></tr></thead>
+        <tbody><tr><td>e<sub>1</sub> along lab x</td><td data-role="lab" class="dm-chg"></td></tr>
+        <tr><td>x<sub>f1</sub> along lab x</td><td data-role="lab" class="dm-chg"></td></tr>
+        <tr><td>u along lab x</td><td data-role="lab" class="dm-chg"></td></tr></tbody></table></div>
+      <div class="dm-callout" style="font-size:.84rem">u = Σ<sub>j</sub> a<sub>j</sub> <span class="dm-v">x<sub>fj</sub></span> + b<sub>j</sub> <span class="dm-v">e<sub>j</sub></span> with toy coefficients a<sub>j</sub> = 0.6 cos θ<sub>j</sub>/r<sub>j</sub><sup>2</sup>, b<sub>j</sub> = 0.7/r<sub>j</sub>. Drawn in 2D; the same holds for any rotation or reflection in 3D.</div>
+    </div>
+  </div>
+  <p class="dm-cap">This is the form every model in the course takes (Lessons 02a, 02c and 05f): invariant coefficients times the input vectors. Rotating or mirroring the input leaves r<sub>j</sub>, cos θ<sub>j</sub>, a<sub>j</sub> and b<sub>j</sub> unchanged, so u turns exactly with it, which is what <code>check_equivariance</code> measures. Tick the box to add a constant vector, as in the broken model above: it points the same way however the input is turned, and the arrow leaves the grey band as soon as you rotate.</p>
+</div>
 </section>
 </section>
 <section id="summary">
@@ -748,17 +792,15 @@ equivariance and the e3nn library from first principles.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-environment">1. Install the environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-course-utils">2. Finding <code class="docutils literal notranslate"><span class="pre">course_utils</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-look-at-the-toy-problem">3. A first look at the toy problem</a></li>
@@ -814,8 +856,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

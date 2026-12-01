@@ -443,6 +443,12 @@ ax.set_title("damping moves the spectrum into (-1, 1)")
 plt.tight_layout(); plt.show()
 ```
 
+Try it yourself. The widget keeps only the two ends of this spectrum, the slowest and the fastest mode, and shows how each one's error evolves for the damping you choose.
+
+```{raw} html
+:file: ../demos/damping.html
+```
+
 The theory predicts the number of updates to reach a tolerance: about
 $\log(\text{tol}/R_0)/\log c(\alpha)$. We compare that with the solver across a range of $\alpha$.
 

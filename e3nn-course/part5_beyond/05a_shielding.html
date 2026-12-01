@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05a_shielding';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Attention from scratch: queries, keys, values" href="05b_attention_from_scratch.html" />
     <link rel="prev" title="A worked toy case: fixed versus refined" href="../part4_training/04d_worked_case.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-three-body-effect-shielding">1. A three-body effect: shielding</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shielding-in-the-full-toy">1.1 Shielding in the full toy</a></li>
 </ul>
@@ -461,7 +425,7 @@ No transformer background is needed: Section 3 gives a compact introduction, and
 <a class="reference internal" href="05b_attention_from_scratch.html"><span class="std std-doc">05b</span></a> to <a class="reference internal" href="05e_transformer_block.html"><span class="std std-doc">05e</span></a> take each piece further.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -530,7 +494,7 @@ particle <span class="math notranslate nohighlight">\(k\)</span> moved over the 
 “neighbours” (<span class="math notranslate nohighlight">\(j\)</span> and <span class="math notranslate nohighlight">\(k\)</span>) per query, written as offsets from the query point.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sigma</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">1.0</span>          <span class="c1"># the shielding strength and width used in this lesson (tau = 0.1)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sigma</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">1.0</span>          <span class="c1"># the shielding strength and width used in this lesson (tau = 0.1)</span>
 
 <span class="n">x_q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>                       <span class="c1"># query point; particle j sits at the origin</span>
 <span class="n">g1</span><span class="p">,</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mi">141</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
@@ -554,8 +518,9 @@ particle <span class="math notranslate nohighlight">\(k\)</span> moved over the 
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/fd60ec03e3e50c5cbb6acda000c59fc14d0b070a724e7ed4e7a2d9ce65b383bf.png" src="../_images/fd60ec03e3e50c5cbb6acda000c59fc14d0b070a724e7ed4e7a2d9ce65b383bf.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/fd60ec03e3e50c5cbb6acda000c59fc14d0b070a724e7ed4e7a2d9ce65b383bf.png" src="../_images/fd60ec03e3e50c5cbb6acda000c59fc14d0b070a724e7ed4e7a2d9ce65b383bf.png"/>
+</div></div>
 </div>
 <p>When <span class="math notranslate nohighlight">\(k\)</span> sits in the dark band around the dashed segment between <span class="math notranslate nohighlight">\(j\)</span> and the query point, it removes most
 of <span class="math notranslate nohighlight">\(j\)</span>’s contribution. Away from the segment it does nothing.</p>
@@ -566,7 +531,7 @@ particle can shadow every disturbance. The flow changes visibly. In particular, 
 of particles become quieter.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snap_plain</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">n_particles</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snap_plain</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">n_particles</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">snap_shield</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">n_particles</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">shielding</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">shield_width</span><span class="o">=</span><span class="n">width</span><span class="p">)</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">))</span>
@@ -581,8 +546,9 @@ of particles become quieter.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/dece347e0cd62a61004aad9a4d68846052dce3c495484c4fda80a14d0200fcbd.png" src="../_images/dece347e0cd62a61004aad9a4d68846052dce3c495484c4fda80a14d0200fcbd.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/dece347e0cd62a61004aad9a4d68846052dce3c495484c4fda80a14d0200fcbd.png" src="../_images/dece347e0cd62a61004aad9a4d68846052dce3c495484c4fda80a14d0200fcbd.png"/>
+</div></div>
 </div>
 <p>The full-toy field depends on particles beyond the <span class="math notranslate nohighlight">\(M\)</span> nearest, and also on the slip states. That mixes two
 questions: what a model can <em>see</em>, and what it can <em>express</em>. To isolate the second question, the rest of
@@ -600,7 +566,7 @@ from <code class="docutils literal notranslate"><span class="pre">(scalars,</spa
 implementation in <code class="docutils literal notranslate"><span class="pre">toy_data</span></code> applied to the same <span class="math notranslate nohighlight">\(M\)</span> particles:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="mi">8</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="n">snap_chk</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">n_particles</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">pts</span> <span class="o">=</span> <span class="n">snap_chk</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">inp</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">neighbour_inputs</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="n">snap_chk</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">snap_chk</span><span class="o">.</span><span class="n">slip</span><span class="p">,</span> <span class="n">snap_chk</span><span class="o">.</span><span class="n">phi_local</span><span class="p">,</span> <span class="n">snap_chk</span><span class="o">.</span><span class="n">density_ratio</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
@@ -619,17 +585,18 @@ implementation in <code class="docutils literal notranslate"><span class="pre">t
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>neighbour-set target vs toy_data rule: max |difference| = 1.11e-16
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The target must have the same symmetries as the physics: it rotates and reflects with the inputs, and it
 does not depend on the order of the neighbours. Each neighbour’s contribution is <em>permutation-equivariant</em>:
 shuffle the neighbours and the contributions are shuffled the same way.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">args64</span> <span class="o">=</span> <span class="p">(</span><span class="n">inp</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">args64</span> <span class="o">=</span> <span class="p">(</span><span class="n">inp</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
 <span class="n">kinds</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"scalar"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">)</span>
 <span class="n">target_fn</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">shielded_target</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
 <span class="n">contrib_fn</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">shielded_contributions</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
@@ -640,12 +607,13 @@ shuffle the neighbours and the contributions are shuffled the same way.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  shielded target, O(3): max error 3.3e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  shielded target, neighbour order: max error 2.2e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  per-neighbour contributions: max error 1.1e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 </section>
@@ -667,7 +635,7 @@ particles might be.</p>
 particle <span class="math notranslate nohighlight">\(k\)</span> whose removal changes the other contributions the most, and delete it.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The same neighbour set with neighbour k removed (M - 1 neighbours)."""</span>
     <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">k</span><span class="p">]</span>
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="p">[:,</span> <span class="n">keep</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">)</span>
@@ -705,6 +673,7 @@ particle <span class="math notranslate nohighlight">\(k\)</span> whose removal c
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>query point 2, deleting its neighbour number 2
 truth (shielded)  max over j != k of |change in message j| = 1.33e-01
 PairMLP           max over j != k of |change in message j| = 1.73e-18
@@ -712,7 +681,7 @@ MiniA0            max over j != k of |change in message j| = 1.10e-17
 MiniB             max over j != k of |change in message j| = 1.74e-03
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The pairwise models’ messages do not move: the change is zero up to float64 round-off. Mathematically it
 is exactly zero; the printed values are the last bits of floating-point arithmetic. The truth’s
@@ -721,7 +690,7 @@ untrained, because its message <span class="math notranslate nohighlight">\(j\)<
 neighbour:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">k_star</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">k_star</span><span class="p">]</span>
 <span class="n">floor</span> <span class="o">=</span> <span class="mf">1e-20</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
 <span class="n">wbar</span> <span class="o">=</span> <span class="mf">0.2</span>
@@ -737,8 +706,9 @@ neighbour:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/0ea510e5dff368a251255969efe71f06dd8d8376d32483f81a57578ba26c113a.png" src="../_images/0ea510e5dff368a251255969efe71f06dd8d8376d32483f81a57578ba26c113a.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/0ea510e5dff368a251255969efe71f06dd8d8376d32483f81a57578ba26c113a.png" src="../_images/0ea510e5dff368a251255969efe71f06dd8d8376d32483f81a57578ba26c113a.png"/>
+</div></div>
 </div>
 <p>Note the logarithmic axis. The PairMLP and MiniA0 bars sit at float64 round-off, far below the truth’s
 changes and below the untrained transformer’s small but genuine ones. A change that is <em>exactly</em> zero
@@ -755,7 +725,7 @@ both). What shielding needs is <strong>coefficients that depend on the other nei
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.equivariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">span_residual</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.equivariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">span_residual</span>
 
 <span class="n">s_vec</span> <span class="o">=</span> <span class="n">args64</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">args64</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>                       <span class="c1"># s_j = |q_j| e_j</span>
 <span class="n">res_target</span> <span class="o">=</span> <span class="n">span_residual</span><span class="p">(</span><span class="n">contrib_fn</span><span class="p">(</span><span class="o">*</span><span class="n">args64</span><span class="p">),</span> <span class="n">args64</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">s_vec</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
@@ -767,11 +737,12 @@ both). What shielding needs is <strong>coefficients that depend on the other nei
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>shielded contributions: max distance from span(x_fj, s_j) = 7.1e-16
 MiniB messages:         max distance from span(x_fj, e_j) = 8.4e-16
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="attention-in-brief">
@@ -862,7 +833,7 @@ three-body effect. We build two targets on the same inputs: <span class="math no
 for testing, split by snapshot as in Lesson 04a.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snaps</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">seed0</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snaps</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">seed0</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">make_dataset</span><span class="p">(</span><span class="n">snaps</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">M</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"backflow"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"true"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># frame unused: y is replaced</span>
 <span class="n">y_pairs</span> <span class="o">=</span> <span class="n">shielded_target</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span>            <span class="c1"># sigma = 0</span>
 <span class="n">y_shield</span> <span class="o">=</span> <span class="n">shielded_target</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">],</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>  <span class="c1"># sigma = 0.95</span>
@@ -880,11 +851,12 @@ for testing, split by snapshot as in Lesson 04a.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>6000 training rows, 3000 test rows, M = 8
 size of the three-body part |y_shield - y_pairs| / |y_pairs| = 0.37
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Three models, all exactly O(3)-equivariant and all with output <span class="math notranslate nohighlight">\(\sum_j a_j \mathbf x_{fj} + b_j \mathbf e_j\)</span>:</p>
 <ul class="simple">
@@ -897,7 +869,7 @@ passed as <code class="docutils literal notranslate"><span class="pre">val</span
 model or stop training.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">recipes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"PairMLP"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">PairMLP</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"MiniA0"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">MiniA0</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"MiniB"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">MiniB</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">recipes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"PairMLP"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">PairMLP</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"MiniA0"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">MiniA0</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"MiniB"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">MiniB</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
 <span class="n">LR</span><span class="p">,</span> <span class="n">EPOCHS</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="mi">40</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">make</span> <span class="ow">in</span> <span class="n">recipes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">param_count</span><span class="p">(</span><span class="n">make</span><span class="p">())</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2"> parameters"</span><span class="p">)</span>
@@ -917,6 +889,7 @@ model or stop training.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PairMLP    8898 parameters
 MiniA0    17152 parameters
 MiniB     18730 parameters
@@ -940,7 +913,7 @@ MiniB     18730 parameters
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>shielded  MiniB    test R^2 = 0.9667   (10 s)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -949,7 +922,7 @@ MiniB     18730 parameters
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
 <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">recipes</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>          <span class="c1"># one line per model: control -&gt; shielded</span>
     <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">results</span><span class="p">[(</span><span class="s2">"control"</span><span class="p">,</span> <span class="n">n</span><span class="p">)],</span> <span class="n">results</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
@@ -970,8 +943,9 @@ MiniB     18730 parameters
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/339b6c3f88afa1ee049f80676e990c69932a0e074c0b1a8355c905437b0a299a.png" src="../_images/339b6c3f88afa1ee049f80676e990c69932a0e074c0b1a8355c905437b0a299a.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/339b6c3f88afa1ee049f80676e990c69932a0e074c0b1a8355c905437b0a299a.png" src="../_images/339b6c3f88afa1ee049f80676e990c69932a0e074c0b1a8355c905437b0a299a.png"/>
+</div></div>
 </div>
 <p>The left panel is a dot plot, not a bar chart, because only the <em>differences</em> matter: read the length of
 each model’s line, from its control score (blue) down to its shielded score (orange).</p>
@@ -993,23 +967,24 @@ pairwise models and MiniB stays.</p>
 pairwise model can capture only the part of <span class="math notranslate nohighlight">\(\Delta\)</span> that is itself close to a sum of pair terms.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
     <span class="n">drop_</span> <span class="o">=</span> <span class="n">results</span><span class="p">[(</span><span class="s2">"control"</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span> <span class="o">-</span> <span class="n">results</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> control </span><span class="si">{</span><span class="n">results</span><span class="p">[(</span><span class="s1">'control'</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  shielded </span><span class="si">{</span><span class="n">results</span><span class="p">[(</span><span class="s1">'shielded'</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  drop </span><span class="si">{</span><span class="n">drop_</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PairMLP  control 0.9993  shielded 0.9292  drop 0.0701
 MiniA0   control 0.9958  shielded 0.9230  drop 0.0728
 MiniB    control 0.9985  shielded 0.9667  drop 0.0318
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tr</span><span class="p">,</span> <span class="n">te</span> <span class="o">=</span> <span class="n">tasks</span><span class="p">[</span><span class="s2">"shielded"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tr</span><span class="p">,</span> <span class="n">te</span> <span class="o">=</span> <span class="n">tasks</span><span class="p">[</span><span class="s2">"shielded"</span><span class="p">]</span>
 <span class="n">test_rows</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"snapshot"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">4</span>
 <span class="n">dy</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_shield</span> <span class="o">-</span> <span class="n">y_pairs</span><span class="p">)[</span><span class="n">test_rows</span><span class="p">]</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
 <span class="n">y0</span> <span class="o">=</span> <span class="n">y_pairs</span><span class="p">[</span><span class="n">test_rows</span><span class="p">]</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
@@ -1020,12 +995,13 @@ MiniB    control 0.9985  shielded 0.9667  drop 0.0318
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PairMLP  R^2 on the three-body part only: 0.592
 MiniA0   R^2 on the three-body part only: 0.556
 MiniB    R^2 on the three-body part only: 0.808
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1034,7 +1010,7 @@ MiniB    R^2 on the three-body part only: 0.808
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="s2">"PairMLP"</span><span class="p">,</span> <span class="s2">"MiniB"</span><span class="p">)):</span>
     <span class="n">pred</span> <span class="o">=</span> <span class="n">predict</span><span class="p">(</span><span class="n">trained</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="n">name</span><span class="p">)],</span> <span class="n">te</span><span class="p">)</span>
     <span class="n">cu</span><span class="o">.</span><span class="n">plotting</span><span class="o">.</span><span class="n">parity_plot</span><span class="p">(</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y0</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s2">"x-component"</span><span class="p">,</span> <span class="s2">"y-component"</span><span class="p">,</span> <span class="s2">"z-component"</span><span class="p">),</span>
@@ -1046,8 +1022,9 @@ MiniB    R^2 on the three-body part only: 0.808
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/240232e387767598d3471f2db8baab42d774d54d17c46ca4f4df4462430abe39.png" src="../_images/240232e387767598d3471f2db8baab42d774d54d17c46ca4f4df4462430abe39.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/240232e387767598d3471f2db8baab42d774d54d17c46ca4f4df4462430abe39.png" src="../_images/240232e387767598d3471f2db8baab42d774d54d17c46ca4f4df4462430abe39.png"/>
+</div></div>
 </div>
 </section>
 <section id="what-the-transformer-learned-and-its-symmetries">
@@ -1058,7 +1035,7 @@ returns each block’s weights <span class="math notranslate nohighlight">\(a_{j
 same query point, in the same layout: row <span class="math notranslate nohighlight">\(j\)</span>, column <span class="math notranslate nohighlight">\(k\)</span> says how strongly <span class="math notranslate nohighlight">\(k\)</span> shades <span class="math notranslate nohighlight">\(j\)</span>’s contribution.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mB</span> <span class="o">=</span> <span class="n">trained</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="s2">"MiniB"</span><span class="p">)]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mB</span> <span class="o">=</span> <span class="n">trained</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="s2">"MiniB"</span><span class="p">)]</span>
 <span class="n">one32</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">float</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">one</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">mB</span><span class="p">(</span><span class="o">*</span><span class="n">one32</span><span class="p">)</span>
@@ -1083,8 +1060,9 @@ same query point, in the same layout: row <span class="math notranslate nohighli
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e52a1d866f27c9ecd132091689b203629ff2e013095648a34f43b592531ff1f0.png" src="../_images/e52a1d866f27c9ecd132091689b203629ff2e013095648a34f43b592531ff1f0.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/e52a1d866f27c9ecd132091689b203629ff2e013095648a34f43b592531ff1f0.png" src="../_images/e52a1d866f27c9ecd132091689b203629ff2e013095648a34f43b592531ff1f0.png"/>
+</div></div>
 </div>
 <p>The dashed line marks column <span class="math notranslate nohighlight">\(k\)</span>, the neighbour deleted in Section 2. In the right panel that column shows
 whom <span class="math notranslate nohighlight">\(k\)</span> shades. The two attention panels share one colour scale. Attention weights do not explain a model,
@@ -1106,7 +1084,7 @@ over tokens, with and without an additive pair bias that is permuted along with 
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">test64</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">te</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">64</span><span class="p">]</span><span class="o">.</span><span class="n">double</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scalars"</span><span class="p">,</span> <span class="s2">"e_j"</span><span class="p">,</span> <span class="s2">"x_fj"</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">test64</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">te</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">64</span><span class="p">]</span><span class="o">.</span><span class="n">double</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scalars"</span><span class="p">,</span> <span class="s2">"e_j"</span><span class="p">,</span> <span class="s2">"x_fj"</span><span class="p">))</span>
 <span class="n">models64</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">trained</span><span class="p">[(</span><span class="s2">"shielded"</span><span class="p">,</span> <span class="n">name</span><span class="p">)])</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
 
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models64</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -1118,6 +1096,7 @@ over tokens, with and without an additive pair bias that is permuted along with 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  PairMLP: neighbour order (invariant): max error 1.1e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  MiniA0: neighbour order (invariant): max error 2.2e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  MiniB: neighbour order (invariant): max error 4.4e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
@@ -1127,11 +1106,11 @@ PASS  MiniA0: O(3): max error 1.8e-15 (tol 1e-12)  [5 random g in O(3), det = [-
 PASS  MiniB: O(3): max error 6.1e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.attention</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformerBlock</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.attention</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformerBlock</span>
 
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">block</span> <span class="o">=</span> <span class="n">TransformerBlock</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
@@ -1159,11 +1138,12 @@ PASS  MiniB: O(3): max error 6.1e-16 (tol 1e-12)  [5 random g in O(3), det = [-1
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  transformer block (no bias): max error 2.9e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 PASS  transformer block with pair bias: max error 6.7e-16 (tol 1e-12)  [3 random permutations of tokens and pairs]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>All errors are at round-off level. Attention adds what the sum lacked, an interaction between neighbours,
 without giving up any symmetry.</p>
@@ -1254,15 +1234,15 @@ share of the target is something it cannot express. MiniB keeps a clear lead.</p
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>MolSSI e3nn course <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for equivariance and irreps:
+<li><p>MolSSI e3nn course <span id="id1">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for equivariance and irreps:
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">https://molssi-ai.github.io/e3nn-course/book/intro.html</a>.</p></li>
-<li><p>Attention and the transformer block: <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id13" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>.</p></li>
+<li><p>Attention and the transformer block: <span id="id2">[<a class="reference internal" href="../appendix/references.html#id18" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>.</p></li>
 <li><p>Sum aggregation over sets (Deep Sets) and attention over sets (Set Transformer):
-<span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id15" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>, <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id14" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>.</p></li>
+<span id="id3">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>, <span id="id4">[<a class="reference internal" href="../appendix/references.html#id16" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>.</p></li>
 <li><p>Equivariant message passing that also mixes neighbours through many-body terms:
-<span class="bibtex-citation" id="id5">[<a class="reference internal" href="../appendix/references.html#id20" title="Víctor Garcia Satorras, Emiel Hoogeboom, and Max Welling. E(n) equivariant graph neural networks. In Proceedings of the 38th International Conference on Machine Learning, 9323–9332. 2021.">Satorras <em>et al.</em>, 2021</a>]</span>, <span class="bibtex-citation" id="id6">[<a class="reference internal" href="../appendix/references.html#id21" title="Ilyes Batatia, David P. Kovacs, Gregor N. C. Simm, Christoph Ortner, and Gábor Csányi. Mace: higher order equivariant message passing neural networks for fast and accurate force fields. In Advances in Neural Information Processing Systems, volume 35. 2022.">Batatia <em>et al.</em>, 2022</a>]</span>.</p></li>
+<span id="id5">[<a class="reference internal" href="../appendix/references.html#id17" title="Víctor Garcia Satorras, Emiel Hoogeboom, and Max Welling. E(n) equivariant graph neural networks. In Proceedings of the 38th International Conference on Machine Learning, 9323–9332. 2021.">Satorras <em>et al.</em>, 2021</a>]</span>, <span id="id6">[<a class="reference internal" href="../appendix/references.html#id11" title="Ilyes Batatia, David P. Kovacs, Gregor N. C. Simm, Christoph Ortner, and Gábor Csányi. Mace: higher order equivariant message passing neural networks for fast and accurate force fields. In Advances in Neural Information Processing Systems, volume 35. 2022.">Batatia <em>et al.</em>, 2022</a>]</span>.</p></li>
 <li><p>Hydrodynamic interactions in suspensions, the physics the toy only caricatures:
-<span class="bibtex-citation" id="id7">[<a class="reference internal" href="../appendix/references.html#id17" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>, <span class="bibtex-citation" id="id8">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>.</p></li>
+<span id="id7">[<a class="reference internal" href="../appendix/references.html#id14" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>, <span id="id8">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>.</p></li>
 </ul>
 </section>
 </section>
@@ -1322,17 +1302,15 @@ share of the target is something it cannot express. MiniB keeps a clear lead.</p
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-three-body-effect-shielding">1. A three-body effect: shielding</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shielding-in-the-full-toy">1.1 Shielding in the full toy</a></li>
 </ul>
@@ -1393,8 +1371,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

@@ -113,6 +113,12 @@ $$
 f(g \cdot \text{input}) = g\, f(\text{input}) \qquad \text{for every } g \in O(3).
 $$
 
+The two words used throughout the course, side by side:
+
+```{raw} html
+:file: ../demos/inv_vs_equiv.html
+```
+
 We never take such a claim on trust. `check_equivariance` draws random orthogonal matrices (about half of them
 with $\det g = -1$, so reflections are always included), applies them to the inputs, and compares in float64.
 The A0 model takes three tensors per query point and neighbour: scalars (unchanged by $g$), the particle state
@@ -151,6 +157,12 @@ except AssertionError as err:
 ```
 
 This is why the vector layers of A0 have no bias. Lesson 02b returns to this point.
+
+The same failure, in a picture you can turn. The model below is built the way every model in this course is: invariant numbers times the input vectors. Rotate it, mirror it, then add the constant vector.
+
+```{raw} html
+:file: ../demos/rotate_full.html
+```
 
 ## Summary
 
