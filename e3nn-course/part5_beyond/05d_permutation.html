@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05d_permutation';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="The transformer block: residuals, LayerNorm and the feed-forward network" href="05e_transformer_block.html" />
     <link rel="prev" title="Multiple heads and masking" href="05c_multihead_masking.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#particles-have-no-order">1. Particles have no order</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attention-is-permutation-equivariant">2. Attention is permutation-equivariant</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pair-quantities-move-with-both-indices">2.1 Pair quantities move with both indices</a></li>
@@ -454,11 +418,11 @@ through token order. This is a preview of <a class="reference internal" href="05
 neighbours, the offsets <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span>), <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a> (shielding, a three-body effect),
 and <a class="reference internal" href="05b_attention_from_scratch.html"><span class="std std-doc">Lessons 05b</span></a> and <a class="reference internal" href="05c_multihead_masking.html"><span class="std std-doc">05c</span></a> (queries, keys and
 values; heads and masks). Equivariance under rotations is covered in the
-<a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">MolSSI e3nn course</a> <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>.
+<a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">MolSSI e3nn course</a> <span id="id1">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>.
 This lesson is about a different symmetry: relabelling.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -496,7 +460,7 @@ followed by a sum, which is invariant because addition does not care about order
 same suspension.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snaps</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snaps</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">snap</span> <span class="o">=</span> <span class="n">snaps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">pts</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
@@ -524,14 +488,15 @@ same suspension.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f376d2fb4840eef20bc9baf6adf0dd682168d6ab2878f244ed217c4fa87825d7.png" src="../_images/f376d2fb4840eef20bc9baf6adf0dd682168d6ab2878f244ed217c4fa87825d7.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/f376d2fb4840eef20bc9baf6adf0dd682168d6ab2878f244ed217c4fa87825d7.png" src="../_images/f376d2fb4840eef20bc9baf6adf0dd682168d6ab2878f244ed217c4fa87825d7.png"/>
+</div></div>
 </div>
 <p>Each colour is one particle, and it keeps its colour in both panels; only the number written on it changes.
 The particles are projected onto the <span class="math notranslate nohighlight">\(x\)</span>-<span class="math notranslate nohighlight">\(y\)</span> plane, so circles can overlap in the picture although the
 spheres do not overlap in 3D.</p>
 <p><strong>Deep Sets.</strong> Zaheer et al. proved that every permutation-invariant function of a set drawn from a
-<em>countable</em> domain can be written as <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id15" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span></p>
+<em>countable</em> domain can be written as <span id="id2">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span></p>
 <div class="math notranslate nohighlight">
 \[
 f(\mathbf X) = \rho\Big(\sum_{j=1}^{M} \varphi(\mathbf x_j)\Big),
@@ -550,7 +515,7 @@ shows that they behave very differently on a target where neighbours affect each
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Schematic: Deep Sets pools first and compares later; attention compares pairs first and pools later.</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Schematic: Deep Sets pools first and compares later; attention compares pairs first and pools later.</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">))</span>
 <span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">cols4</span> <span class="o">=</span> <span class="p">[</span><span class="n">IDENTITY</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
@@ -595,8 +560,9 @@ shows that they behave very differently on a target where neighbours affect each
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/85d0ccc3e7fcf3a2d68ce362a8e42f389a23b62e9934e90d12d16b76bcfb528d.png" src="../_images/85d0ccc3e7fcf3a2d68ce362a8e42f389a23b62e9934e90d12d16b76bcfb528d.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/85d0ccc3e7fcf3a2d68ce362a8e42f389a23b62e9934e90d12d16b76bcfb528d.png" src="../_images/85d0ccc3e7fcf3a2d68ce362a8e42f389a23b62e9934e90d12d16b76bcfb528d.png"/>
+</div></div>
 </div>
 <p>Both are permutation-invariant. The difference is <em>when</em> neighbours meet. In Deep Sets, neighbour <span class="math notranslate nohighlight">\(j\)</span> and
 neighbour <span class="math notranslate nohighlight">\(k\)</span> only meet inside the pooled vector, after each has been encoded on its own. In attention,
@@ -627,11 +593,33 @@ per-token MLP and residual additions, which act on each row separately and so ar
 over tokens at the end then gives an invariant output.</p>
 <p>Notice what the proof does <em>not</em> need: any notion of which token is “first”. Attention compares every token
 with every other token through <span class="math notranslate nohighlight">\(\mathbf Q_j\cdot\mathbf K_k\)</span>. Tokens are told apart only by their content.</p>
+<p>Before checking it in code, check it by hand: relabel five tokens and watch the weight matrix.</p>
+<div class="dm-figure" data-dm="permutation">
+  <div class="dm-kicker">Interactive · relabel the neighbours</div>
+  <div class="dm-title">Shuffle the tokens: attention rows and columns move together, and each particle keeps its output</div>
+  <div class="dm-grid-demo">
+    <div>
+      <svg data-role="attn" class="dm-svg" viewBox="0 0 190 190" style="max-width:340px;margin:0 auto" role="img" aria-label="5 by 5 attention weight matrix whose rows and columns are labelled by particle; shuffling permutes rows and columns together"></svg>
+      <div class="dm-controls">
+        <button class="dm-btn" type="button" data-role="shuffle">shuffle the order</button>
+        <button class="dm-btn" type="button" data-role="reset">original order</button>
+        <label><input data-role="pe" type="checkbox" style="accent-color:var(--dm-bad)"> add a positional encoding by slot</label>
+      </div>
+    </div>
+    <div>
+      <p>Five tokens (particles #1 to #5, each a 2-number feature) go through one attention head: Q = XW<sub>Q</sub>, K = XW<sub>K</sub>, V = XW<sub>V</sub>, A = softmax(QKᵀ/√2), output AV. The matrix shows A with rows and columns in the current slot order.</p>
+      <p>Press shuffle. The particle labels on both axes are permuted, so A becomes PAPᵀ, and every particle's output row is the same numbers in a new slot: Attn(PX) = P Attn(X). The sum over tokens does not change at all.</p>
+      <p>Now tick the positional encoding. A fixed vector is added to each <em>slot</em>, not each particle, as a sequence model would do. After a shuffle a particle sits in a different slot, its features change, and its output changes with them.</p>
+    </div>
+  </div>
+  <div data-role="readout" class="dm-readout" aria-live="polite"></div>
+  <p class="dm-cap">Illustrative weights (2 × 2 matrices), computed live in your browser. Model B uses no positional encoding, and the pair bias b<sub>jk</sub> moves with both indices (Section 2.1), so relabelling permutes it the same way as A.</p>
+</div>
 <p>We write single-head attention out by hand and check it against <code class="docutils literal notranslate"><span class="pre">course_utils.attention.attention</span></code>, which
 Lesson 05b checked against PyTorch’s <code class="docutils literal notranslate"><span class="pre">F.scaled_dot_product_attention</span></code> (in float64 on the CPU, its plain math path):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">d</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="n">W_Q</span><span class="p">,</span> <span class="n">W_K</span><span class="p">,</span> <span class="n">W_V</span> <span class="o">=</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 
@@ -655,10 +643,11 @@ Lesson 05b checked against PyTorch’s <code class="docutils literal notranslate
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  attention by hand vs course_utils: max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Now the picture behind the proof. The left panel shows the attention weights <span class="math notranslate nohighlight">\(A\)</span> for the neighbour set of
 Section 1. The middle panel shows the weights after shuffling the tokens with the permutation of the
@@ -671,7 +660,7 @@ reordering both the rows and the columns, and get back exactly the left panel.</
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">attn_by_hand</span><span class="p">(</span><span class="n">x_one</span><span class="p">,</span> <span class="n">return_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">A_p</span> <span class="o">=</span> <span class="n">attn_by_hand</span><span class="p">(</span><span class="n">x_one</span><span class="p">[</span><span class="n">perm_demo</span><span class="p">],</span> <span class="n">return_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">inv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">perm_demo</span><span class="p">)</span>
@@ -692,18 +681,19 @@ reordering both the rows and the columns, and get back exactly the left panel.</
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/5c49aa6cd83540a161d5b9e62cbaa31b3ce5807d997959fd17a7dd835e9e1aa1.png" src="../_images/5c49aa6cd83540a161d5b9e62cbaa31b3ce5807d997959fd17a7dd835e9e1aa1.png" />
+<div class="output text_html">
+<img alt="../_images/5c49aa6cd83540a161d5b9e62cbaa31b3ce5807d997959fd17a7dd835e9e1aa1.png" src="../_images/5c49aa6cd83540a161d5b9e62cbaa31b3ce5807d997959fd17a7dd835e9e1aa1.png"/>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  P^T A' P  vs  A: max error 5.6e-17 (tol 1e-12)  [weights of the shuffled set, unshuffled]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The same check, done properly with <code class="docutils literal notranslate"><span class="pre">check_permutation</span></code> over random permutations, for attention by hand,
 for multi-head attention and a full transformer block from <code class="docutils literal notranslate"><span class="pre">course_utils.attention</span></code>, and for a sum over tokens
 after the block:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">mhsa</span> <span class="o">=</span> <span class="n">MultiHeadSelfAttention</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="n">block</span> <span class="o">=</span> <span class="n">TransformerBlock</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="n">embed</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
@@ -719,13 +709,14 @@ after the block:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  single-head attention: max error 3.4e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 PASS  multi-head attention: max error 2.8e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 PASS  transformer block: max error 3.4e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 PASS  block, then sum over tokens: max error 2.5e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <section id="pair-quantities-move-with-both-indices">
 <h3>2.1 Pair quantities move with both indices<a class="headerlink" href="#pair-quantities-move-with-both-indices" title="Link to this heading">#</a></h3>
@@ -736,7 +727,7 @@ permutes every argument along one axis, so if we pass a bias in as an extra inpu
 first axis only, and the check fails:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pair_distance</span><span class="p">(</span><span class="n">x_fj</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pair_distance</span><span class="p">(</span><span class="n">x_fj</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""(B, M, M): |x_fj - x_fk| = |r_k - r_j|, the distance between neighbours j and k."""</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">x_fj</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">x_fj</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 
@@ -752,17 +743,18 @@ first axis only, and the check fails:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  block, bias passed in and permuted on one axis only: max error 2.2e-01 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 caught: block, bias passed in and permuted on one axis only: permutation error 2.212e-01 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>That failure belongs to the test, not to the block. Relabel the bias the way the rule says, on both axes,
 <span class="math notranslate nohighlight">\(B \to PBP^\top\)</span>, and the same block passes:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">B64</span> <span class="o">=</span> <span class="n">pair_distance</span><span class="p">(</span><span class="n">X64</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">B64</span> <span class="o">=</span> <span class="n">pair_distance</span><span class="p">(</span><span class="n">X64</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">block_with_bias</span><span class="p">(</span><span class="n">X64</span><span class="p">,</span> <span class="n">B64</span><span class="p">)</span>
     <span class="n">gen</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -776,26 +768,28 @@ caught: block, bias passed in and permuted on one axis only: permutation error 2
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  block, bias passed in and relabelled on both axes: max error 3.3e-16 (tol 1e-12)  [3 random permutations]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>So passing a bias in is fine, as long as whoever relabels the tokens also relabels the bias on both axes.
 The robust way to guarantee that is to compute the bias <em>from the geometry, inside the model</em>. Then a
 relabelled input automatically produces the relabelled bias <span class="math notranslate nohighlight">\(P B P^\top\)</span>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">block_with_bias</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pair_distance</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="p">(</span><span class="n">X64</span><span class="p">,),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"equivariant"</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_permutation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">block_with_bias</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pair_distance</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="p">(</span><span class="n">X64</span><span class="p">,),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"equivariant"</span><span class="p">,</span>
                   <span class="n">name</span><span class="o">=</span><span class="s2">"block, bias computed from x_fj inside"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  block, bias computed from x_fj inside: max error 3.3e-16 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>This is the rule model B follows: its bias is a function of the pair features <span class="math notranslate nohighlight">\(P_{jk}\)</span>, which are computed
 from the offsets.</p>
@@ -806,7 +800,7 @@ from the offsets.</p>
 <p>In a sentence, order carries meaning: “dog bites man” and “man bites dog” use the same tokens. A language
 transformer must know where each word sits, and attention alone cannot tell it. So it adds a
 <strong>positional encoding</strong> <span class="math notranslate nohighlight">\(\mathbf p_i\)</span> to the features of the token in slot <span class="math notranslate nohighlight">\(i\)</span>. The original transformer
-uses sinusoids <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id13" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>:</p>
+uses sinusoids <span id="id3">[<a class="reference internal" href="../appendix/references.html#id18" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>:</p>
 <div class="math notranslate nohighlight">
 \[
 p_{i,2m} = \sin\!\big(i/10000^{2m/d}\big),\qquad p_{i,2m+1} = \cos\!\big(i/10000^{2m/d}\big).
@@ -816,7 +810,7 @@ what we do not want. Below is a small set model that we will use for the rest of
 choose what the tokens carry, whether a pair bias is used, and whether a positional encoding is added.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sinusoidal_encoding</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sinusoidal_encoding</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
     <span class="n">i</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)[</span><span class="kc">None</span><span class="p">]</span>
     <span class="n">pe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -885,7 +879,7 @@ choose what the tokens carry, whether a pair bias is used, and whether a positio
 <p>The same network with and without a positional encoding, untrained, in float64:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">args64</span> <span class="o">=</span> <span class="p">(</span><span class="n">inp</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">args64</span> <span class="o">=</span> <span class="p">(</span><span class="n">inp</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">inp</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">no_pe</span> <span class="o">=</span> <span class="n">SetAttention</span><span class="p">(</span><span class="n">tokens</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="n">with_pe</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">no_pe</span><span class="p">)</span>
@@ -900,18 +894,19 @@ choose what the tokens carry, whether a pair bias is used, and whether a positio
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  set model, no positional encoding: max error 6.3e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 FAIL  set model + positional encoding: max error 7.7e-02 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 caught: set model + positional encoding: permutation error 7.728e-02 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>A <strong>causal mask</strong>, which lets token <span class="math notranslate nohighlight">\(j\)</span> attend only to tokens <span class="math notranslate nohighlight">\(k \le j\)</span> (Lesson 05c), breaks the symmetry in
 the same way. It also gives the slots an order:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">causal_attention</span><span class="p">(</span><span class="n">x_fj</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">causal_attention</span><span class="p">(</span><span class="n">x_fj</span><span class="p">):</span>
     <span class="n">X</span> <span class="o">=</span> <span class="n">token_features</span><span class="p">(</span><span class="n">x_fj</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">attention</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">W_Q</span><span class="p">,</span> <span class="n">X</span> <span class="o">@</span> <span class="n">W_K</span><span class="p">,</span> <span class="n">X</span> <span class="o">@</span> <span class="n">W_V</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">causal_mask</span><span class="p">(</span><span class="n">x_fj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 
@@ -923,11 +918,12 @@ the same way. It also gives the slots an order:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  attention with a causal mask: max error 1.5e+00 (tol 1e-12)  [3 random permutations of axis 1 (equivariant)]
 caught: attention with a causal mask: permutation error 1.521e+00 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <section id="but-the-neighbours-are-sorted-nearest-first">
 <h3>3.1 “But the neighbours are sorted nearest-first”<a class="headerlink" href="#but-the-neighbours-are-sorted-nearest-first" title="Link to this heading">#</a></h3>
@@ -945,7 +941,7 @@ outward until it passes the fourth. Both stay inside the set of 8, so no particl
 during the sweep.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sorted_call</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x_fj</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sorted_call</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x_fj</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Sort the neighbours nearest-first (as neighbour_inputs does), then evaluate."""</span>
     <span class="n">order</span> <span class="o">=</span> <span class="n">x_fj</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">stable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">x_sorted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">take_along_dim</span><span class="p">(</span><span class="n">x_fj</span><span class="p">,</span> <span class="n">order</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -974,11 +970,12 @@ during the sweep.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>with rank encoding   largest step 1.68e-02   median step 1.95e-04   ratio     86.2
 no encoding          largest step 2.09e-04   median step 1.62e-04   ratio      1.3
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -987,7 +984,7 @@ no encoding          largest step 2.09e-04   median step 1.62e-04   ratio      1
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t_cross</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[(</span><span class="n">r_path</span> <span class="o">-</span> <span class="n">r_one</span><span class="p">[</span><span class="n">other</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">argmin</span><span class="p">()])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t_cross</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[(</span><span class="n">r_path</span> <span class="o">-</span> <span class="n">r_one</span><span class="p">[</span><span class="n">other</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">argmin</span><span class="p">()])</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
 
 <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -1037,8 +1034,9 @@ no encoding          largest step 2.09e-04   median step 1.62e-04   ratio      1
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/9a9d33e076234776221eb125ed482029e0117b2be32e27cb0ea81f1e8287cb6c.png" src="../_images/9a9d33e076234776221eb125ed482029e0117b2be32e27cb0ea81f1e8287cb6c.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/9a9d33e076234776221eb125ed482029e0117b2be32e27cb0ea81f1e8287cb6c.png" src="../_images/9a9d33e076234776221eb125ed482029e0117b2be32e27cb0ea81f1e8287cb6c.png"/>
+</div></div>
 </div>
 <p>Without an encoding, the output changes smoothly along the sweep. With the rank encoding, it jumps at the
 moment of the swap: the largest step is many times the typical step. The left panel shows why: the
@@ -1084,7 +1082,7 @@ C’s when A is in the line of sight. The full animation, with an interactive 3D
 invariant under rotations and reflections. We check both before training anything:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIGMA</span><span class="p">,</span> <span class="n">OCC_WIDTH</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">8</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SIGMA</span><span class="p">,</span> <span class="n">OCC_WIDTH</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">8</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">blocked_influence</span><span class="p">(</span><span class="n">scalars</span><span class="p">,</span> <span class="n">e_j</span><span class="p">,</span> <span class="n">x_fj</span><span class="p">):</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">x_fj</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
@@ -1097,18 +1095,19 @@ invariant under rotations and reflections. We check both before training anythin
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  target, neighbour order: max error 4.7e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  target, O(3): max error 1.9e-15 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Now the data: 2500 query points in each of six toy suspensions, the 8 nearest neighbours of each point,
 four suspensions for training and two for testing. We split by suspension, never by row (Lesson 04a). The
 target is standardised with the training mean and standard deviation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_dataset</span><span class="p">(</span><span class="n">snaps</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">2500</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">M</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"true"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">data</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocked_influence</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"e_j"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"x_fj"</span><span class="p">])</span>
 <span class="n">train_set</span><span class="p">,</span> <span class="n">test_set</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">split_by_snapshot</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
@@ -1122,10 +1121,11 @@ target is standardised with the training mean and standard deviation.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>train 10000 rows, test 5000 rows  (0.8 s)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Five models.</strong> All five are permutation-invariant by construction. They differ in <em>how</em> they combine
 neighbours and in <em>what</em> each token carries:</p>
@@ -1178,7 +1178,7 @@ construction, they are <em>not</em> rotation-invariant; only the permutation str
 The pair sum and Deep Sets are written below; the attention models are <code class="docutils literal notranslate"><span class="pre">SetAttention</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mlp</span><span class="p">(</span><span class="n">n_in</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mlp</span><span class="p">(</span><span class="n">n_in</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
     <span class="n">layers</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">n_in</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">depth</span><span class="p">):</span>
         <span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">GELU</span><span class="p">()]</span>
@@ -1218,6 +1218,7 @@ The pair sum and Deep Sets are written below; the attention models are <code cla
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>pair sum                      8,705 parameters
 Deep Sets                    17,057 parameters
 attention, raw tokens        18,401 parameters
@@ -1225,7 +1226,7 @@ attention, invariant tokens  18,305 parameters
 attention + pair bias        18,489 parameters
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The parameter counts are similar, except that the pair sum is smaller. It has no decoder, and adding
 parameters to <span class="math notranslate nohighlight">\(\varphi\)</span> would not change what it can represent. We train every model with the same recipe
@@ -1237,7 +1238,7 @@ epoch than about the model. To show how settled each result is, we also print th
 the last five epochs.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">r2_scalar</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">r2_scalar</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""R^2 of a scalar target (mt.r2 expects one column per component)."""</span>
     <span class="k">return</span> <span class="n">mt</span><span class="o">.</span><span class="n">r2</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">target</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 
@@ -1271,6 +1272,7 @@ the last five epochs.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>pair sum                     train R2 0.709   test R2 0.717   (last 5 epochs 0.716-0.719, 1 s)
 </pre></div>
 </div>
@@ -1286,7 +1288,7 @@ the last five epochs.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>attention + pair bias        train R2 0.992   test R2 0.992   (last 5 epochs 0.990-0.992, 7 s)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1295,7 +1297,7 @@ the last five epochs.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ARMS</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ARMS</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">13.5</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"width_ratios"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.15</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">yy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
@@ -1316,8 +1318,9 @@ the last five epochs.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/65efa6648c6f173e978fb8c29bd34cfb593ce6ede492bbd3bbbc276075c103ed.png" src="../_images/65efa6648c6f173e978fb8c29bd34cfb593ce6ede492bbd3bbbc276075c103ed.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/65efa6648c6f173e978fb8c29bd34cfb593ce6ede492bbd3bbbc276075c103ed.png" src="../_images/65efa6648c6f173e978fb8c29bd34cfb593ce6ede492bbd3bbbc276075c103ed.png"/>
+</div></div>
 </div>
 <p>Read the figure from the top.</p>
 <ul class="simple">
@@ -1350,7 +1353,7 @@ holds for the pair sum and Deep Sets, which read the same raw tokens. Checked on
 reflections included:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">models64</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">trained</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">models64</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">trained</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
 <span class="n">test64</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">test_set</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">64</span><span class="p">]</span><span class="o">.</span><span class="n">double</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scalars"</span><span class="p">,</span> <span class="s2">"e_j"</span><span class="p">,</span> <span class="s2">"x_fj"</span><span class="p">))</span>
 <span class="n">KINDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"scalar"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">)</span>
 
@@ -1363,6 +1366,7 @@ reflections included:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  pair sum: O(3): max error 1.7e-01 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: pair sum: O(3): equivariance error 1.685e-01 &gt;= tol 1.0e-12
 FAIL  Deep Sets: O(3): max error 4.9e-01 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
@@ -1371,7 +1375,7 @@ FAIL  attention, raw tokens: O(3): max error 3.1e-01 (tol 1e-12)  [5 random g in
 caught: attention, raw tokens: O(3): equivariance error 3.098e-01 &gt;= tol 1.0e-12
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Invariant tokens plus a pair bias</strong> keep every symmetry. Tokens carry only invariants (here the distance
 <span class="math notranslate nohighlight">\(r_j\)</span>), and the relative geometry enters through the pair features of each pair <span class="math notranslate nohighlight">\((j, k)\)</span>: their separation
@@ -1384,7 +1388,7 @@ in the tokens, so the bias alone cannot compute the occlusion weight, and only t
 content score <span class="math notranslate nohighlight">\(\mathbf Q_j\cdot\mathbf K_k\)</span> can (Lesson 05f works this out).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pair sum"</span><span class="p">,</span> <span class="s2">"Deep Sets"</span><span class="p">,</span> <span class="s2">"attention, raw tokens"</span><span class="p">,</span> <span class="s2">"attention, invariant tokens"</span><span class="p">,</span> <span class="s2">"attention + pair bias"</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pair sum"</span><span class="p">,</span> <span class="s2">"Deep Sets"</span><span class="p">,</span> <span class="s2">"attention, raw tokens"</span><span class="p">,</span> <span class="s2">"attention, invariant tokens"</span><span class="p">,</span> <span class="s2">"attention + pair bias"</span><span class="p">):</span>
     <span class="n">check_permutation</span><span class="p">(</span><span class="n">models64</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">test64</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"invariant"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: neighbour order"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"attention, invariant tokens"</span><span class="p">,</span> <span class="s2">"attention + pair bias"</span><span class="p">):</span>
     <span class="n">check_invariance</span><span class="p">(</span><span class="n">models64</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">test64</span><span class="p">,</span> <span class="n">KINDS</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: O(3)"</span><span class="p">)</span>
@@ -1392,6 +1396,7 @@ content score <span class="math notranslate nohighlight">\(\mathbf Q_j\cdot\math
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  pair sum: neighbour order: max error 3.3e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  Deep Sets: neighbour order: max error 2.1e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 PASS  attention, raw tokens: neighbour order: max error 6.2e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
@@ -1401,7 +1406,7 @@ PASS  attention, invariant tokens: O(3): max error 1.1e-15 (tol 1e-12)  [5 rando
 PASS  attention + pair bias: O(3): max error 1.1e-15 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>All five trained models are exactly permutation-invariant, as the table promised. Only the two with
 invariant tokens are also O(3)-invariant; the other three were caught above.</p>
@@ -1415,7 +1420,7 @@ follow the target. (This is a thought experiment: we ignore the fact that <span 
 on its way round.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">W_occ</span> <span class="o">=</span> <span class="n">shielding_weights</span><span class="p">(</span><span class="n">test64</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">OCC_WIDTH</span><span class="p">)</span>               <span class="c1"># (64, M, M): w_k(j)</span>
     <span class="n">g_j</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">test64</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">b</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="nb">int</span><span class="p">((</span><span class="n">W_occ</span> <span class="o">*</span> <span class="n">g_j</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">argmax</span><span class="p">()),</span> <span class="n">W_occ</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -1451,6 +1456,7 @@ on its way round.)</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>target                       range over the swing 2.372e+00
 attention, invariant tokens  range over the swing 2.442e-15
 attention + pair bias        range over the swing 2.402e+00
@@ -1459,7 +1465,7 @@ PASS  target = j's term + the rest: max error 2.2e-16 (tol 1e-12)  [the split is
 target peaks at +88 deg; there j's term is 0.194 (vs 1.561 at 0 deg)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1468,7 +1474,7 @@ target peaks at +88 deg; there j's term is 0.194 (vs 1.561 at 0 deg)
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"width_ratios"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"width_ratios"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]})</span>
 
 <span class="c1"># Left: the swing plane (perpendicular to the rotation axis), seen from above.</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -1521,8 +1527,9 @@ target peaks at +88 deg; there j's term is 0.194 (vs 1.561 at 0 deg)
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/4eb509b7cc1500f40aa8b39d44031fcb5736ac8009f49d6dc46bcc93404b98c1.png" src="../_images/4eb509b7cc1500f40aa8b39d44031fcb5736ac8009f49d6dc46bcc93404b98c1.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/4eb509b7cc1500f40aa8b39d44031fcb5736ac8009f49d6dc46bcc93404b98c1.png" src="../_images/4eb509b7cc1500f40aa8b39d44031fcb5736ac8009f49d6dc46bcc93404b98c1.png"/>
+</div></div>
 </div>
 <p>The dash-dotted curve is <span class="math notranslate nohighlight">\(j\)</span>’s own term. It is largest near <span class="math notranslate nohighlight">\(0°\)</span>, where <span class="math notranslate nohighlight">\(k\)</span> sits in <span class="math notranslate nohighlight">\(j\)</span>’s line of sight,
 and it falls away on both sides as <span class="math notranslate nohighlight">\(k\)</span> leaves it. The total target has extra peaks elsewhere on the circle,
@@ -1663,18 +1670,18 @@ on mixed sizes. (This takes about a minute on a CPU.)</p>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>MolSSI e3nn course <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for rotation and reflection symmetry:
+<li><p>MolSSI e3nn course <span id="id4">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for rotation and reflection symmetry:
 <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">https://molssi-ai.github.io/e3nn-course/book/intro.html</a>.</p></li>
-<li><p>M. Zaheer et al., <em>Deep Sets</em> <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../appendix/references.html#id15" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>: the sum-decomposition of invariant set functions
+<li><p>M. Zaheer et al., <em>Deep Sets</em> <span id="id5">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>: the sum-decomposition of invariant set functions
 and the equivariant linear layer of Exercise 3.</p></li>
 <li><p>E. Wagstaff, F. Fuchs, M. Engelcke, I. Posner and M. Osborne, <em>On the limitations of representing functions
 on sets</em>, ICML 2019, <a class="reference external" href="https://arxiv.org/abs/1901.09006">https://arxiv.org/abs/1901.09006</a>: for sets of <span class="math notranslate nohighlight">\(M\)</span> real numbers, a latent of size <span class="math notranslate nohighlight">\(M\)</span>
 is necessary (their Theorem 4.1) and sufficient (Theorem 4.3) for a continuous sum-decomposition.</p></li>
-<li><p>A. Vaswani et al., <em>Attention is all you need</em> <span class="bibtex-citation" id="id6">[<a class="reference internal" href="../appendix/references.html#id13" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>: scaled dot-product attention
+<li><p>A. Vaswani et al., <em>Attention is all you need</em> <span id="id6">[<a class="reference internal" href="../appendix/references.html#id18" title="Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, volume 30. 2017.">Vaswani <em>et al.</em>, 2017</a>]</span>: scaled dot-product attention
 and sinusoidal positional encodings.</p></li>
-<li><p>J. Lee et al., <em>Set Transformer</em> <span class="bibtex-citation" id="id7">[<a class="reference internal" href="../appendix/references.html#id14" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>: attention on sets, without positional
+<li><p>J. Lee et al., <em>Set Transformer</em> <span id="id7">[<a class="reference internal" href="../appendix/references.html#id16" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>: attention on sets, without positional
 encodings.</p></li>
-<li><p>S. Villar et al., <em>Scalars are universal</em> <span class="bibtex-citation" id="id8">[<a class="reference internal" href="../appendix/references.html#id22" title="Soledad Villar, David W. Hogg, Kate Storey-Fisher, Weichi Yao, and Ben Blum-Smith. Scalars are universal: equivariant machine learning, structured like classical physics. In Advances in Neural Information Processing Systems, volume 34. 2021.">Villar <em>et al.</em>, 2021</a>]</span>: why invariant features plus
+<li><p>S. Villar et al., <em>Scalars are universal</em> <span id="id8">[<a class="reference internal" href="../appendix/references.html#id19" title="Soledad Villar, David W. Hogg, Kate Storey-Fisher, Weichi Yao, and Ben Blum-Smith. Scalars are universal: equivariant machine learning, structured like classical physics. In Advances in Neural Information Processing Systems, volume 34. 2021.">Villar <em>et al.</em>, 2021</a>]</span>: why invariant features plus
 input vectors are enough, the idea Lesson 05f builds on.</p></li>
 </ul>
 </section>
@@ -1735,17 +1742,15 @@ input vectors are enough, the idea Lesson 05f builds on.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#particles-have-no-order">1. Particles have no order</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attention-is-permutation-equivariant">2. Attention is permutation-equivariant</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pair-quantities-move-with-both-indices">2.1 Pair quantities move with both indices</a></li>
@@ -1805,8 +1810,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

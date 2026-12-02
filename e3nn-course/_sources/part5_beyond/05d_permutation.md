@@ -203,6 +203,12 @@ over tokens at the end then gives an invariant output.
 Notice what the proof does *not* need: any notion of which token is "first". Attention compares every token
 with every other token through $\mathbf Q_j\cdot\mathbf K_k$. Tokens are told apart only by their content.
 
+Before checking it in code, check it by hand: relabel five tokens and watch the weight matrix.
+
+```{raw} html
+:file: ../demos/permutation.html
+```
+
 We write single-head attention out by hand and check it against `course_utils.attention.attention`, which
 Lesson 05b checked against PyTorch's `F.scaled_dot_product_attention` (in float64 on the CPU, its plain math path):
 

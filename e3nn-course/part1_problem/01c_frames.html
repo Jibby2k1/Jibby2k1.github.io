@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part1_problem/01c_frames';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Pair geometry: what one neighbour tells a query point" href="../part2_a0/02a_pair_geometry.html" />
     <link rel="prev" title="One-particle disturbances and superposition" href="01b_superposition.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-flow-seen-by-different-observers">1. The same flow, seen by different observers</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-frame-is-a-velocity-you-subtract">1.1 A frame is a velocity you subtract</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-shifts-on-one-snapshot">1.2 The three shifts on one snapshot</a></li>
@@ -470,7 +434,7 @@ and its error goes straight into the prediction.</p></li>
 <a class="reference internal" href="01b_superposition.html"><span class="std std-doc">Lesson 01b</span></a> (the slip <span class="math notranslate nohighlight">\(\mathbf q_j\)</span> as the particle’s state).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -531,7 +495,7 @@ Three choices of <span class="math notranslate nohighlight">\(\mathbf c\)</span>
 </tbody>
 </table>
 </div>
-<p>The backflow formula comes from a volume balance <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: in a closed or periodic box
+<p>The backflow formula comes from a volume balance <span id="id1">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: in a closed or periodic box
 the total volume flux is zero, so if the particles (volume fraction <span class="math notranslate nohighlight">\(\phi\)</span>) move down with mean velocity
 <span class="math notranslate nohighlight">\(\langle\mathbf v\rangle\)</span>, the fluid (volume fraction <span class="math notranslate nohighlight">\(1-\phi\)</span>) must move up with <span class="math notranslate nohighlight">\(\mathbf U_b\)</span>, so that
 <span class="math notranslate nohighlight">\(\phi\langle\mathbf v\rangle + (1-\phi)\mathbf U_b = \mathbf 0\)</span>. The measured mean makes no such assumption: it
@@ -548,7 +512,7 @@ simulation <span class="math notranslate nohighlight">\(\Omega\)</span> would be
 particle velocities alone, and compare it with the toy’s own <span class="math notranslate nohighlight">\(\mathbf U_b\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">formula_frame</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">formula_frame</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Zero-net-flux backflow U_b = -phi/(1-phi) &lt;v&gt;, from the particle velocities alone."""</span>
     <span class="n">phi</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">volume_fraction</span>
     <span class="k">return</span> <span class="o">-</span><span class="n">phi</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">velocity</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -560,13 +524,14 @@ particle velocities alone, and compare it with the toy’s own <span class="math
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  formula_frame == toy's U_b: max error 0.0e+00 (tol 1e-12)
 lab       frame shift c = [0. 0. 0.]
 backflow  frame shift c = [ 0.0043  0.094  -0.0042]
 exterior  frame shift c = [-0.0456 -0.6721  0.0181]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The two non-trivial frames disagree, and on the toy they even point in <strong>opposite</strong> directions: the formula
 says the fluid moves up, while the measured mean moves down. This is the toy artifact flagged in
@@ -580,7 +545,7 @@ forced with that convention, and the average must cover the whole fluid region t
 over</strong>. Shrink or grow the region <span class="math notranslate nohighlight">\(\Omega\)</span> and the measured frame moves:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">bm</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">bm</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">):</span>
     <span class="n">pts_bm</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">4000</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">12345</span><span class="p">,</span> <span class="n">box_margin</span><span class="o">=</span><span class="n">bm</span><span class="p">)</span>
     <span class="n">tag</span> <span class="o">=</span> <span class="s2">"   &lt;- the course's Omega (exterior_mean)"</span> <span class="k">if</span> <span class="n">bm</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="s2">""</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"average over [</span><span class="si">{</span><span class="n">bm</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">cfg</span><span class="o">.</span><span class="n">box</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bm</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">]^3 : &lt;u_f&gt; = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">pts_bm</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}{</span><span class="n">tag</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -588,6 +553,7 @@ over</strong>. Shrink or grow the region <span class="math notranslate nohighlig
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>average over [0.0, 8.0]^3 : &lt;u_f&gt; = [-0.024 -0.489  0.017]
 </pre></div>
 </div>
@@ -601,7 +567,7 @@ average over [1.0, 7.0]^3 : &lt;u_f&gt; = [-0.046 -0.672  0.018]   &lt;- the cou
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>average over [2.0, 6.0]^3 : &lt;u_f&gt; = [-0.032 -0.729  0.001]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>On the toy the vertical component moves by about 0.2 between the whole box and <span class="math notranslate nohighlight">\([1,7]^3\)</span>, more than the RMS of
 the fluctuation we are trying to predict (about 0.16, Section 4.2). The open box makes this extreme: the
@@ -628,7 +594,7 @@ it can be seen; the arrow keys give the scale of each panel.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">u_f</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">u_f</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span>
 <span class="n">n_q</span> <span class="o">=</span> <span class="mi">13</span>
 <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">6.8</span><span class="p">,</span> <span class="n">n_q</span><span class="p">)</span>
 <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
@@ -659,8 +625,9 @@ it can be seen; the arrow keys give the scale of each panel.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/eb8596aaae93f4c95daacbcb7674fbf776bdece25bad7baa3c1a461702952319.png" src="../_images/eb8596aaae93f4c95daacbcb7674fbf776bdece25bad7baa3c1a461702952319.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/eb8596aaae93f4c95daacbcb7674fbf776bdece25bad7baa3c1a461702952319.png" src="../_images/eb8596aaae93f4c95daacbcb7674fbf776bdece25bad7baa3c1a461702952319.png"/>
+</div></div>
 </div>
 <p>On the left almost every arrow points down: the common drift dominates and hides the structure. Peel off the
 common arrow (middle) and what is left (right, magnified) is a pattern of local swirls: fluid near a sphere
@@ -679,7 +646,7 @@ points inside it.</p>
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">90</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">90</span>
 <span class="n">pts_s</span><span class="p">,</span> <span class="n">mask_s</span><span class="p">,</span> <span class="n">ext</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">slice_grid</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
 <span class="n">lab_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
 <span class="n">lab_vals</span><span class="p">[</span><span class="n">mask_s</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">pts_s</span><span class="p">[</span><span class="n">mask_s</span><span class="p">])</span>
@@ -706,11 +673,12 @@ points inside it.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/96a622a62db0af5ca4055e872e5f3795ee8e4504a30ce0d3ae3122879e6d2f8f.png" src="../_images/96a622a62db0af5ca4055e872e5f3795ee8e4504a30ce0d3ae3122879e6d2f8f.png" />
+<div class="output text_html">
+<img alt="../_images/96a622a62db0af5ca4055e872e5f3795ee8e4504a30ce0d3ae3122879e6d2f8f.png" src="../_images/96a622a62db0af5ca4055e872e5f3795ee8e4504a30ce0d3ae3122879e6d2f8f.png"/>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mean of u_y - &lt;u_f&gt;_y over the slice points inside Omega: -0.024
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The three histograms have the <strong>same shape</strong>; a frame only slides it. In the lab frame the whole plane carries
 one colour, a large uniform offset; the backflow frame looks the same, because on the toy <span class="math notranslate nohighlight">\(\mathbf U_b\)</span> is
@@ -725,7 +693,7 @@ falls more slowly than the interior mean, the edge effect of the previous paragr
 Its Monte Carlo error should fall like <span class="math notranslate nohighlight">\(1/\sqrt{n}\)</span>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">]</span>
 <span class="n">spread</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">n_mc</span> <span class="ow">in</span> <span class="n">ns</span><span class="p">:</span>
     <span class="n">est</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">snap</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="n">n_mc</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">1000</span> <span class="o">+</span> <span class="n">r</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)])</span>
@@ -736,6 +704,7 @@ Its Monte Carlo error should fall like <span class="math notranslate nohighlight
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   100 points: spread of the &lt;u_f&gt; estimate 2.7e-02
    300 points: spread of the &lt;u_f&gt; estimate 1.5e-02
   1000 points: spread of the &lt;u_f&gt; estimate 6.9e-03
@@ -743,7 +712,7 @@ Its Monte Carlo error should fall like <span class="math notranslate nohighlight
  10000 points: spread of the &lt;u_f&gt; estimate 2.8e-03
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -752,7 +721,7 @@ Its Monte Carlo error should fall like <span class="math notranslate nohighlight
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">spread</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"spread over 16 estimates"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">spread</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ns</span><span class="p">)),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\propto 1/\sqrt</span><span class="si">{n}</span><span class="s2">$"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"number of sample points $n$ in $\Omega$"</span><span class="p">),</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\|\mathrm</span><span class="si">{std}</span><span class="s2">\,\langle\mathbf</span><span class="si">{u}</span><span class="s2">_f\rangle\|$"</span><span class="p">)</span>
@@ -764,8 +733,9 @@ Its Monte Carlo error should fall like <span class="math notranslate nohighlight
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/684bccee27b8894e97614000de39571e0321f6ac9e70d7bf2ace5b134c198954.png" src="../_images/684bccee27b8894e97614000de39571e0321f6ac9e70d7bf2ace5b134c198954.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/684bccee27b8894e97614000de39571e0321f6ac9e70d7bf2ace5b134c198954.png" src="../_images/684bccee27b8894e97614000de39571e0321f6ac9e70d7bf2ace5b134c198954.png"/>
+</div></div>
 </div>
 <p>The spread follows the <span class="math notranslate nohighlight">\(1/\sqrt n\)</span> line, up to the noise of estimating a spread from 16 repeats. With thousands
 of points the <em>sampling</em> error is a few thousandths, small next to any model error we will see; a simulation
@@ -788,7 +758,7 @@ velocity. The toy has this property too. Its field is a uniform stream plus one 
 <p>We build “boosted” copies of each snapshot: the same suspension seen by an observer moving with <span class="math notranslate nohighlight">\(-\mathbf c\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">boost</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">boost</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The same suspension seen by an observer moving with velocity -c: every velocity gains +c.</span>
 <span class="sd">    Slips (relative velocities) are unchanged.  The toy's stored `backflow` is its uniform stream U,</span>
 <span class="sd">    so it is boosted too; the *formula* recomputed from the boosted velocities is not (Exercise 2)."""</span>
@@ -808,13 +778,14 @@ velocity. The toy has this property too. Its field is a uniform stream plus one 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  slip unchanged by a boost (re-solved): max error 3.3e-16 (tol 1e-12)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  field shifts by exactly c: max error 5.6e-17 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Here is the velocity-space picture of Section 1.1, for an in-plane boost <span class="math notranslate nohighlight">\(\mathbf c = (0.35, 0.45, 0)\)</span> so
 that the translation shows. Each fluid sample point and each particle is
@@ -829,7 +800,7 @@ stays where it was; the formula moves by only <span class="math notranslate nohi
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c_fig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>            <span class="c1"># an in-plane boost, so the translation is visible</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c_fig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>            <span class="c1"># an in-plane boost, so the translation is visible</span>
 <span class="n">snap_b</span> <span class="o">=</span> <span class="n">boost</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">c_fig</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[(</span><span class="n">snap</span><span class="p">,</span> <span class="s2">"original observer"</span><span class="p">),</span> <span class="p">(</span><span class="n">snap_b</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"boosted observer ($+\mathbf</span><span class="si">{c}</span><span class="s2">$)"</span><span class="p">)]):</span>
@@ -858,8 +829,9 @@ stays where it was; the formula moves by only <span class="math notranslate nohi
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/0d02d8e515379df1dde78fcf6680689e1a603ed010a89524745e7234b10c08a3.png" src="../_images/0d02d8e515379df1dde78fcf6680689e1a603ed010a89524745e7234b10c08a3.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/0d02d8e515379df1dde78fcf6680689e1a603ed010a89524745e7234b10c08a3.png" src="../_images/0d02d8e515379df1dde78fcf6680689e1a603ed010a89524745e7234b10c08a3.png"/>
+</div></div>
 </div>
 <p>A model that sees only differences between dots and the <em>measured</em> origin sees the same picture for every
 observer. That is the whole argument of this section in one image; the next cell checks it on the training
@@ -871,7 +843,7 @@ data.</p>
 frame. If a frame removes the observer, the two datasets are identical.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dataset_gap</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dataset_gap</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
     <span class="n">d0</span> <span class="o">=</span> <span class="n">make_dataset</span><span class="p">(</span><span class="n">snaps</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">d1</span> <span class="o">=</span> <span class="n">make_dataset</span><span class="p">(</span><span class="n">boosted</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">d0</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">d1</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scalars"</span><span class="p">,</span> <span class="s2">"e_j"</span><span class="p">,</span> <span class="s2">"x_fj"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)}</span>
@@ -887,6 +859,7 @@ frame. If a frame removes the observer, the two datasets are identical.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  lab      frame: inputs unchanged by the boost : max error 1.7e+00 (tol 1e-12)  [|q_j| 7.9e-01, e_j 1.7e+00, x_fj 0.0e+00]
 FAIL  lab      frame: targets unchanged by the boost: max error 6.7e-01 (tol 1e-12)
 </pre></div>
@@ -898,7 +871,7 @@ PASS  exterior frame: targets unchanged by the boost: max error 2.7e-15 (tol 1e-
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>smallest |q_j| in the exterior frame: 0.042
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>In the lab frame both the inputs (<span class="math notranslate nohighlight">\(|\mathbf q_j|\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> come from <span class="math notranslate nohighlight">\(\mathbf v_j\)</span>) and the targets
 change by an amount of order one. In the exterior frame both are unchanged to round-off, because the
@@ -921,7 +894,7 @@ the mean rotates with them. We test this by averaging over a fixed set of sample
 with the suspension.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">move</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="n">c0</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">c0</span><span class="p">)</span> <span class="o">@</span> <span class="n">g</span><span class="o">.</span><span class="n">T</span>                     <span class="c1"># rotate/reflect points about the box centre</span>
 <span class="n">mean0</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">worst</span><span class="p">,</span> <span class="n">dets</span><span class="p">,</span> <span class="n">rotated_snaps</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[],</span> <span class="p">[]</span>
@@ -936,17 +909,18 @@ with the suspension.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  mean over a rotating region is an O(3) vector: max error 1.3e-15 (tol 1e-12)  [4 random g, det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The toy’s own <code class="docutils literal notranslate"><span class="pre">exterior_mean()</span></code>, the one <code class="docutils literal notranslate"><span class="pre">make_dataset(frame=&quot;exterior&quot;)</span></code> subtracts, does <strong>not</strong> do this. It
 always samples the axis-aligned cube <span class="math notranslate nohighlight">\([1,7]^3\)</span>, and a cube is not invariant under a general rotation: the
 rotated suspension is averaged over a differently placed region. The error is systematic, not noise:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mc_spread</span> <span class="o">=</span> <span class="n">spread</span><span class="p">[</span><span class="n">ns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">3000</span><span class="p">)]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3000</span> <span class="o">/</span> <span class="mi">4000</span><span class="p">)</span>      <span class="c1"># Monte Carlo spread at the default 4000 points</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mc_spread</span> <span class="o">=</span> <span class="n">spread</span><span class="p">[</span><span class="n">ns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">3000</span><span class="p">)]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3000</span> <span class="o">/</span> <span class="mi">4000</span><span class="p">)</span>      <span class="c1"># Monte Carlo spread at the default 4000 points</span>
 <span class="k">for</span> <span class="n">gm</span><span class="p">,</span> <span class="n">sg</span> <span class="ow">in</span> <span class="n">rotated_snaps</span><span class="p">:</span>
     <span class="n">gap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">sg</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">gm</span> <span class="o">@</span> <span class="n">snap</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">())</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"|rotated.exterior_mean() - g exterior_mean()| = </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">   (</span><span class="si">{</span><span class="n">gap</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mc_spread</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">x the Monte Carlo spread)"</span><span class="p">)</span>
@@ -954,6 +928,7 @@ rotated suspension is averaged over a differently placed region. The error is sy
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>|rotated.exterior_mean() - g exterior_mean()| = 0.047   (11x the Monte Carlo spread)
 </pre></div>
 </div>
@@ -966,7 +941,7 @@ rotated suspension is averaged over a differently placed region. The error is sy
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>|rotated.exterior_mean() - g exterior_mean()| = 0.033   (8x the Monte Carlo spread)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>So the toy’s measured frame is equivariant only up to a few hundredths, a sizable fraction of the
 fluctuation. That is why <a class="reference internal" href="../part2_a0/02a_pair_geometry.html"><span class="std std-doc">Lesson 02a</span></a> checks its model in the backflow
@@ -980,7 +955,7 @@ constant vector <span class="math notranslate nohighlight">\(\mathbf b\)</span> 
 fixed vector points the same way however the suspension is turned:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">A0PlusBias</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">A0PlusBias</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">a0</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">MiniA0</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -1001,12 +976,32 @@ fixed vector points the same way however the suspension is turned:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  A0 alone: max error 3.3e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 FAIL  A0 + learned bias vector: max error 1.4e+00 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: A0 + learned bias vector: equivariance error 1.358e+00 &gt;= tol 1.0e-12
 </pre></div>
 </div>
+</div></div>
 </div>
+<div class="dm-figure" data-dm="rotate" data-bias="0,-0.7">
+  <div class="dm-kicker">Interactive · why a learned constant cannot stand in for the frame</div>
+  <div class="dm-title">Turn the suspension: A0's output turns with it, A0 + b does not</div>
+  <div class="dm-grid-demo">
+    <div>
+      <svg class="dm-svg dm-stage" viewBox="-200 -170 400 340" role="img" aria-label="Four particles around a query point; with the constant b added, the predicted arrow no longer turns with the input"></svg>
+      <div class="dm-controls">
+        <label>rotate g <input data-role="rot" type="range" min="0" max="360" value="0" step="1" aria-label="rotation angle in degrees"><span data-role="rotv" class="dm-val">0°</span></label>
+        <label><input data-role="mir" type="checkbox"> mirror</label>
+        <label><input data-role="naive" type="checkbox" checked style="accent-color:var(--dm-bad)"> add b = (0, −0.7), "the mean drift, learned once"</label>
+      </div>
+      <div data-role="readout" class="dm-readout" aria-live="polite"></div>
+    </div>
+    <div>
+      <p>The cell above adds <code>self.b = (0, −0.7, 0)</code> to A0. In the picture the A0 part is a sum of invariant coefficients times x<sub>fj</sub> and e<sub>j</sub> (toy numbers), so it turns with g. The constant b keeps pointing down the lab y axis whatever g does, so the sum leaves the grey band as soon as you rotate.</p>
+      <p>A measured frame ⟨u<sub>f</sub>⟩ over a region that turns with the suspension is itself a vector built from the input, so it turns with g, and subtracting it keeps the arrow in the band. Lesson 02a then checks its model in that frame.</p>
+    </div>
+  </div>
 </div>
 <p>A bias vector also cannot follow a mean that changes between snapshots. A measured frame over a region that
 turns with the suspension does both: it is equivariant, and it is recomputed per snapshot.</p>
@@ -1047,7 +1042,7 @@ has a different variance.) We also print the mean prediction error on each test 
 hidden offset shows up there.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">train_ids</span><span class="p">,</span> <span class="n">test_ids</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">train_ids</span><span class="p">,</span> <span class="n">test_ids</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
 <span class="n">uf_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">boosted</span><span class="p">])</span>          <span class="c1"># measured frame of every boosted snapshot</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">run_fit</span><span class="p">(</span><span class="n">snap_list</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">in_frame</span><span class="p">,</span> <span class="n">out_frame</span><span class="p">):</span>
@@ -1086,6 +1081,7 @@ hidden offset shows up there.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>run                               NRMSE   |bias| per test snapshot
 </pre></div>
 </div>
@@ -1109,7 +1105,7 @@ hidden offset shows up there.</p>
 boosts of the test snapshots: |c| = 0.47  0.79
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1118,7 +1114,7 @@ boosts of the test snapshots: |c| = 0.47  0.79
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width_ratios</span><span class="o">=</span><span class="p">[</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width_ratios</span><span class="o">=</span><span class="p">[</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fits</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
     <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">"hist"</span><span class="p">][</span><span class="s2">"val"</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">f</span><span class="p">[</span><span class="s2">"hist"</span><span class="p">][</span><span class="s2">"val"</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span>
                  <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">)],</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
@@ -1146,8 +1142,9 @@ boosts of the test snapshots: |c| = 0.47  0.79
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/9426a3605633a0746a22db2665638559e1e22e6c978c4c1c63e49ae3f9d3bf0c.png" src="../_images/9426a3605633a0746a22db2665638559e1e22e6c978c4c1c63e49ae3f9d3bf0c.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/9426a3605633a0746a22db2665638559e1e22e6c978c4c1c63e49ae3f9d3bf0c.png" src="../_images/9426a3605633a0746a22db2665638559e1e22e6c978c4c1c63e49ae3f9d3bf0c.png"/>
+</div></div>
 </div>
 <p>The MSE on the left is the same whichever frame it is computed in (a frame adds the same constant to the
 prediction and the truth), so the curves are directly comparable. Read the table in pairs.</p>
@@ -1190,7 +1187,7 @@ available.</p>
 <p>Here are the formula frame and the measured frame for the six original (unboosted) snapshots:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">w</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">w</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'seed'</span><span class="si">:</span><span class="s2">&gt;4s</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">'formula U_b'</span><span class="si">:</span><span class="s2">^22s</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">'measured &lt;u_f&gt;'</span><span class="si">:</span><span class="s2">^22s</span><span class="si">}</span><span class="s2">  |difference|"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">snaps</span><span class="p">):</span>
     <span class="n">ub</span><span class="p">,</span> <span class="n">uf</span> <span class="o">=</span> <span class="n">formula_frame</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span>
@@ -1199,6 +1196,7 @@ available.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>seed       formula U_b            measured &lt;u_f&gt;      |difference|
    0    +0.004 +0.094 -0.004    -0.046 -0.672 +0.018  0.768
    1    +0.007 +0.101 +0.001    -0.048 -0.693 +0.008  0.796
@@ -1212,7 +1210,7 @@ available.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   5    -0.002 +0.102 -0.001    -0.011 -0.697 +0.050  0.801
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>On the toy the formula misses the measured frame by more than the typical fluctuation in every snapshot (for
 the toy-specific reason of Section 1.2). The backflow frame therefore leaves an even larger offset in its
@@ -1234,7 +1232,7 @@ example <span class="math notranslate nohighlight">\(\langle\mathbf v\rangle\)</
 along the settling direction <span class="math notranslate nohighlight">\(y\)</span> and across it (<span class="math notranslate nohighlight">\(x\)</span>). No retraining is needed.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ext_model</span> <span class="o">=</span> <span class="n">fits</span><span class="p">[</span><span class="s2">"base, exterior"</span><span class="p">][</span><span class="s2">"model"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ext_model</span> <span class="o">=</span> <span class="n">fits</span><span class="p">[</span><span class="s2">"base, exterior"</span><span class="p">][</span><span class="s2">"model"</span><span class="p">]</span>
 <span class="n">test_pts</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">boosted</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">50</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">test_ids</span><span class="p">}</span>
 <span class="n">truth</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">boosted</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">test_pts</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">test_ids</span><span class="p">}</span>
 <span class="n">fluct_rms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">truth</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">uf_all</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">test_ids</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
@@ -1267,6 +1265,7 @@ along the settling direction <span class="math notranslate nohighlight">\(y\)</s
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>|delta| = 0.00:  relative lab error  0.501 (along y)   0.501 (along x)
 |delta| = 0.01:  relative lab error  0.499 (along y)   0.499 (along x)
 |delta| = 0.03:  relative lab error  0.504 (along y)   0.506 (along x)
@@ -1279,7 +1278,7 @@ measured with only 100 points : relative lab error 0.499
 RMS of the fluctuation on the test snapshots: 0.164
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1288,7 +1287,7 @@ RMS of the fluctuation on the test snapshots: 0.164
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">lab_</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">curves</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">deltas</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"frame error </span><span class="si">{</span><span class="n">lab_</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">deltas</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">curves</span><span class="p">[</span><span class="s2">"along y"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">deltas</span> <span class="o">/</span> <span class="n">fluct_rms</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">INK</span><span class="p">,</span>
@@ -1306,8 +1305,9 @@ RMS of the fluctuation on the test snapshots: 0.164
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/b79dac19cd212e0b50848629e11134d6981993c32343a8d494605b5b96adbbb8.png" src="../_images/b79dac19cd212e0b50848629e11134d6981993c32343a8d494605b5b96adbbb8.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/b79dac19cd212e0b50848629e11134d6981993c32343a8d494605b5b96adbbb8.png" src="../_images/b79dac19cd212e0b50848629e11134d6981993c32343a8d494605b5b96adbbb8.png"/>
+</div></div>
 </div>
 <p>Read the curve from the left. With the measured frame (<span class="math notranslate nohighlight">\(\boldsymbol\delta = \mathbf 0\)</span>) the error is the
 model’s own. Small frame errors, of the size a few hundred Monte Carlo points leave (Section 1.4), barely
@@ -1353,15 +1353,16 @@ computed with the measured frame assume it is known.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lesson runtime: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T_START</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lesson runtime: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T_START</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>lesson runtime: 50 s
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="exercises">
@@ -1446,16 +1447,16 @@ Galilean invariant unless <span class="math notranslate nohighlight">\(k = 1\)</
 depend on velocities, so a model trained with it would be Galilean invariant without any fluid measurement.
 Its held-out error is a few hundredths, comparable to the two-feature fit of Exercise 3, near the flat part
 of the Section 4.2 curve. The offset <span class="math notranslate nohighlight">\(\mathbf b\)</span> is an estimate of the mean slip, minus sign included; on
-real data it would be a model of hindered settling <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>. It is still calibrated on
+real data it would be a model of hindered settling <span id="id2">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>. It is still calibrated on
 one kind of data (one box, one averaging region, one Galileo number) and has to be re-checked on any other.</p>
 </div>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: settling suspensions, backflow and the zero-net-flux condition, hindered
+<li><p><span id="id3">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: settling suspensions, backflow and the zero-net-flux condition, hindered
 settling.</p></li>
-<li><p><span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id17" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: Stokes flow past spheres, the kernel used by the toy.</p></li>
+<li><p><span id="id4">[<a class="reference internal" href="../appendix/references.html#id14" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: Stokes flow past spheres, the kernel used by the toy.</p></li>
 <li><p>MolSSI e3nn course, <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">Introduction</a>: equivariance,
 and why a fixed bias vector is not an allowed output of an equivariant layer.</p></li>
 </ul>
@@ -1517,17 +1518,15 @@ and why a fixed bias vector is not an allowed output of an equivariant layer.</p
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-flow-seen-by-different-observers">1. The same flow, seen by different observers</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-frame-is-a-velocity-you-subtract">1.1 A frame is a velocity you subtract</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-shifts-on-one-snapshot">1.2 The three shifts on one snapshot</a></li>
@@ -1599,8 +1598,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

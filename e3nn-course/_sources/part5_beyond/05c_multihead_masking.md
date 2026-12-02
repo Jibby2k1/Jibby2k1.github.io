@@ -122,6 +122,12 @@ $$
 Two heads with different scores give two different summaries of one neighbourhood, and $W_O$ decides how they
 are combined. A single softmax row can only produce one.
 
+With realistic sizes, here are the shapes at every step, for the widths used by the research model B:
+
+```{raw} html
+:file: ../demos/multihead.html
+```
+
 <div class="course-anim" style="margin:1.2em 0 0.4em">
 <video controls playsinline preload="metadata" poster="../_static/media/T3_multihead/T3_multihead.png" aria-label="A query point and twelve neighbours drawn twice; in one copy the neighbours are weighted by nearness, with rings of equal score, in the other by direction, with a cone; each copy takes its own weighted average; the two results are placed side by side and mixed by a matrix; then neighbours beyond a cutoff circle are masked and their weight bars drop to zero." style="display:block;width:100%;border-radius:14px;background:#0f1419;box-shadow:0 4px 18px rgba(0,0,0,.25)">
 <source src="../_static/media/T3_multihead/T3_multihead.webm" type="video/webm">

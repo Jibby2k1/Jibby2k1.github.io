@@ -464,6 +464,12 @@ $$
 s_{jk} = \frac{Q_{j,1}K_{k,1} + Q_{j,2}K_{k,2}}{\sqrt 2} .
 $$
 
+With $d = 2$ every query and key is an arrow in a plane, so the whole computation can be drawn:
+
+```{raw} html
+:file: ../demos/qkv.html
+```
+
 <div class="course-anim" style="margin:1.2em 0 0.4em">
 <video controls playsinline preload="metadata" poster="../_static/media/T1_tokens_qkv/T1_tokens_qkv.png" aria-label="A query point with eight neighbouring particles; six numbers for one neighbour become a column, the token; a matrix times the token gives a purple query arrow; every token gets a grey key arrow; the keys cast shadows on the query direction and become signed score bars." style="display:block;width:100%;border-radius:14px;background:#0f1419;box-shadow:0 4px 18px rgba(0,0,0,.25)">
 <source src="../_static/media/T1_tokens_qkv/T1_tokens_qkv.webm" type="video/webm">

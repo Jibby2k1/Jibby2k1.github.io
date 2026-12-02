@@ -371,6 +371,7 @@ $$
 Turn the input by $R$ and the five invariants keep their values, so $a_j$ and $b_j$ do too, and the message becomes
 $a_j R\mathbf x_{fj} + b_j R\mathbf e_j = R\,\mathbf m_j$. Section 5 checks the plane numerically and
 [Lesson 02c](02c_span_property.md) proves it layer by layer.
+[Lesson 02b](02b_two_branches.md) draws the paper-size A0 layer by layer, with the shape and parameter count of every layer.
 
 <div class="course-anim" style="margin:1.2em 0 0.4em">
 <video controls playsinline preload="metadata" poster="../_static/media/N1_pair_to_message/N1_pair_to_message.png" aria-label="One particle and one query point with a blue offset arrow and a yellow state arrow; three numbers are read off; two rows of channels, bars and small arrows, are multiplied and chained tip to tail into a pink message arrow; then the picture is turned, tilted and mirrored while the numbers stay fixed." style="display:block;width:100%;border-radius:14px;background:#0f1419;box-shadow:0 4px 18px rgba(0,0,0,.25)">

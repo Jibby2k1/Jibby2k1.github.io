@@ -91,6 +91,10 @@ correction back onto it. The two sublayers do different jobs. Attention moves in
 it is the only place where neighbour $j$ learns anything about neighbour $k$. The FFN does computation
 *within* each token, turning what was gathered into new features.
 
+```{raw} html
+:file: ../demos/block.html
+```
+
 **Unrolling the stream.** Because every sublayer adds, the output of a stack is the input plus a list of
 updates. For two blocks, with $\Delta_1,\dots,\Delta_4$ the outputs of the four sublayers in order,
 
@@ -1066,6 +1070,8 @@ Every component above has a counterpart in the research model. The structure is 
 | Initialisation | the head's weights scaled by 0.1 and its bias zeroed, so the initial output is small | the same |
 | Token features | six invariants $I_j$ | the same invariants plus a radial-basis expansion of the distance (Lesson 05f) |
 | Depth | 0, 1, 2, 4 and 6 blocks in training (up to 64 in the initialisation probes) | a few blocks |
+
+For reference, the configuration behind the research results (B_p01) uses $M = 96$ neighbours, width $W = 48$, 3 blocks, 4 heads of size $d_h = 12$, FFN factor $f = 4$, a 32-function radial basis and a pair MLP $5 \to 64 \to 12$ (one bias per layer and head). That is 90,398 parameters, of which $3\times28{,}272$ sit in the blocks; Exercise 2 gives the per-block formula. [Lesson 05f](05f_invariant_attention.md) draws the whole model layer by layer.
 
 Every LayerNorm, FFN and attention layer in model B acts on invariant features only. This is why the symmetry
 argument of Lesson 05f does not have to treat them one by one.

@@ -28,3 +28,9 @@
 
 Irreps follow e3nn: `0e` = scalar, `1o` = polar vector, `1e` = pseudovector. In code, vectors are always
 Cartesian `(..., 3)` arrays, and a group element $g$ acts as `v @ g.T`.
+
+## Glossary of architecture terms
+
+```{raw} html
+:file: ../demos/glossary.html
+```

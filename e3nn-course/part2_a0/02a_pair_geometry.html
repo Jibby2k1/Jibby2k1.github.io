@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part2_a0/02a_pair_geometry';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Scalar and vector branches" href="02b_two_branches.html" />
     <link rel="prev" title="Frames: what velocity do we subtract?" href="../part1_problem/01c_frames.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-query-point-and-its-m-nearest-particles">1. A query point and its <span class="math notranslate nohighlight">\(M\)</span> nearest particles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scalars-and-vectors-checking-the-input-types">2. Scalars and vectors: checking the input types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-first-a-plain-mlp-on-raw-coordinates">3. Failure first: a plain MLP on raw coordinates</a></li>
@@ -450,13 +414,13 @@ check that its output is a polar vector (<code class="docutils literal notransla
 <p><strong>Prerequisites:</strong> <a class="reference internal" href="../part0_setup/00_setup.html"><span class="std std-doc">Lesson 00</span></a> (the one-line equivariance check) and Part I,
 especially <a class="reference internal" href="../part1_problem/01b_superposition.html"><span class="std std-doc">Lesson 01b</span></a> on superposition and the slip state. For irreps,
 <code class="docutils literal notranslate"><span class="pre">0e</span></code>/<code class="docutils literal notranslate"><span class="pre">1o</span></code> and why vectors transform as <span class="math notranslate nohighlight">\(\mathbf v \mapsto g\mathbf v\)</span>, see the
-<a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">MolSSI e3nn course</a> <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>.</p>
+<a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">MolSSI e3nn course</a> <span id="id1">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>.</p>
 <p>This lesson opens Part II. It gives an overview of the whole A0 model. The next lessons go into more depth:
 <a class="reference internal" href="02b_two_branches.html"><span class="std std-doc">02b</span></a> builds each layer by hand, <a class="reference internal" href="02c_span_property.html"><span class="std std-doc">02c</span></a> proves the span property, and
 <a class="reference internal" href="02d_e3nn_vs_pytorch.html"><span class="std std-doc">02d</span></a> shows that the e3nn and plain-PyTorch versions compute the same function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -513,7 +477,7 @@ subtracts the exterior mean fluid velocity <span class="math notranslate nohighl
 compares the two frames.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snap</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                     <span class="c1"># 96 spheres in an 8 x 8 x 8 box</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snap</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshot</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                     <span class="c1"># 96 spheres in an 8 x 8 x 8 box</span>
 <span class="n">q</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slip</span>                                       <span class="c1"># oracle state (Part III estimates it)</span>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">pts</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>              <span class="c1"># five query points</span>
@@ -525,19 +489,20 @@ compares the two frames.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>scalars  (5, 8, 3)  torch.float64
 e_j      (5, 8, 3)  torch.float64
 x_fj     (5, 8, 3)  torch.float64
 idx      (5, 8)  torch.int64
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The shapes are (query points, neighbours, 3). Neighbours are sorted nearest first. We now rebuild these
 tensors by hand for one query point and compare them with the library function:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">nbr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">d</span><span class="p">)[:</span><span class="n">M</span><span class="p">]</span>                                       <span class="c1"># the M nearest particles</span>
 <span class="n">x_fj</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">nbr</span><span class="p">]</span>                                <span class="c1"># offsets, centre -&gt; query</span>
@@ -553,11 +518,12 @@ tensors by hand for one query point and compare them with the library function:<
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  hand-built inputs vs neighbour_inputs: max error 0.0e+00 (tol 1e-12)
 distances to the neighbours: [0.73 1.3  1.47 1.65 1.7  2.12 2.12 2.24]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The figure shows what one query point sees. Particles and arrows are <strong>projected</strong> onto the <span class="math notranslate nohighlight">\(x\)</span>-<span class="math notranslate nohighlight">\(y\)</span> plane, and
 gravity points down (<span class="math notranslate nohighlight">\(-y\)</span>). Gray arrows are the offsets <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and orange arrows are the state
@@ -571,7 +537,7 @@ above or below the query point in <span class="math notranslate nohighlight">\(z
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">))</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">radius</span>
 <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">:</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">c</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">a</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
@@ -594,8 +560,9 @@ above or below the query point in <span class="math notranslate nohighlight">\(z
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/c456e783377313d846c536ca2f0d2e11f7e9e2d170be1e3403963b83387eda20.png" src="../_images/c456e783377313d846c536ca2f0d2e11f7e9e2d170be1e3403963b83387eda20.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/c456e783377313d846c536ca2f0d2e11f7e9e2d170be1e3403963b83387eda20.png" src="../_images/c456e783377313d846c536ca2f0d2e11f7e9e2d170be1e3403963b83387eda20.png"/>
+</div></div>
 </div>
 </section>
 <section id="scalars-and-vectors-checking-the-input-types">
@@ -616,7 +583,7 @@ from the transformed positions, so this check, and the translation and relabelli
 <span class="math notranslate nohighlight">\(\phi_j\)</span> too.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pts64</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pts64</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">sample_exterior</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <span class="n">M</span> <span class="o">=</span> <span class="mi">16</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">build_inputs</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">states</span><span class="p">):</span>
@@ -630,10 +597,11 @@ from the transformed positions, so this check, and the translation and relabelli
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  inputs (scalars, e_j, x_fj): max error 8.0e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The check passes for rotations and reflections (<span class="math notranslate nohighlight">\(\det g = \pm 1\)</span>). The neighbour lists do not change, because
 <span class="math notranslate nohighlight">\(g\)</span> preserves distances.</p>
@@ -641,7 +609,7 @@ from the transformed positions, so this check, and the translation and relabelli
 same vector therefore changes nothing:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inputs_flat</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inputs_flat</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
     <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">build_inputs</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
@@ -650,16 +618,17 @@ same vector therefore changes nothing:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  inputs under translation: max error 4.9e-16 (tol 1e-12)  [3 random translations]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Relabelling.</strong> Particle numbers are arbitrary. If we shuffle the order in which the particles are stored, the
 inputs must not change, because the neighbours are sorted by distance and not by label:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
 <span class="n">s0</span><span class="p">,</span> <span class="n">e0</span><span class="p">,</span> <span class="n">x0</span> <span class="o">=</span> <span class="n">build_inputs</span><span class="p">(</span><span class="n">pts64</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
 <span class="n">s1</span><span class="p">,</span> <span class="n">e1</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">build_inputs</span><span class="p">(</span><span class="n">pts64</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">perm</span><span class="p">],</span> <span class="n">q</span><span class="p">[</span><span class="n">perm</span><span class="p">])</span>
 <span class="n">err</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">s0</span> <span class="o">-</span> <span class="n">s1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e0</span> <span class="o">-</span> <span class="n">e1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
@@ -668,10 +637,11 @@ inputs must not change, because the neighbours are sorted by distance and not by
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  inputs under relabelling of the particles: max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Pair invariants.</strong> From one neighbour alone we can form these rotation-invariant numbers: the three state
 scalars, the distance <span class="math notranslate nohighlight">\(r_j = \lvert\mathbf x_{fj}\rvert\)</span>, the cosine <span class="math notranslate nohighlight">\(\hat{\mathbf x}_{fj}\cdot\mathbf e_j\)</span> and
@@ -679,17 +649,18 @@ scalars, the distance <span class="math notranslate nohighlight">\(r_j = \lvert\
 are what a hand-made invariant model would use (<code class="docutils literal notranslate"><span class="pre">PairMLP</span></code> in Part V):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">s0</span><span class="p">);</span> <span class="n">E</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">e0</span><span class="p">);</span> <span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">s0</span><span class="p">);</span> <span class="n">E</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">e0</span><span class="p">);</span> <span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
 <span class="n">check_invariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">neighbour_invariants</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span>
                  <span class="p">(</span><span class="s2">"scalar"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"pair invariants I_j"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  pair invariants I_j: max error 4.8e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>Does the data obey the symmetry?</strong> All of these checks are about the inputs. The <em>targets</em> must transform
 in the same way, or no equivariant model could fit them. <code class="docutils literal notranslate"><span class="pre">snap.rotated(g)</span></code> builds the suspension transformed by <span class="math notranslate nohighlight">\(g\)</span> (the name says “rotated”, but <span class="math notranslate nohighlight">\(g\)</span> may include a reflection) and
@@ -697,7 +668,7 @@ recomputes the true flow from scratch, including the self-consistent slip. It ap
 <span class="math notranslate nohighlight">\(\mathbf c\)</span>, so we map the query points as <span class="math notranslate nohighlight">\(\mathbf c + g(\mathbf x - \mathbf c)\)</span>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
 <span class="n">gs</span> <span class="o">=</span> <span class="n">random_o3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"det g:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">gs</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
@@ -710,13 +681,14 @@ recomputes the true flow from scratch, including the self-consistent slip. It ap
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>det g: [ 1  1  1 -1]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  toy truth: u_g(g x) = g u(x): max error 2.1e-15 (tol 1e-12)  [4 random g in O(3)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 </section>
 <section id="failure-first-a-plain-mlp-on-raw-coordinates">
@@ -726,7 +698,7 @@ and feeds them to an MLP that outputs a 3-vector message. It then sums the messa
 independent of neighbour order, but nothing in it knows that the last six numbers are vectors:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RawMLP</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RawMLP</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Per-neighbour MLP on the 9 raw numbers [s_j, x_fj, e_j] -&gt; 3-vector message; sum over j.</span>
 <span class="sd">    Permutation-invariant, but NOT rotation-equivariant."""</span>
 
@@ -756,12 +728,13 @@ independent of neighbour order, but nothing in it knows that the last six number
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  RawMLP: max error 2.3e+00 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: RawMLP: equivariance error 2.300e+00 &gt;= tol 1.0e-12
 PASS  RawMLP (neighbour order): max error 3.6e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The error is of order one: the model gives an unrelated answer for a transformed input. Training could in principle
 teach it the symmetry. Let us see what it actually learns. We train <code class="docutils literal notranslate"><span class="pre">RawMLP</span></code> and A0 on the same small toy data
@@ -772,7 +745,7 @@ reflection combined with a rotation. Section 2 showed that the transformed data 
 suspension would produce.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.training</span><span class="w"> </span><span class="kn">import</span> <span class="n">train</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">split_by_snapshot</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.training</span><span class="w"> </span><span class="kn">import</span> <span class="n">train</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">split_by_snapshot</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">r2</span>
 
 <span class="n">snaps</span> <span class="o">=</span> <span class="n">cu</span><span class="o">.</span><span class="n">make_snapshots</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">seed0</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
@@ -799,6 +772,7 @@ suspension would produce.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>train rows 2400  test rows 1200
 det g = -1
 </pre></div>
@@ -809,7 +783,7 @@ det g = -1
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A0      train R2 0.861   test R2 0.865   transformed test R2 0.865   (25 epochs, 2 s)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -818,7 +792,7 @@ det g = -1
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">))</span>
 <span class="n">w</span> <span class="o">=</span> <span class="mf">0.36</span>
 <span class="n">floor</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>                                           <span class="c1"># R^2 below this is drawn clipped and labelled</span>
@@ -838,8 +812,9 @@ det g = -1
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/89146b8e145461f9dada678016dad9e4a324fac22ac722b34cdd92154ac21953.png" src="../_images/89146b8e145461f9dada678016dad9e4a324fac22ac722b34cdd92154ac21953.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/89146b8e145461f9dada678016dad9e4a324fac22ac722b34cdd92154ac21953.png" src="../_images/89146b8e145461f9dada678016dad9e4a324fac22ac722b34cdd92154ac21953.png"/>
+</div></div>
 </div>
 <p>In the training orientation <code class="docutils literal notranslate"><span class="pre">RawMLP</span></code> does well: given enough epochs it fits the toy almost as well as A0. But
 what it learns is tied to that orientation (for example, that gravity points along <span class="math notranslate nohighlight">\(-y\)</span>). On the transformed
@@ -891,7 +866,8 @@ a_j,\ b_j \ \text{functions of}\ \ r_j = \lvert\mathbf x_{fj}\rvert,\ \ \lvert\m
 \]</div>
 <p>Turn the input by <span class="math notranslate nohighlight">\(R\)</span> and the five invariants keep their values, so <span class="math notranslate nohighlight">\(a_j\)</span> and <span class="math notranslate nohighlight">\(b_j\)</span> do too, and the message becomes
 <span class="math notranslate nohighlight">\(a_j R\mathbf x_{fj} + b_j R\mathbf e_j = R\,\mathbf m_j\)</span>. Section 5 checks the plane numerically and
-<a class="reference internal" href="02c_span_property.html"><span class="std std-doc">Lesson 02c</span></a> proves it layer by layer.</p>
+<a class="reference internal" href="02c_span_property.html"><span class="std std-doc">Lesson 02c</span></a> proves it layer by layer.
+<a class="reference internal" href="02b_two_branches.html"><span class="std std-doc">Lesson 02b</span></a> draws the paper-size A0 layer by layer, with the shape and parameter count of every layer.</p>
 <div class="course-anim" style="margin:1.2em 0 0.4em">
 <video controls playsinline preload="metadata" poster="../_static/media/N1_pair_to_message/N1_pair_to_message.png" aria-label="One particle and one query point with a blue offset arrow and a yellow state arrow; three numbers are read off; two rows of channels, bars and small arrows, are multiplied and chained tip to tail into a pink message arrow; then the picture is turned, tilted and mirrored while the numbers stay fixed." style="display:block;width:100%;border-radius:14px;background:#0f1419;box-shadow:0 4px 18px rgba(0,0,0,.25)">
 <source src="../_static/media/N1_pair_to_message/N1_pair_to_message.webm" type="video/webm">
@@ -905,7 +881,7 @@ Your browser cannot play this video. <a href="../_static/media/N1_pair_to_messag
 ReLU on vector components. Here we use <code class="docutils literal notranslate"><span class="pre">course_utils.models.MiniA0</span></code> and look at its intermediate outputs:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">a0</span> <span class="o">=</span> <span class="n">MiniA0</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">a0</span><span class="o">.</span><span class="n">scalar_branch</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>                    <span class="c1"># (B, M, C)</span>
@@ -926,6 +902,7 @@ ReLU on vector components. Here we use <code class="docutils literal notranslate
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>scalar branch y : (200, 16, 16)  min 0.00 (ReLU at the end, so y &gt;= 0)
 vector branch v : (200, 16, 16, 3)  max |v_u| 0.9723 (&lt; 1 from tanh)
 messages m_j    : (200, 16, 3)
@@ -934,14 +911,14 @@ PASS  messages from the pieces vs MiniA0.messages: max error 0.0e+00 (tol 1e-12)
 PASS  sum of messages vs MiniA0.forward: max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Each piece has a type we can check. The scalar branch sees only the scalars, which Section 2 showed are
 invariant, so <span class="math notranslate nohighlight">\(y_u\)</span> is invariant trivially and needs no separate test. Each vector channel is equivariant, and
 so are the messages and their sum:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">a0</span><span class="o">.</span><span class="n">vector_branch</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">check_equivariance</span><span class="p">(</span><span class="k">lambda</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">a0</span><span class="o">.</span><span class="n">vector_branch</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="p">(</span><span class="s2">"vector"</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">),</span>
                    <span class="n">name</span><span class="o">=</span><span class="s2">"vector branch v_u (every channel)"</span><span class="p">);</span>
 <span class="n">check_equivariance</span><span class="p">(</span><span class="n">a0</span><span class="o">.</span><span class="n">messages</span><span class="p">,</span> <span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="n">KINDS</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"messages m_j"</span><span class="p">);</span>
 <span class="n">check_equivariance</span><span class="p">(</span><span class="n">a0</span><span class="p">,</span> <span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="n">KINDS</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"A0 output u"</span><span class="p">);</span>
@@ -950,20 +927,21 @@ so are the messages and their sum:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  vector branch v_u (every channel): max error 7.9e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  messages m_j: max error 1.1e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  A0 output u: max error 4.4e-16 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 PASS  A0 output u (neighbour order): max error 2.2e-16 (tol 1e-12)  [3 random permutations of axis 1 (invariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p><strong>A polar vector, not a pseudovector.</strong> A rotation cannot tell a polar vector (<code class="docutils literal notranslate"><span class="pre">1o</span></code>) from a pseudovector (<code class="docutils literal notranslate"><span class="pre">1e</span></code>).
 Only a reflection can. Because our checks include reflections, we can test the claim that <span class="math notranslate nohighlight">\(\mathbf u\)</span> is <code class="docutils literal notranslate"><span class="pre">1o</span></code>
 by checking that it <em>fails</em> as a pseudovector:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">check_equivariance</span><span class="p">(</span><span class="n">a0</span><span class="p">,</span> <span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="n">KINDS</span><span class="p">,</span> <span class="n">out_kind</span><span class="o">=</span><span class="s2">"pseudovector"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"A0 output as 1e"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"caught:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
@@ -973,12 +951,13 @@ by checking that it <em>fails</em> as a pseudovector:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  A0 output as 1e: max error 1.7e+00 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 caught: A0 output as 1e: equivariance error 1.710e+00 &gt;= tol 1.0e-12
 PASS  A0 output as 1e, rotations only: max error 5.6e-16 (tol 1e-12)  [5 random g in SO(3), det = [1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>With rotations only, the pseudovector check passes too. This is why every check in the course includes
 reflections by default. Section 5 shows that this distinction also decides what shape the messages can take.</p>
@@ -1001,7 +980,7 @@ starts from <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span>
 pairs where <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> are nearly parallel, because the plane is then poorly defined.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plane_stats</span><span class="p">(</span><span class="n">msgs</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plane_stats</span><span class="p">(</span><span class="n">msgs</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
     <span class="n">mag</span> <span class="o">=</span> <span class="n">msgs</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">sin_xe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">e</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
     <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">mag</span> <span class="o">&gt;</span> <span class="mf">1e-8</span> <span class="o">*</span> <span class="n">mag</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sin_xe</span> <span class="o">&gt;</span> <span class="mf">1e-2</span><span class="p">)</span>
@@ -1020,19 +999,20 @@ pairs where <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>messages checked: 3200 of 3200
 PASS  A0: distance of m_j from span(x_fj, e_j): max error 4.9e-15 (tol 1e-12)
 PASS  A0: normalised triple product: max error 5.2e-16 (tol 1e-12)
 RawMLP: median distance from the plane 0.49 (|m| = 1 would be fully off-plane)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The same holds for the trained A0 of Section 3, which was trained in float32. We cast it to float64 and also
 confirm that training did not affect its equivariance:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a0_trained</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="s2">"A0"</span><span class="p">]</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a0_trained</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="s2">"A0"</span><span class="p">]</span><span class="o">.</span><span class="n">double</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">res_t</span><span class="p">,</span> <span class="n">trip_t</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">plane_stats</span><span class="p">(</span><span class="n">a0_trained</span><span class="o">.</span><span class="n">messages</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="n">E</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="s2">"trained A0: distance of m_j from the plane"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">res_t</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="mf">1e-12</span><span class="p">))</span>
@@ -1041,11 +1021,12 @@ confirm that training did not affect its equivariance:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  trained A0: distance of m_j from the plane: max error 1.6e-13 (tol 1e-12)
 PASS  trained A0 output u: max error 2.2e-15 (tol 1e-12)  [5 random g in O(3), det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The left panel compares the two models over every message. On the right, three A0 messages are drawn in the
 plane’s own coordinates: the first axis is along <span class="math notranslate nohighlight">\(\hat{\mathbf x}_{fj}\)</span> and the second is the part of
@@ -1057,7 +1038,7 @@ plane’s own coordinates: the first axis is along <span class="math notranslate
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
 <span class="n">ax0</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">floor</span> <span class="o">=</span> <span class="mf">1e-17</span>
 <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">17</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span>
@@ -1089,8 +1070,9 @@ plane’s own coordinates: the first axis is along <span class="math notranslate
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/d66d844b1ff6960fcd0b9c51a203db5efbdb9c1edfdff11e6ad537c0cfd010d5.png" src="../_images/d66d844b1ff6960fcd0b9c51a203db5efbdb9c1edfdff11e6ad537c0cfd010d5.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/d66d844b1ff6960fcd0b9c51a203db5efbdb9c1edfdff11e6ad537c0cfd010d5.png" src="../_images/d66d844b1ff6960fcd0b9c51a203db5efbdb9c1edfdff11e6ad537c0cfd010d5.png"/>
+</div></div>
 </div>
 <p>Each A0 message is a combination of two known vectors. This restriction is not a weakness of A0. A polar
 vector built from two polar vectors and invariant numbers must have this form under the full group <span class="math notranslate nohighlight">\(O(3)\)</span>
@@ -1125,7 +1107,7 @@ tail, and shows why the dropped far terms do not cancel.</p>
 way neighbours hinder long-range flow in a suspension, not a physical model.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">truncation_curve</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">Ms</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">truncation_curve</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">Ms</span><span class="p">):</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">config</span>
     <span class="n">xf</span> <span class="o">=</span> <span class="n">points</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span>                               <span class="c1"># (P, N, 3)</span>
     <span class="n">contrib</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"pnij,nj-&gt;pni"</span><span class="p">,</span> <span class="n">td</span><span class="o">.</span><span class="n">stokes_sphere_matrix</span><span class="p">(</span><span class="n">xf</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">screening_length</span><span class="p">),</span>
@@ -1157,13 +1139,14 @@ way neighbours hinder long-range flow in a suspension, not a physical model.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  U_b + sum over all N reproduces snap.field (L = 1 (course default)): max error 1.8e-15 (tol 1e-12)
 PASS  U_b + sum over all N reproduces snap.field (L = 3): max error 1.3e-15 (tol 1e-12)
 L = 1 (course default)   truncated: M=4: 0.48  M=16: 0.18  M=32: 0.07    rescaled: M=4: 0.32  M=16: 0.10  M=32: 0.05
 L = 3                    truncated: M=4: 0.78  M=16: 0.51  M=32: 0.34    rescaled: M=4: 0.74  M=16: 0.38  M=32: 0.21
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -1172,7 +1155,7 @@ L = 3                    truncated: M=4: 0.78  M=16: 0.51  M=32: 0.34    rescale
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">curves</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">Ms</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">eps</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">, truncated"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">Ms</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">curves_c</span><span class="p">[</span><span class="n">label</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">PALETTE</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
@@ -1186,8 +1169,9 @@ L = 3                    truncated: M=4: 0.78  M=16: 0.51  M=32: 0.34    rescale
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/2bcebfc067b752c0f6823e2ab1e8adebe7c3fbeb8636d0347e28f88d3e15ebdf.png" src="../_images/2bcebfc067b752c0f6823e2ab1e8adebe7c3fbeb8636d0347e28f88d3e15ebdf.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/2bcebfc067b752c0f6823e2ab1e8adebe7c3fbeb8636d0347e28f88d3e15ebdf.png" src="../_images/2bcebfc067b752c0f6823e2ab1e8adebe7c3fbeb8636d0347e28f88d3e15ebdf.png"/>
+</div></div>
 </div>
 <p>With the default screening the error falls steadily with <span class="math notranslate nohighlight">\(M\)</span>, but slowly: even 16 neighbours miss a noticeable
 part of the flow. A longer screening length makes the disturbance reach further, so more neighbours are needed.
@@ -1294,15 +1278,15 @@ symmetry for transformers.</p>
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>MolSSI e3nn course, <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">Introduction</a>
-<span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id11" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>: irreps (<code class="docutils literal notranslate"><span class="pre">0e</span></code>, <code class="docutils literal notranslate"><span class="pre">1o</span></code>, <code class="docutils literal notranslate"><span class="pre">1e</span></code>), equivariance, and e3nn’s linear layers and gates.</p></li>
-<li><p>M. Geiger and T. Smidt, <em>e3nn: Euclidean Neural Networks</em> <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id12" title="Mario Geiger and Tess Smidt. E3nn: euclidean neural networks. arXiv preprint arXiv:2207.09453, 2022.">Geiger and Smidt, 2022</a>]</span>: the library A0 is built
+<span id="id2">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>: irreps (<code class="docutils literal notranslate"><span class="pre">0e</span></code>, <code class="docutils literal notranslate"><span class="pre">1o</span></code>, <code class="docutils literal notranslate"><span class="pre">1e</span></code>), equivariance, and e3nn’s linear layers and gates.</p></li>
+<li><p>M. Geiger and T. Smidt, <em>e3nn: Euclidean Neural Networks</em> <span id="id3">[<a class="reference internal" href="../appendix/references.html#id12" title="Mario Geiger and Tess Smidt. E3nn: euclidean neural networks. arXiv preprint arXiv:2207.09453, 2022.">Geiger and Smidt, 2022</a>]</span>: the library A0 is built
 with, including <code class="docutils literal notranslate"><span class="pre">o3.Linear</span></code> and <code class="docutils literal notranslate"><span class="pre">NormActivation</span></code>.</p></li>
-<li><p>M. Zaheer et al., <em>Deep Sets</em> <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id15" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>: why a sum over a set of neighbours gives
+<li><p>M. Zaheer et al., <em>Deep Sets</em> <span id="id4">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>: why a sum over a set of neighbours gives
 permutation invariance.</p></li>
 <li><p>V. G. Satorras, E. Hoogeboom and M. Welling, <em>E(n) Equivariant Graph Neural Networks</em>
-<span class="bibtex-citation" id="id5">[<a class="reference internal" href="../appendix/references.html#id20" title="Víctor Garcia Satorras, Emiel Hoogeboom, and Max Welling. E(n) equivariant graph neural networks. In Proceedings of the 38th International Conference on Machine Learning, 9323–9332. 2021.">Satorras <em>et al.</em>, 2021</a>]</span>: another model whose vector outputs are invariant-weighted sums of relative
+<span id="id5">[<a class="reference internal" href="../appendix/references.html#id17" title="Víctor Garcia Satorras, Emiel Hoogeboom, and Max Welling. E(n) equivariant graph neural networks. In Proceedings of the 38th International Conference on Machine Learning, 9323–9332. 2021.">Satorras <em>et al.</em>, 2021</a>]</span>: another model whose vector outputs are invariant-weighted sums of relative
 positions.</p></li>
-<li><p>J. Happel and H. Brenner, <em>Low Reynolds Number Hydrodynamics</em> <span class="bibtex-citation" id="id6">[<a class="reference internal" href="../appendix/references.html#id17" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: the Stokes disturbance
+<li><p>J. Happel and H. Brenner, <em>Low Reynolds Number Hydrodynamics</em> <span id="id6">[<a class="reference internal" href="../appendix/references.html#id14" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: the Stokes disturbance
 of a translating sphere used by the toy.</p></li>
 </ul>
 </section>
@@ -1363,17 +1347,15 @@ of a translating sphere used by the toy.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-query-point-and-its-m-nearest-particles">1. A query point and its <span class="math notranslate nohighlight">\(M\)</span> nearest particles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scalars-and-vectors-checking-the-input-types">2. Scalars and vectors: checking the input types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-first-a-plain-mlp-on-raw-coordinates">3. Failure first: a plain MLP on raw coordinates</a></li>
@@ -1428,8 +1410,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>

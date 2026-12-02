@@ -16,84 +16,85 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part1_problem/01a_settling_particles';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script src="../_static/demos/demos.js?v=ce440d69"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="One-particle disturbances and superposition" href="01b_superposition.html" />
     <link rel="prev" title="Setting up and a first equivariance check" href="../part0_setup/00_setup.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../_static/searchtools.js"></script>
-    <script src="../_static/language_data.js"></script>
-    <script src="../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -108,59 +110,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -169,8 +127,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -200,11 +157,15 @@
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -274,14 +235,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -364,7 +320,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -378,17 +334,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -410,7 +374,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-spheres-falling-through-a-fluid">1. Many spheres falling through a fluid</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-particle-resolved-simulation-provides">1.1 What a particle-resolved simulation provides</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surrogate-s-task">1.2 The surrogate’s task</a></li>
@@ -474,7 +438,7 @@ next to it along (the <em>no-slip</em> condition: on the surface, fluid and sphe
 spreads into the surrounding fluid and pushes on the neighbouring spheres, which in turn disturb the fluid
 around them. The flow anywhere in the box is a combined result of every particle and of how the particles
 affect one another.</p>
-<p>A suspension like this is controlled by three dimensionless numbers <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: the
+<p>A suspension like this is controlled by three dimensionless numbers <span id="id1">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: the
 Galileo (or Archimedes) number, which compares gravity, buoyancy and viscosity for one sphere; the density
 ratio; and the volume fraction. The surrogate does not take the Galileo number directly. It takes three
 <em>per-particle</em> quantities:</p>
@@ -543,7 +507,7 @@ query point</em>. Section 3 lists the physical symmetries that this map must res
 <li><p><span class="math notranslate nohighlight">\(N\)</span> non-overlapping spheres of radius <span class="math notranslate nohighlight">\(a = 0.5\)</span> (diameter <span class="math notranslate nohighlight">\(d = 1\)</span>) at random positions in a cube;</p></li>
 <li><p>each sphere has a prescribed lab velocity <span class="math notranslate nohighlight">\(\mathbf v_j\)</span>, pointing mostly down (settling along <span class="math notranslate nohighlight">\(-y\)</span>) with a
 random spread in speed and direction;</p></li>
-<li><p>each sphere radiates the Stokes flow of a translating sphere <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../appendix/references.html#id17" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span> (Lesson 01b builds
+<li><p>each sphere radiates the Stokes flow of a translating sphere <span id="id2">[<a class="reference internal" href="../appendix/references.html#id14" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span> (Lesson 01b builds
 it), using its slip <span class="math notranslate nohighlight">\(\mathbf s_j\)</span> as the velocity. That flow is multiplied by a <strong>screening factor</strong>
 <span class="math notranslate nohighlight">\(e^{-(r-a)/L}\)</span> with <span class="math notranslate nohighlight">\(L = 1\)</span> by default, a crude stand-in for the way a crowd of particles damps a
 disturbance. The factor equals 1 on the sphere’s own surface, so the no-slip value there is unchanged, but it
@@ -555,7 +519,7 @@ value of the state <span class="math notranslate nohighlight">\(\mathbf q_j\)</s
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plotting</span> <span class="k">as</span> <span class="n">cp</span>
@@ -571,13 +535,14 @@ value of the state <span class="math notranslate nohighlight">\(\mathbf q_j\)</s
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N = 96 spheres, box side 8.0, radius 0.5
 global volume fraction phi = 0.098
 array shapes: {'positions': (96, 3), 'velocity': (96, 3), 'slip': (96, 3), 'phi_local': (96,)}
 mean particle velocity &lt;v&gt; = [-0.04  -0.864  0.038]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>All arrays are float64 NumPy. <code class="docutils literal notranslate"><span class="pre">snap.positions</span></code> and <code class="docutils literal notranslate"><span class="pre">snap.velocity</span></code> hold what a simulation reports about
 the particles, and <code class="docutils literal notranslate"><span class="pre">snap.field(points)</span></code> returns the true fluid velocity at any point. This is the toy version
@@ -591,7 +556,7 @@ of the simulation’s fluid data, except that it can be evaluated anywhere, not 
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
 <span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"3d"</span><span class="p">)</span>
 <span class="n">cp</span><span class="o">.</span><span class="n">particles_3d</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">box</span><span class="p">,</span>
                 <span class="n">title</span><span class="o">=</span><span class="s2">"particle centres and velocities $</span><span class="se">\\</span><span class="s2">mathbf</span><span class="si">{v}</span><span class="s2">_j$"</span><span class="p">)</span>
@@ -612,8 +577,9 @@ of the simulation’s fluid data, except that it can be evaluated anywhere, not 
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/69fb573bf6e353e5fa035d898a473c3231ed127145c517f24460317d02993dd2.png" src="../_images/69fb573bf6e353e5fa035d898a473c3231ed127145c517f24460317d02993dd2.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/69fb573bf6e353e5fa035d898a473c3231ed127145c517f24460317d02993dd2.png" src="../_images/69fb573bf6e353e5fa035d898a473c3231ed127145c517f24460317d02993dd2.png"/>
+</div></div>
 </div>
 <p>The arrows (left) point mostly down. The histograms (right) show the spread: speeds scatter around the mean,
 and directions tilt by tens of degrees. In a real suspension this spread comes from the interactions between
@@ -635,18 +601,19 @@ mean exterior fluid velocity <span class="math notranslate nohighlight">\(\langl
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">u_f</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span>                                   <span class="c1"># measured mean over exterior points</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">u_f</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">exterior_mean</span><span class="p">()</span>                                   <span class="c1"># measured mean over exterior points</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"measured exterior mean &lt;u_f&gt; ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">u_f</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"toy backflow U_b             ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">backflow</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>measured exterior mean &lt;u_f&gt; = [-0.046 -0.672  0.018]
 toy backflow U_b             = [ 0.004  0.094 -0.004]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -655,7 +622,7 @@ toy backflow U_b             = [ 0.004  0.094 -0.004]
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">))</span>
 <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">vals</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">field_slice</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                             <span class="n">title</span><span class="o">=</span><span class="s2">"lab frame: $u_y$ (negative = down)"</span><span class="p">)</span>
 <span class="n">cp</span><span class="o">.</span><span class="n">field_slice</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">vals</span> <span class="o">-</span> <span class="n">u_f</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">streamlines</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -668,8 +635,9 @@ toy backflow U_b             = [ 0.004  0.094 -0.004]
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/e7e04ea856c90576cbfa860efe34ce7611ac23bd0dc46a1ab8742ec5e8d5d090.png" src="../_images/e7e04ea856c90576cbfa860efe34ce7611ac23bd0dc46a1ab8742ec5e8d5d090.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/e7e04ea856c90576cbfa860efe34ce7611ac23bd0dc46a1ab8742ec5e8d5d090.png" src="../_images/e7e04ea856c90576cbfa860efe34ce7611ac23bd0dc46a1ab8742ec5e8d5d090.png"/>
+</div></div>
 </div>
 <p>On the left, in the lab frame, the whole plane is the “down” colour. That is the drift described in the
 warning, not structure. On the right we subtract <span class="math notranslate nohighlight">\(\langle\mathbf u_f\rangle\)</span> and zoom into the interior,
@@ -687,7 +655,7 @@ constant offset is absorbed by the frame (Lesson 01c), so we measure what is lef
 of the dropped part, relative to the RMS of <span class="math notranslate nohighlight">\(\mathbf u - \langle\mathbf u_f\rangle\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">stokes_sphere_matrix</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">stokes_sphere_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.equivariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -714,6 +682,7 @@ of the dropped part, relative to the RMS of <span class="math notranslate nohigh
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  sum of per-particle terms == snap.field: max error 0.0e+00 (tol 1e-12)
 M =  1   truncation error: mean removed  73.9%   lab frame  248.5%
 M =  2   truncation error: mean removed  59.4%   lab frame  203.1%
@@ -727,7 +696,7 @@ M = 64   truncation error: mean removed   3.1%   lab frame    4.6%
 M = 80   truncation error: mean removed   1.0%   lab frame    1.4%
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
@@ -736,7 +705,7 @@ M = 80   truncation error: mean removed   1.0%   lab frame    1.4%
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">offsets</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">cfg</span><span class="o">.</span><span class="n">radius</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">offsets</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">cfg</span><span class="o">.</span><span class="n">radius</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Ms</span><span class="p">,</span> <span class="n">err_mean_removed</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"mean removed"</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Ms</span><span class="p">,</span> <span class="n">err_lab</span><span class="p">,</span> <span class="s2">"s--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cp</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"lab frame (mean kept)"</span><span class="p">)</span>
@@ -755,8 +724,9 @@ M = 80   truncation error: mean removed   1.0%   lab frame    1.4%
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../_images/762f3ecb2995789881115c674b0e04bb52b77729ff8bb21afc1e56e20e30b4f6.png" src="../_images/762f3ecb2995789881115c674b0e04bb52b77729ff8bb21afc1e56e20e30b4f6.png" />
-</div>
+<div class="output text_html">
+<img alt="../_images/762f3ecb2995789881115c674b0e04bb52b77729ff8bb21afc1e56e20e30b4f6.png" src="../_images/762f3ecb2995789881115c674b0e04bb52b77729ff8bb21afc1e56e20e30b4f6.png"/>
+</div></div>
 </div>
 <p>Locality is <strong>weak</strong> in this toy. With the mean removed, a handful of neighbours misses a large part of the
 fluctuation, and the error falls below roughly a tenth only once a few tens of particles are kept (the
@@ -796,7 +766,7 @@ we write a small builder out of the toy’s public pieces and confirm that it re
 exactly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToySnapshot</span><span class="p">,</span> <span class="n">solve_slip</span><span class="p">,</span> <span class="n">local_volume_fraction</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToySnapshot</span><span class="p">,</span> <span class="n">solve_slip</span><span class="p">,</span> <span class="n">local_volume_fraction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.equivariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_o3</span><span class="p">,</span> <span class="n">check_translation</span><span class="p">,</span> <span class="n">check_permutation</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">build_snapshot</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -816,15 +786,16 @@ exactly.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  build_snapshot == make_snapshot (slip): max error 0.0e+00 (tol 1e-12)
 PASS  build_snapshot == make_snapshot (field): max error 0.0e+00 (tol 1e-12)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">box</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">move</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="n">c</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">@</span> <span class="n">g</span><span class="o">.</span><span class="n">T</span>                           <span class="c1"># rotate/reflect points about the centre</span>
 
 <span class="n">gs</span> <span class="o">=</span> <span class="n">random_o3</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
@@ -837,10 +808,11 @@ PASS  build_snapshot == make_snapshot (field): max error 0.0e+00 (tol 1e-12)
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL  positions rotated, velocities not: max error 2.0e+00 (tol 1e-12)  [5 random g in O(3)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The error is of order one, so the check fails. The flow is not “rotate the box and nothing changes”, because
 the particles carry vectors. In this map (and in the surrogate’s inputs), the direction of gravity enters
@@ -854,7 +826,7 @@ self-consistent solve, see Exercise 3) and recomputes the truth from scratch. Th
 whole generator, not a formula we already trust.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
 <span class="n">dets</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">gs</span><span class="p">:</span>
     <span class="n">snap_g</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">rotated</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
@@ -865,10 +837,11 @@ whole generator, not a formula we already trust.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  toy field, O(3) equivariance: max error 2.3e-15 (tol 1e-12)  [5 random g, det = [-1, 1]]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The error is at round-off level, reflections (<span class="math notranslate nohighlight">\(\det g = -1\)</span>) included. In the language of irreps, the
 velocity field is a polar vector field (<code class="docutils literal notranslate"><span class="pre">1o</span></code>). The offsets <span class="math notranslate nohighlight">\(\mathbf x_f - \mathbf r_j\)</span> and the particle
@@ -882,7 +855,7 @@ are a <em>set</em>, not a list. <code class="docutils literal notranslate"><span
 torch tensors along an axis, so we wrap the NumPy generator.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">q_pts</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[:</span><span class="mi">200</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">q_pts</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[:</span><span class="mi">200</span><span class="p">]</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">field_from</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">build_snapshot</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
@@ -899,13 +872,14 @@ torch tensors along an axis, so we wrap the NumPy generator.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  toy field, translation: max error 1.7e-15 (tol 1e-12)  [3 random translations]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  toy field, relabelling particles: max error 1.3e-15 (tol 1e-12)  [3 random permutations of axis 0 (invariant)]
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>Translation invariance is why the A0 inputs are offsets <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span>, not absolute positions.
 Permutation invariance is why A0 <em>sums</em> over neighbours (Lesson 02a).</p>
@@ -916,7 +890,7 @@ Permutation invariance is why A0 <em>sums</em> over neighbours (Lesson 02a).</p>
 impose this point by point, because it skips the near-field corrections (Section 4). It imposes a weaker,
 averaged version: the self-consistent slip is chosen so that the field averaged over each sphere’s surface
 equals that sphere’s velocity, where “averaged” means a specific 50-point Lebedev quadrature
-<span class="bibtex-citation" id="id3">[<a class="reference internal" href="../appendix/references.html#id19" title="V. I. Lebedev and D. N. Laikov. A quadrature formula for the sphere of the 131st algebraic order of accuracy. Doklady Mathematics, 59(3):477–481, 1999.">Lebedev and Laikov, 1999</a>]</span>, <span class="math notranslate nohighlight">\(\langle\cdot\rangle_i^{50}\)</span>:</p>
+<span id="id3">[<a class="reference internal" href="../appendix/references.html#id15" title="V. I. Lebedev and D. N. Laikov. A quadrature formula for the sphere of the 131st algebraic order of accuracy. Doklady Mathematics, 59(3):477–481, 1999.">Lebedev and Laikov, 1999</a>]</span>, <span class="math notranslate nohighlight">\(\langle\cdot\rangle_i^{50}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[
 \bigl\langle \mathbf u \bigr\rangle^{50}_{i} = \mathbf U_b + \mathbf s_i + \widetilde W_i(\mathbf s) = \mathbf v_i .
@@ -931,7 +905,7 @@ to the measured <span class="math notranslate nohighlight">\(\langle\mathbf u_f\
 predicted flow from the <span class="math notranslate nohighlight">\(M\)</span> nearest neighbours rather than the exact interaction.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">surface_points</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">course_utils.toy_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">surface_points</span>
 
 <span class="n">spts</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">surface_points</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">lebedev_order</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">snap</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span>   <span class="c1"># (N, 50, 3)</span>
 <span class="n">u_surf</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">spts</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -950,6 +924,7 @@ predicted flow from the <span class="math notranslate nohighlight">\(M\)</span> 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_html">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PASS  50-point surface average == particle velocity: max error 1.3e-15 (tol 1e-12)  [96 spheres x 50 Lebedev points, the grid that defines the slip]
 </pre></div>
 </div>
@@ -957,7 +932,7 @@ predicted flow from the <span class="math notranslate nohighlight">\(M\)</span> 
 for contrast, the largest pointwise mismatch on a surface is 0.28 (relative)
 </pre></div>
 </div>
-</div>
+</div></div>
 </div>
 <p>The 50-point average matches to round-off, but that check is close to a tautology: the slip was solved to
 make exactly this average match. With a much finer rule, which approximates the true continuous surface
@@ -1104,9 +1079,9 @@ model, not the toy, computes the surface averages.</p>
 <ul class="simple">
 <li><p>MolSSI e3nn course, <a class="reference external" href="https://molssi-ai.github.io/e3nn-course/book/intro.html">Introduction</a>: irreps and
 equivariance.</p></li>
-<li><p><span class="bibtex-citation" id="id4">[<a class="reference internal" href="../appendix/references.html#id18" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: settling suspensions, volume fraction, hindered settling.</p></li>
-<li><p><span class="bibtex-citation" id="id5">[<a class="reference internal" href="../appendix/references.html#id17" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: the Stokes solution for a translating sphere used by the toy.</p></li>
-<li><p><span class="bibtex-citation" id="id6">[<a class="reference internal" href="../appendix/references.html#id19" title="V. I. Lebedev and D. N. Laikov. A quadrature formula for the sphere of the 131st algebraic order of accuracy. Doklady Mathematics, 59(3):477–481, 1999.">Lebedev and Laikov, 1999</a>]</span>: the quadrature rule for surface averages.</p></li>
+<li><p><span id="id4">[<a class="reference internal" href="../appendix/references.html#id13" title="Élisabeth Guazzelli and Jeffrey F. Morris. A Physical Introduction to Suspension Dynamics. Cambridge University Press, 2011.">Guazzelli and Morris, 2011</a>]</span>: settling suspensions, volume fraction, hindered settling.</p></li>
+<li><p><span id="id5">[<a class="reference internal" href="../appendix/references.html#id14" title="John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, 1983.">Happel and Brenner, 1983</a>]</span>: the Stokes solution for a translating sphere used by the toy.</p></li>
+<li><p><span id="id6">[<a class="reference internal" href="../appendix/references.html#id15" title="V. I. Lebedev and D. N. Laikov. A quadrature formula for the sphere of the 131st algebraic order of accuracy. Doklady Mathematics, 59(3):477–481, 1999.">Lebedev and Laikov, 1999</a>]</span>: the quadrature rule for surface averages.</p></li>
 </ul>
 </section>
 </section>
@@ -1166,17 +1141,15 @@ equivariance.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-spheres-falling-through-a-fluid">1. Many spheres falling through a fluid</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-particle-resolved-simulation-provides">1.1 What a particle-resolved simulation provides</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surrogate-s-task">1.2 The surrogate’s task</a></li>
@@ -1247,8 +1220,8 @@ By The u1e3nn project
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>
