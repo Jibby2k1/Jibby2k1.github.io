@@ -417,8 +417,89 @@
   }
 
   var KINDS = { rotate: rotateDemo, superposition: superDemo, damping: dampDemo, qkv: qkvDemo, permutation: permDemo,
-    tables: tablesDemo, toggle: toggleDemo };
+    tables: tablesDemo, toggle: toggleDemo, tokens: tokensDemo };
   /* wide diagrams scroll sideways on phones: say so when they overflow */
+
+  /* ------------------------------------------------------------------------------------------------
+     C2 tokens demo (Lesson 05h): which particles become tokens for one query point.
+     Toy 2D slice in units of the particle diameter d. Mean spacing s = (pi / (6 phi))^(1/3) d (3D spacing
+     for volume fraction phi). Modes: M nearest (A0, B), a fixed radius, and C2's density-adaptive radius
+     r_c = r0 * lambda, lambda = clip(s / s_ref, 1, 2.5), s_ref = spacing at phi = 26.2 %. Token weight =
+     the p = 6 polynomial envelope (DimeNet / NequIP form) used by C2. Toy sizes: M = 24, r0 = 3 d.      */
+  function tokensDemo(root) {
+    var svg = root.querySelector("svg.dm-stage"), ro = root.querySelector("[data-role=readout]");
+    var W = 24, H = 16, S = 14, M = 24, R0 = 3, P6 = 6;
+    var PHI = [0.0168, 0.0565, 0.1341, 0.2622];
+    var sp = function (phi) { return Math.pow(Math.PI / (6 * phi), 1 / 3); };
+    var SREF = sp(PHI[3]);
+    var fi = 3, mode = "adaptive", q = [0.6, -0.4], lastHtml = "";
+    var gBg = el("g", {}, svg), gMain = el("g", {}, svg), gTop = el("g", {}, svg);
+    var cache = {};
+    function lcg(seed) { var x = seed >>> 0; return function () { x = (1664525 * x + 1013904223) >>> 0; return x / 4294967296; }; }
+    function points(k) {
+      if (cache[k]) return cache[k];
+      var s = sp(PHI[k]), n = Math.round(W * H / (s * s)), rnd = lcg(7027 + k), pts = [], tries = 0;
+      while (pts.length < n && tries < 400000) {
+        tries++;
+        var c = [(rnd() - .5) * W, (rnd() - .5) * H], ok = true;
+        for (var i = 0; i < pts.length && ok; i++) { var dx = pts[i][0] - c[0], dy = pts[i][1] - c[1]; if (dx * dx + dy * dy < 1.0) ok = false; }
+        if (ok) pts.push(c);
+      }
+      return (cache[k] = pts);
+    }
+    function env(r, rc) {
+      if (r >= rc) return 0;
+      var u = r / rc, p = P6;
+      return 1 - (p + 1) * (p + 2) / 2 * Math.pow(u, p) + p * (p + 2) * Math.pow(u, p + 1) - p * (p + 1) / 2 * Math.pow(u, p + 2);
+    }
+    function P(v) { return [v[0] * S, -v[1] * S]; }
+    function render() {
+      clear(gBg); clear(gMain);
+      var pts = points(fi), s = sp(PHI[fi]), lam = Math.min(Math.max(s / SREF, 1), 2.5);
+      var d = pts.map(function (c, i) { return { i: i, r: Math.hypot(c[0] - q[0], c[1] - q[1]) }; });
+      d.sort(function (a, b) { return a.r - b.r; });
+      var w = new Array(pts.length).fill(0), rc = null, rmax = 0, ntok = 0;
+      if (mode === "nearest") {
+        d.slice(0, M).forEach(function (o) { w[o.i] = 1; rmax = Math.max(rmax, o.r); }); ntok = Math.min(M, pts.length);
+      } else {
+        rc = mode === "fixed" ? R0 : R0 * lam;
+        d.forEach(function (o) { var e = env(o.r, rc); if (e > 0) { w[o.i] = e; ntok++; rmax = Math.max(rmax, o.r); } });
+      }
+      var qq = P(q);
+      if (rc !== null) {
+        el("circle", { cx: qq[0], cy: qq[1], r: rc * S, "class": "lo", style: "stroke-width:1.6;stroke-dasharray:5 4" }, gBg);
+        el("circle", { cx: qq[0], cy: qq[1], r: rc * S, "class": "fo", "fill-opacity": .06, stroke: "none" }, gBg);
+      } else if (rmax > 0) {
+        el("circle", { cx: qq[0], cy: qq[1], r: rmax * S, "class": "lm", style: "stroke-width:1.2;stroke-dasharray:2 4" }, gBg);
+      }
+      pts.forEach(function (c, i) {
+        var p = P(c);
+        if (w[i] > 0) el("line", { x1: qq[0], y1: qq[1], x2: p[0], y2: p[1], "class": "lo", style: "stroke-width:1.1;stroke-opacity:" + (0.15 + 0.6 * w[i]).toFixed(3) }, gMain);
+        el("circle", { cx: p[0], cy: p[1], r: 0.5 * S, "class": w[i] > 0 ? "fs" : "fm", "fill-opacity": w[i] > 0 ? (0.35 + 0.65 * w[i]).toFixed(3) : 0.18 }, gMain);
+      });
+      var label = { nearest: "M = " + M + " nearest (as A0 and B, with a toy M)", fixed: "fixed radius r = " + R0 + " d", adaptive: "adaptive radius r_c = " + R0 + " d × λ, λ = " + lam.toFixed(2) }[mode];
+      var html = "φ = " + (100 * PHI[fi]).toFixed(2) + " % · mean spacing " + s.toFixed(2) + " d · " + label +
+        "<br><b>" + ntok + " tokens</b>, farthest token at " + rmax.toFixed(1) + " d" +
+        (mode === "nearest" ? " (the count is fixed, so the reach changes with density, and the edge is a hard cut)" :
+         mode === "fixed" ? " (the reach is fixed, so the count collapses in dilute suspensions)" :
+         " (reach scales with the spacing, so the count stays roughly constant; weights fade smoothly to 0 at r_c)");
+      if (html !== lastHtml) { ro.innerHTML = html; lastHtml = html; }
+      qh.setAttribute("cx", qq[0]); qh.setAttribute("cy", qq[1]);
+      root.querySelectorAll("[data-phi]").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-phi") === fi ? "true" : "false"); });
+      root.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+    }
+    function clamp(v) { return [Math.max(-4, Math.min(4, v[0])), Math.max(-1.5, Math.min(1.5, v[1]))]; }   // away from the edges: no periodic images
+    var qh = el("circle", { r: 6, "class": "fo drag", "fill-opacity": .85, stroke: "var(--dm-bg)", "stroke-width": 1.5, tabindex: 0, role: "button", "aria-label": "query point: drag or use the arrow keys" }, gTop);
+    draggable(svg, qh, function (p) { q = clamp([p.x / S, -p.y / S]); render(); });
+    qh.addEventListener("keydown", function (e) {
+      var dd = { ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ArrowUp: [0, .25], ArrowDown: [0, -.25] }[e.key]; if (!dd) return;
+      e.preventDefault(); q = clamp([q[0] + dd[0], q[1] + dd[1]]); render();
+    });
+    root.querySelectorAll("[data-phi]").forEach(function (b) { b.addEventListener("click", function () { fi = +b.getAttribute("data-phi"); render(); }); });
+    root.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { mode = b.getAttribute("data-mode"); render(); }); });
+    render();
+  }
+
   function swipeHints() {
     document.querySelectorAll(".dm-scroll").forEach(function (sc) {
       var hint = sc.previousElementSibling && sc.previousElementSibling.classList.contains("dm-swipe") ? sc.previousElementSibling : null;

@@ -25,6 +25,9 @@
 | $R(\mathbf q)$ | residual $\lVert T(\mathbf q)-\mathbf q\rVert/\lVert\mathbf q\rVert$ | `fixed_point.fp_residual` |
 | $P_{jk}$ | pair invariants of neighbours $j,k$ used by model B | `models.pair_invariants` |
 | $\alpha_j, \beta_j$ | model B's invariant output coefficients, $\mathbf u = \sum_j \alpha_j \mathbf x_{fj} + \beta_j \mathbf e_j$ | `MiniB.coefficients` |
+| $r_c$, $\mathrm{env}(r)$ | C2's cutoff radius and the smooth envelope that weights tokens to zero at $r_c$ | research code: `rc_dec`, `poly_envelope` |
+| $\lambda$ | C2's density-adaptive scale applied to every cutoff | research code: `case_lam` |
+| $c_j = (h_j, \mathbf v_j)$ | C2's per-particle context: 64 scalars and 16 vectors | research code: `context()` |
 
 Irreps follow e3nn: `0e` = scalar, `1o` = polar vector, `1e` = pseudovector. In code, vectors are always
 Cartesian `(..., 3)` arrays, and a group element $g$ acts as `v @ g.T`.

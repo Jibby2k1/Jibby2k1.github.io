@@ -59,8 +59,8 @@
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'intro';</script>
-    <script defer="defer" src="_static/demos/demos.js?v=ce440d69"></script>
-    <script src="_static/demos/demos.js?v=ce440d69"></script>
+    <script defer="defer" src="_static/demos/demos.js?v=a6440f3b"></script>
+    <script src="_static/demos/demos.js?v=a6440f3b"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Setting up and a first equivariance check" href="part0_setup/00_setup.html" />
@@ -208,7 +208,7 @@
 <li class="toctree-l1"><a class="reference internal" href="part4_training/04c_seeds_paired.html">Seeds and paired comparisons</a></li>
 <li class="toctree-l1"><a class="reference internal" href="part4_training/04d_worked_case.html">A worked toy case: fixed versus refined</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part V · Beyond pairwise: attention and model B</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part V · Beyond pairwise: attention, model B and C2</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05a_shielding.html">Shielding: why a sum of pairs falls short</a></li>
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05b_attention_from_scratch.html">Attention from scratch: queries, keys, values</a></li>
@@ -216,6 +216,7 @@
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05d_permutation.html">Why attention suits sets of particles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05e_transformer_block.html">The transformer block: residuals, LayerNorm and the feed-forward network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05f_invariant_attention.html">Invariant attention with a pair-geometry bias: model B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="part5_beyond/05h_c2_one_particle_transformer.html">C2: an equivariant one-particle transformer with a variable number of tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="part5_beyond/05g_negative_results.html">Negative results as worked lessons</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part VI · Practice</span></p>
@@ -413,6 +414,10 @@ state using the model’s own predicted flow, averaged over the particle’s sur
 On the way there is a short, self-contained <strong>introduction to transformers</strong>: queries, keys and values,
 softmax, multiple heads, masking, and why attention suits sets of particles.</p></li>
 </ol>
+<p>Part V leads to <strong>C2</strong>, the architecture the research project now pursues (<a class="reference internal" href="part5_beyond/05h_c2_one_particle_transformer.html"><span class="std std-doc">Lesson 05h</span></a>).
+C2 keeps A0’s sum of one-particle fields, but each particle’s field sees its neighbours. It takes a variable
+number of tokens set by a density-adaptive radius. In an exploratory study at fixed particle states it was more
+accurate than model B on all 48 DNS cases held out from training, at about ten times B’s training cost. Model B stays in the course as the clearest way to learn why neighbour interactions matter.</p>
 <section id="a-companion-to-the-molssi-e3nn-course">
 <h2>A companion to the MolSSI e3nn course<a class="headerlink" href="#a-companion-to-the-molssi-e3nn-course" title="Link to this heading">#</a></h2>
 <p>This course is modelled on, and builds directly on, the
@@ -455,7 +460,9 @@ prerequisites, numbered sections, a summary, exercises with collapsed solutions,
 <section id="a-toy-problem-you-can-run-anywhere">
 <h2>A toy problem you can run anywhere<a class="headerlink" href="#a-toy-problem-you-can-run-anywhere" title="Link to this heading">#</a></h2>
 <p>The research behind this course used particle-resolved DNS of settling suspensions, provided by collaborators.
-That data is not part of the course, and the lessons quote no numbers from it. Instead, every lesson generates its
+That data is not part of the course, and apart from the short research notes at the end of
+<a class="reference internal" href="part5_beyond/05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a> and in <a class="reference internal" href="part5_beyond/05h_c2_one_particle_transformer.html"><span class="std std-doc">Lesson 05h</span></a>,
+the lessons quote no numbers from it. Instead, every lesson with a notebook generates its
 own <strong>toy suspension</strong> (<code class="docutils literal notranslate"><span class="pre">course_utils.toy_data</span></code>). It uses the exact Stokes field of a translating sphere, a
 self-consistent slip velocity for every particle, a uniform backflow, and optional screening and three-body
 shielding. The toy keeps the structure the models must learn and states its simplifications honestly. Every
@@ -486,7 +493,7 @@ notebook runs on a CPU in a few minutes.</p>
 <td><p>Training and evaluation: splits, NRMSE vs R², seeds and paired comparisons, a worked toy case</p></td>
 </tr>
 <tr class="row-odd"><td><p>V</p></td>
-<td><p>Beyond pairwise: shielding, a mini introduction to transformers, invariant attention (model B), negative results</p></td>
+<td><p>Beyond pairwise: shielding, a mini introduction to transformers, invariant attention (model B), C2 (the architecture we pursue), negative results</p></td>
 </tr>
 <tr class="row-even"><td><p>VI</p></td>
 <td><p>Practice: speed, profiling, running on a cluster</p></td>

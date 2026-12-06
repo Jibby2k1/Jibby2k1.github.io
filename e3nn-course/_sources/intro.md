@@ -21,6 +21,11 @@ You will build three things:
    On the way there is a short, self-contained **introduction to transformers**: queries, keys and values,
    softmax, multiple heads, masking, and why attention suits sets of particles.
 
+Part V leads to **C2**, the architecture the research project now pursues ([Lesson 05h](part5_beyond/05h_c2_one_particle_transformer.md)).
+C2 keeps A0's sum of one-particle fields, but each particle's field sees its neighbours. It takes a variable
+number of tokens set by a density-adaptive radius. In an exploratory study at fixed particle states it was more
+accurate than model B on all 48 DNS cases held out from training, at about ten times B's training cost. Model B stays in the course as the clearest way to learn why neighbour interactions matter.
+
 ## A companion to the MolSSI e3nn course
 
 This course is modelled on, and builds directly on, the
@@ -62,7 +67,9 @@ We keep the MolSSI course's teaching philosophy and adapt it to this application
 ## A toy problem you can run anywhere
 
 The research behind this course used particle-resolved DNS of settling suspensions, provided by collaborators.
-That data is not part of the course, and the lessons quote no numbers from it. Instead, every lesson generates its
+That data is not part of the course, and apart from the short research notes at the end of
+[Lesson 05f](part5_beyond/05f_invariant_attention.ipynb) and in [Lesson 05h](part5_beyond/05h_c2_one_particle_transformer.md),
+the lessons quote no numbers from it. Instead, every lesson with a notebook generates its
 own **toy suspension** (`course_utils.toy_data`). It uses the exact Stokes field of a translating sphere, a
 self-consistent slip velocity for every particle, a uniform backflow, and optional screening and three-body
 shielding. The toy keeps the structure the models must learn and states its simplifications honestly. Every
@@ -77,7 +84,7 @@ notebook runs on a CPU in a few minutes.
 | II | The A0 model: pair geometry, scalar and vector branches, the span(x, e) property, e3nn vs plain PyTorch |
 | III | Self-consistent refinement: fixed points, Picard, damping and Anderson, residuals, replay vs frozen inference |
 | IV | Training and evaluation: splits, NRMSE vs R², seeds and paired comparisons, a worked toy case |
-| V | Beyond pairwise: shielding, a mini introduction to transformers, invariant attention (model B), negative results |
+| V | Beyond pairwise: shielding, a mini introduction to transformers, invariant attention (model B), C2 (the architecture we pursue), negative results |
 | VI | Practice: speed, profiling, running on a cluster |
 
 The first lessons are being written in batches. Pages marked *coming soon* already list their learning goals.

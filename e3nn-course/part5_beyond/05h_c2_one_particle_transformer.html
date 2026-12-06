@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>C2: an equivariant one-particle transformer with a variable number of tokens &#8212; Equivariant surrogates for particle-laden flow</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05h_c2_one_particle_transformer';</script>
+    <script defer="defer" src="../_static/demos/demos.js?v=a6440f3b"></script>
+    <script src="../_static/demos/demos.js?v=a6440f3b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Negative results as worked lessons" href="05g_negative_results.html" />
+    <link rel="prev" title="Invariant attention with a pair-geometry bias: model B" href="05f_invariant_attention.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Equivariant surrogates for particle-laden flow</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Equivariant surrogates for particle-laden flow
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Setup</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part0_setup/00_setup.html">Setting up and a first equivariance check</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part I · The problem</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part1_problem/01a_settling_particles.html">Settling particles and what a simulation gives us</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part1_problem/01b_superposition.html">One-particle disturbances and superposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part1_problem/01c_frames.html">Frames: what velocity do we subtract?</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part II · The A0 model</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part2_a0/02a_pair_geometry.html">Pair geometry: what one neighbour tells a query point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part2_a0/02b_two_branches.html">Scalar and vector branches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part2_a0/02c_span_property.html">Every message lies in span(x, e)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part2_a0/02d_e3nn_vs_pytorch.html">e3nn and plain PyTorch compute the same function</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part III · Self-consistent refinement</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part3_refinement/03a_fixed_point.html">States as unknowns: refinement as a fixed-point problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part3_refinement/03b_picard_anderson.html">Picard, damping and Anderson acceleration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part3_refinement/03c_residuals_stopping.html">Residuals and stopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part3_refinement/03d_replay_vs_frozen.html">Replay versus frozen-model inference</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part IV · Training and evaluation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part4_training/04a_splits.html">Splits: snapshots, not points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part4_training/04b_metrics.html">NRMSE versus R²</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part4_training/04c_seeds_paired.html">Seeds and paired comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part4_training/04d_worked_case.html">A worked toy case: fixed versus refined</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part V · Beyond pairwise: attention, model B and C2</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="05a_shielding.html">Shielding: why a sum of pairs falls short</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05b_attention_from_scratch.html">Attention from scratch: queries, keys, values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05c_multihead_masking.html">Multiple heads and masking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05d_permutation.html">Why attention suits sets of particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05e_transformer_block.html">The transformer block: residuals, LayerNorm and the feed-forward network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05f_invariant_attention.html">Invariant attention with a pair-geometry bias: model B</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">C2: an equivariant one-particle transformer with a variable number of tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05g_negative_results.html">Negative results as worked lessons</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part VI · Practice</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../part6_practice/06a_speed.html">Speed: layout, compile and TF32</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part6_practice/06b_profiling.html">Profiling and memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../part6_practice/06c_hpc.html">Running on a cluster</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/notation.html">Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/part5_beyond/05h_c2_one_particle_transformer.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>C2: an equivariant one-particle transformer with a variable number of tokens</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-move-on-from-model-b">1. Why move on from model B</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-variable-number-of-tokens">2. A variable number of tokens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture">3. The architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-compares">4. How it compares</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">5. Why C2, and what is still open</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="c2-an-equivariant-one-particle-transformer-with-a-variable-number-of-tokens">
+<h1>C2: an equivariant one-particle transformer with a variable number of tokens<a class="headerlink" href="#c2-an-equivariant-one-particle-transformer-with-a-variable-number-of-tokens" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">What you will learn</p>
+<ol class="arabic simple">
+<li><p>Why the project moved on from model B. B uses a fixed number of neighbours, its attention costs grow like
+<span class="math notranslate nohighlight">\(M^2\)</span> per query point, and it gives up A0’s picture of a sum of one-particle fields.</p></li>
+<li><p>What a <em>variable number of tokens</em> means. Every particle inside a smooth cutoff is a token, and the cutoff
+scales with the mean particle spacing of the suspension (one value per case).</p></li>
+<li><p>How C2 is built: a context transformer among particles, computed once per snapshot, and a one-particle
+field per token that can look at that particle’s own neighbours. You will also see how it compares with
+A0 and B on DNS cases it never saw.</p></li>
+</ol>
+</div>
+<div class="important admonition">
+<p class="admonition-title">C2 is the architecture the project now pursues</p>
+<p>Model B (<a class="reference internal" href="05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a>) showed that letting neighbours interact is what A0 is
+missing. C2 keeps that lesson but puts the interactions in a different place: it keeps A0’s picture of a sum of
+one-particle fields and takes a variable number of tokens. In an exploratory study at fixed particle states it
+was more accurate than B on all 48 DNS cases held out from training, at about ten times B’s training cost. The rest of Part V still teaches
+attention through model B, because B is the simplest way to see why interactions matter. C2 is where those ideas
+lead.</p>
+<p>This lesson describes research in progress (December 2026). The numbers are exploratory, on development
+snapshots, and not yet in a paper. This page is reading only: it has no notebook.</p>
+</div>
+<p><strong>Prerequisites:</strong> <a class="reference internal" href="../part2_a0/02c_span_property.html"><span class="std std-doc">Lesson 02c</span></a> (invariant coefficients times
+<span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>), <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a> (shielding) and
+<a class="reference internal" href="05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a> (model B and its two symmetry rules).</p>
+<section id="why-move-on-from-model-b">
+<h2>1. Why move on from model B<a class="headerlink" href="#why-move-on-from-model-b" title="Link to this heading">#</a></h2>
+<p>Model B beat A0 by a wide margin on the DNS, and <a class="reference internal" href="05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a> explained why:
+B’s attention lets the coefficients of neighbour <span class="math notranslate nohighlight">\(j\)</span> depend on where the other neighbours sit, so B can
+represent shielding. Three properties of B still made it the wrong long-term design.</p>
+<p><strong>A fixed number of neighbours.</strong> B always takes the <span class="math notranslate nohighlight">\(M = 96\)</span> nearest particles. In a dense suspension
+(<span class="math notranslate nohighlight">\(\phi = 26.2\,\%\)</span>) those 96 all sit within about four diameters of the query point. In a dilute one
+(<span class="math notranslate nohighlight">\(\phi = 1.68\,\%\)</span>, only 64 particles in the box) “96 nearest” means every particle in the box. The same
+setting means a different physical neighbourhood in every case. The 96th particle also switches on or off
+abruptly as particles move. The PI asked for a model whose number of inputs is set by the physics instead.</p>
+<p><strong>Attention that has to see the set it was trained on.</strong> B’s attention mixes all <span class="math notranslate nohighlight">\(M\)</span> tokens of a query point.
+Trained on one token set, it does not degrade gracefully when given fewer. A B with a 4 d radius cutoff, scored
+with 28 % of its in-range particles removed, drops from 0.964 to 0.955; with a 5 d cutoff and about half or two
+thirds removed, from 0.967 to 0.929 and 0.810. The one-particle model C (C2 without the probe) changed by at most
+0.0002 with 28 % removed (Section 4). C2 itself has not been tested this way, and training B with randomly
+dropped tokens is an untested alternative.</p>
+<p><strong>Cost and interpretability.</strong> Attention compares every pair of tokens, so B’s cost per query point grows like
+<span class="math notranslate nohighlight">\(M^2\)</span>. (C2’s cost per query point grows like A0’s, with the number of nearby particles, but in practice the
+current C2 trains about ten times slower than B; see Section 5.) B’s output is still
+<span class="math notranslate nohighlight">\(\sum_j \alpha_j\mathbf x_{fj}+\beta_j\mathbf e_j\)</span>, but each <span class="math notranslate nohighlight">\(\alpha_j\)</span> depends on all 96 neighbours of the
+query point, so the clean A0 picture of one field per particle is gone.</p>
+</section>
+<section id="a-variable-number-of-tokens">
+<h2>2. A variable number of tokens<a class="headerlink" href="#a-variable-number-of-tokens" title="Link to this heading">#</a></h2>
+<p>C2 replaces “the <span class="math notranslate nohighlight">\(M\)</span> nearest” with “every particle within a radius <span class="math notranslate nohighlight">\(r_c\)</span> of the query point”:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf u(\mathbf x) = \sum_{j:\;|\mathbf x-\mathbf r_j|&lt;r_c} \mathrm{env}\!\left(|\mathbf x-\mathbf r_j|\right)
+\,\mathbf F_j(\mathbf x),
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{env}(r) = 1 - 28u^6 + 48u^7 - 21u^8,\qquad u = r/r_c .
+\]</div>
+<p>The envelope is the polynomial cutoff used by DimeNet and NequIP <span id="id1">[<a class="reference internal" href="../appendix/references.html#id25" title="Simon Batzner, Albert Musaelian, Lixin Sun, Mario Geiger, Jonathan P. Mailoa, Mordechai Kornbluth, Nicola Molinari, Tess E. Smidt, and Boris Kozinsky. E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials. Nature Communications, 13:2453, 2022.">Batzner <em>et al.</em>, 2022</a>, <a class="reference internal" href="../appendix/references.html#id24" title="Johannes Gasteiger, Janek Groß, and Stephan Günnemann. Directional message passing for molecular graphs. In International Conference on Learning Representations (ICLR). 2020.">Gasteiger <em>et al.</em>, 2020</a>]</span>
+with <span class="math notranslate nohighlight">\(p = 6\)</span>. It equals 1 at <span class="math notranslate nohighlight">\(r = 0\)</span>, and its value, slope and curvature are all zero at <span class="math notranslate nohighlight">\(r_c\)</span>. Three things
+follow.</p>
+<ul class="simple">
+<li><p>Particles beyond the cutoff contribute <em>exactly</em> zero, however many there are, so the answer does not depend
+on how the candidate list is padded or truncated.</p></li>
+<li><p>A particle that crosses the cutoff fades in or out. In the tests the jump in <span class="math notranslate nohighlight">\(\mathbf u\)</span> shrinks like
+<span class="math notranslate nohighlight">\(\varepsilon^3\)</span> as the particle moves within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(r_c\)</span>.</p></li>
+<li><p>The number of tokens is whatever the physics puts inside the radius: 105 to 164 per query point in Case 13.</p></li>
+</ul>
+<p>A fixed radius has its own problem: in a dilute case it would catch only a handful of particles. The research
+study first tried a fixed 4 d decoder radius, and C2 then failed exactly in the dilute cases. The fix is to make
+the radius follow the mean particle spacing <span class="math notranslate nohighlight">\(s\)</span> of the case. Every cutoff in C2 is multiplied by</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda = \mathrm{clip}\!\left(\frac{s}{s_{\text{ref}}},\,1,\,2.5\right),
+\qquad s = \left(\frac{V}{N}\right)^{1/3},
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(s_{\text{ref}}\)</span> the spacing of the densest cases. That gives <span class="math notranslate nohighlight">\(\lambda = 1,\,1.25,\,1.67,\,2.5\)</span> for
+<span class="math notranslate nohighlight">\(\phi = 26.2,\,13.4,\,5.65,\,1.68\,\%\)</span>. The radius always reaches a fixed number of mean spacings, so the
+expected number of tokens stays roughly constant across cases, except in the most dilute cases, where the radius
+already reaches past half of the 64-particle periodic box and the token set is nearly all particles (see
+Exercise 2). <span class="math notranslate nohighlight">\(\lambda\)</span> is constant within a case, so the model
+stays smooth there. The radial basis functions of particle-to-particle distances stretch with <span class="math notranslate nohighlight">\(\lambda\)</span> too,
+which means the model reads neighbour distances in units of the case’s mean spacing.</p>
+<p>Try the three rules on a toy slice of a suspension:</p>
+<div class="dm-figure" data-dm="tokens">
+  <div class="dm-kicker">Interactive · drag the query point, change the density and the token rule</div>
+  <div class="dm-title">Which particles become tokens? A fixed count, a fixed radius, or a radius that follows the spacing</div>
+  <div class="dm-controls" role="group" aria-label="volume fraction">
+    <span class="dm-mono">φ:</span>
+    <button class="dm-btn" type="button" data-phi="0">1.68 %</button>
+    <button class="dm-btn" type="button" data-phi="1">5.65 %</button>
+    <button class="dm-btn" type="button" data-phi="2">13.4 %</button>
+    <button class="dm-btn" type="button" data-phi="3">26.2 %</button>
+  </div>
+  <div class="dm-controls" role="group" aria-label="token rule">
+    <span class="dm-mono">tokens:</span>
+    <button class="dm-btn" type="button" data-mode="nearest">M nearest (A0, B)</button>
+    <button class="dm-btn" type="button" data-mode="fixed">fixed radius</button>
+    <button class="dm-btn" type="button" data-mode="adaptive">adaptive radius (C2)</button>
+  </div>
+  <svg class="dm-svg dm-stage" viewBox="-174 -118 348 236" role="group" aria-label="A two-dimensional slice of a suspension with a draggable query point. Particles that are tokens for the query point are drawn solid, with a line to the query point whose strength is the particle's weight; the cutoff radius is drawn as a dashed circle."></svg>
+  <div data-role="readout" class="dm-readout" aria-live="polite"></div>
+  <p class="dm-note">A toy, in units of the particle diameter d: one 2D slice whose mean spacing matches the 3D spacing s = (π/6φ)<sup>1/3</sup> d of the four DNS volume fractions, M = 24 instead of 96 and r<sub>0</sub> = 3 d instead of 4 d so that everything fits on the screen. The slice has no periodic images, so the query point is kept away from its edges. The adaptive radius is r<sub>0</sub> λ with λ = clip(s / s<sub>26.2 %</sub>, 1, 2.5), so λ = 1, 1.25, 1.67 and 2.5 for φ = 26.2, 13.4, 5.65 and 1.68 %, the values C2 uses. A token's shade is its weight, the C2 envelope that falls smoothly from 1 to exactly 0 at the cutoff.</p>
+  <p class="dm-cap">With M nearest, the count is fixed but the reach is not: in the dilute suspension the 24th neighbour sits far away, and in the dense one close by. With a fixed radius the reach is fixed but the count collapses when the suspension is dilute. The adaptive radius keeps both under control. It reaches a fixed number of mean spacings, so the expected number of tokens stays roughly constant, and particles fade in and out at the edge instead of switching on and off.</p>
+</div>
+<p>Deep Sets <span id="id2">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span> explains why a sum over tokens works for any number of them: <span class="math notranslate nohighlight">\(f(X) =
+\rho\left(\sum_{x\in X}\phi(x)\right)\)</span> is the general permutation-invariant form for sets. A0 and C2’s output
+are Deep Sets with <span class="math notranslate nohighlight">\(\rho\)</span> the identity. With <span class="math notranslate nohighlight">\(\rho\)</span> the identity, as in A0, the sum cannot represent any term that
+depends on two particles at once: that is the structural limit of <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>. Wagstaff et al.
+<span id="id3">[<a class="reference internal" href="../appendix/references.html#id23" title="Edward Wagstaff, Fabian B. Fuchs, Martin Engelcke, Ingmar Posner, and Michael A. Osborne. On the limitations of representing functions on sets. In Proceedings of the 36th International Conference on Machine Learning (ICML). 2019.">Wagstaff <em>et al.</em>, 2019</a>]</span> show that even with a learned <span class="math notranslate nohighlight">\(\rho\)</span>, a sum can need a very wide latent space.
+C2 sidesteps both by letting each term see its particle’s neighbourhood.</p>
+</section>
+<section id="the-architecture">
+<h2>3. The architecture<a class="headerlink" href="#the-architecture" title="Link to this heading">#</a></h2>
+<p>C2 works in two stages.</p>
+<p><strong>Stage 1, once per snapshot: a context for every particle.</strong> Every particle <span class="math notranslate nohighlight">\(j\)</span> attends to the particles
+within <span class="math notranslate nohighlight">\(3\,\text{d}\cdot\lambda\)</span> of it (40 to 73 neighbours in Case 13) through three layers of an
+equivariant transformer. The attention logits carry a bias built from pair invariants, as in model B. Each
+particle ends with a <em>context</em> <span class="math notranslate nohighlight">\(c_j = (h_j, \mathbf v_j)\)</span> of 64 invariant scalars and 16 vectors. The context
+does not depend on the query point, so it is computed once and reused for every query point of the snapshot.</p>
+<p><strong>Stage 2, per query point: one field per token.</strong> Every particle within <span class="math notranslate nohighlight">\(4\,\text{d}\cdot\lambda\)</span> of the query
+point is a token, and contributes one field <span class="math notranslate nohighlight">\(\mathbf F_j(\mathbf x)\)</span>. Without the probe (the model called C),
+the field would depend on the query point only through its own offset <span class="math notranslate nohighlight">\(\mathbf x - \mathbf r_j\)</span>, as in A0,
+and the neighbours would enter only through <span class="math notranslate nohighlight">\(c_j\)</span>. The <em>probe</em> adds the missing piece. It lets token
+<span class="math notranslate nohighlight">\((\mathbf x, j)\)</span> attend over <span class="math notranslate nohighlight">\(j\)</span>’s own neighbours <span class="math notranslate nohighlight">\(k\)</span> within <span class="math notranslate nohighlight">\(2.5\,\text{d}\cdot\lambda\)</span>, using
+the geometry of the triangle <span class="math notranslate nohighlight">\(\mathbf x\)</span>, <span class="math notranslate nohighlight">\(\mathbf r_j\)</span>, <span class="math notranslate nohighlight">\(\mathbf r_k\)</span>:</p>
+<ul class="simple">
+<li><p>the lengths and angles of <span class="math notranslate nohighlight">\(\mathbf a = \mathbf x - \mathbf r_j\)</span>, <span class="math notranslate nohighlight">\(\mathbf b = \mathbf r_k - \mathbf r_j\)</span>
+and <span class="math notranslate nohighlight">\(\mathbf c = \mathbf x - \mathbf r_k\)</span>;</p></li>
+<li><p>where <span class="math notranslate nohighlight">\(k\)</span> projects onto the line from <span class="math notranslate nohighlight">\(\mathbf r_j\)</span> to <span class="math notranslate nohighlight">\(\mathbf x\)</span>, <span class="math notranslate nohighlight">\(t = \mathbf a\cdot\mathbf b/|\mathbf a|^2\)</span>,
+and how far <span class="math notranslate nohighlight">\(k\)</span> sits from that line, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> (the <span class="math notranslate nohighlight">\(d_\perp\)</span> of Lesson 05a);</p></li>
+<li><p>the dot products of <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_k\)</span> with these directions.</p></li>
+</ul>
+<p>This is the information that would be needed to tell whether <span class="math notranslate nohighlight">\(k\)</span> sits between particle <span class="math notranslate nohighlight">\(j\)</span> and the query point,
+like the occlusion geometry of the toy in <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>. A decoder MLP then turns invariants into coefficients,
+and the field is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\mathbf F_j(\mathbf x) = {} &amp; \alpha_j(\mathbf x-\mathbf r_j) + \beta_j\,\mathbf e_j \\
+&amp; + \sum_{c=1}^{16}\gamma_{jc}\,\mathbf v_{jc} + \sum_{c=1}^{8}\delta_{jc}\,\mathbf w_{jc},
+\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf v_{jc}\)</span> are <span class="math notranslate nohighlight">\(j\)</span>’s context vectors and <span class="math notranslate nohighlight">\(\mathbf w_{jc}\)</span> the probe’s output vectors.</p>
+<div class="dm-figure">
+  <div class="dm-kicker">Architecture · research model C2 (density-adaptive), layer by layer</div>
+  <div class="dm-title">A context transformer among particles once per snapshot, then a one-particle field per token that looks at that particle's own neighbours</div>
+  <div class="dm-legend"><span><i class="dm-dot"></i>invariant numbers</span><span><i class="dm-arr"></i>vectors</span><span class="dm-mono">cutoffs × λ · context 3 layers, 4 heads, 64 scalar + 16 vector channels · probe 2 heads · decoder 3 × 128 · 221,110 params</span></div>
+  <div class="dm-scroll">
+  <svg class="dm-narrow" viewBox="0 0 880 860" role="img" aria-label="C2 pipeline. Stage 1, once per snapshot: a radius graph among particles and a three-layer equivariant context transformer give each particle j a context of 64 scalars and 16 vectors. Stage 2, per query point x: every particle within the decoder cutoff is a token; the probe lets token j attend over j's own neighbours using the geometry of x, r_j and r_k; a decoder MLP turns invariants into coefficients; the particle's field is the coefficients times vectors, weighted by the envelope, and the velocity is the sum over tokens.">
+    <defs>
+      <marker id="c2-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fv"/></marker>
+      <marker id="c2-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fs"/></marker>
+      <marker id="c2-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fo"/></marker>
+    </defs>
+    <!-- inputs -->
+    <rect x="210" y="12" width="460" height="52" rx="10" class="bv"/>
+    <text x="440" y="34" text-anchor="middle" font-size="14" class="t-mono t-v">all particles: r_j, e_j  (+ scalars |q_j|, ρ, φ_j)</text>
+    <text x="440" y="53" text-anchor="middle" font-size="11.5" class="t-mute">one snapshot, any number of particles N</text>
+    <!-- stage 1 -->
+    <rect x="16" y="92" width="400" height="412" rx="14" class="grp"/>
+    <text x="32" y="116" font-size="13" font-weight="650" class="t-mono">Stage 1 · once per snapshot</text>
+    <path d="M300 64 V86 H216 v40" class="lv" marker-end="url(#c2-v)"/>
+    <rect x="40" y="130" width="352" height="56" rx="10" class="box"/>
+    <text x="56" y="152" font-size="12.5" class="t-mono">Radius graph: k with |r_k − r_j| &lt; 3 d · λ</text>
+    <text x="56" y="172" font-size="11.5" class="t-mono t-mute">40–73 neighbours per particle in Case 13</text>
+    <path d="M216 186 v20" class="ls" marker-end="url(#c2-s)"/>
+    <rect x="40" y="210" width="352" height="110" rx="10" class="bs"/>
+    <text x="56" y="232" font-size="12.5" font-weight="650" class="t-s">Context transformer, 3 layers, 4 heads</text>
+    <text x="56" y="252" font-size="11.5" class="t-mono t-s">particle j attends to its graph neighbours</text>
+    <text x="56" y="270" font-size="11.5" class="t-mono t-s">logits = q·k + bias(RBF|r_jk|, e_j·e_k,</text>
+    <text x="70" y="288" font-size="11.5" class="t-mono t-s">r̂_jk·e_j, r̂_jk·e_k, r̂·v, self flag)</text>
+    <text x="56" y="306" font-size="11.5" class="t-mono t-s">vector msgs = gates × r̂_jk, e_k, v_k</text>
+    <path d="M216 320 v22" class="ls" marker-end="url(#c2-s)"/>
+    <rect x="70" y="346" width="292" height="60" rx="10" class="bs"/>
+    <text x="216" y="370" text-anchor="middle" font-size="13" class="t-mono t-s">context c_j = (h_j, v_j)</text>
+    <text x="216" y="390" text-anchor="middle" font-size="11.5" class="t-mono t-mute">64 scalars (0e) + 16 vectors (1o)</text>
+    <text x="40" y="436" font-size="11.5" class="t-mute">Does not depend on the query point,</text>
+    <text x="40" y="454" font-size="11.5" class="t-mute">so it is computed once and reused for</text>
+    <text x="40" y="472" font-size="11.5" class="t-mute">every query point of the snapshot.</text>
+    <!-- stage 2 -->
+    <rect x="436" y="92" width="428" height="560" rx="14" class="grp"/>
+    <text x="452" y="116" font-size="13" font-weight="650" class="t-mono">Stage 2 · per query point x</text>
+    <path d="M580 64 v62" class="lv" marker-end="url(#c2-v)"/>
+    <rect x="460" y="130" width="380" height="56" rx="10" class="box"/>
+    <text x="476" y="152" font-size="12.5" class="t-mono">Tokens: every j with |x − r_j| &lt; 4 d · λ</text>
+    <text x="476" y="172" font-size="11.5" class="t-mono t-mute">105–164 in Case 13; weight env(|x − r_j|)</text>
+    <path d="M650 186 v20" class="ls" marker-end="url(#c2-s)"/>
+    <rect x="460" y="210" width="380" height="148" rx="10" class="bs"/>
+    <text x="476" y="232" font-size="12.5" font-weight="650" class="t-s">Probe: token (x, j) looks at j's neighbours</text>
+    <text x="476" y="252" font-size="11.5" class="t-mono t-s">k with |r_k − r_j| &lt; 2.5 d · λ, through</text>
+    <text x="476" y="270" font-size="11.5" class="t-mono t-s">a = x − r_j, b = r_k − r_j, c = x − r_k:</text>
+    <text x="476" y="288" font-size="11.5" class="t-mono t-s">RBF|b|, RBF|c|, â·b̂, â·ĉ, t, d⊥, dots with e_j, e_k</text>
+    <text x="476" y="306" font-size="11.5" class="t-mono t-s">2 heads, softmax with a null slot,</text>
+    <text x="476" y="324" font-size="11.5" class="t-mono t-s">neighbours weighted by env(|b|)</text>
+    <text x="476" y="344" font-size="11.5" class="t-mono t-mute">→ 32 scalars s_j + 8 vectors w_jc</text>
+    <path d="M362 392 H446 V428 H456" class="ls" marker-end="url(#c2-s)"/>
+    <path d="M362 360 H436 V290 H456" class="ls" marker-end="url(#c2-s)"/>
+    <text x="410" y="352" text-anchor="end" font-size="10.5" class="t-mono t-mute">c_j, c_k</text>
+    <path d="M650 358 v24" class="ls" marker-end="url(#c2-s)"/>
+    <rect x="460" y="386" width="380" height="84" rx="10" class="box"/>
+    <text x="476" y="408" font-size="12.5" class="t-mono">Decoder MLP 3 × 128 on invariants:</text>
+    <text x="476" y="428" font-size="11.5" class="t-mono t-mute">|q_j|, ρ, φ_j, |x − r_j|, x̂·e_j, RBF(16), h_j,</text>
+    <text x="476" y="446" font-size="11.5" class="t-mono t-mute">x̂·v, |v|, e·v (16 each), s_j, x̂·w, |w|, e·w (8)</text>
+    <text x="476" y="462" font-size="11.5" class="t-mono t-mute">→ α_j, β_j, γ_jc (16), δ_jc (8)</text>
+    <path d="M650 470 v22" class="ls" marker-end="url(#c2-s)"/>
+    <circle cx="650" cy="512" r="18" class="ba"/><text x="650" y="518" text-anchor="middle" font-size="18" class="t-a">×</text>
+    <path d="M650 530 v22" class="lo" marker-end="url(#c2-o)"/>
+    <rect x="460" y="556" width="380" height="80" rx="10" class="bo"/>
+    <text x="476" y="580" font-size="12.5" class="t-mono t-o">F_j = α_j (x − r_j) + β_j e_j</text>
+    <text x="526" y="600" font-size="12.5" class="t-mono t-o">+ Σ_c γ_jc v_jc + Σ_c δ_jc w_jc</text>
+    <text x="476" y="622" font-size="11.5" class="t-mono t-mute">one particle's field at x</text>
+    <!-- vector bypass into the product -->
+    <path d="M670 38 H858 V512 H672" class="lv" marker-end="url(#c2-v)"/>
+    <text x="764" y="30" text-anchor="middle" font-size="11" class="t-mono t-v">x − r_j, e_j</text>
+    <!-- output -->
+    <path d="M650 636 v34" class="lo" marker-end="url(#c2-o)"/>
+    <rect x="300" y="676" width="560" height="64" rx="12" class="bo"/>
+    <text x="580" y="704" text-anchor="middle" font-size="15" class="t-mono t-o">u(x) = Σ_j env(|x − r_j|) F_j</text>
+    <text x="580" y="726" text-anchor="middle" font-size="11.5" class="t-mute">a sum of one-particle fields over a variable number of tokens</text>
+    <text x="16" y="790" font-size="11.5" class="t-mute">λ = clip(mean spacing / spacing at φ = 26.2 %, 1, 2.5): 1, 1.25, 1.67, 2.5 for φ = 26.2, 13.4, 5.65, 1.68 %.</text>
+    <text x="16" y="810" font-size="11.5" class="t-mute">env(r) = 1 − 28u⁶ + 48u⁷ − 21u⁸ with u = r / r_c (p = 6): value, slope and curvature are 0 at the cutoff.</text>
+    <text x="16" y="830" font-size="11.5" class="t-mute">Arm C is the same model without the probe (199,790 parameters); the probe adds 21,320.</text>
+  </svg>
+  </div>
+  <div class="dm-callout">The same two rules as model B keep C2 exactly equivariant. Every learned map sees only invariants (lengths, dot products, |q<sub>j</sub>|, ρ, φ<sub>j</sub>), and vectors leave the network only as invariant coefficients times vectors that turn with the input (x − r<sub>j</sub>, e<sub>j</sub>, the context vectors v<sub>jc</sub> and the probe vectors w<sub>jc</sub>). The difference from B is where the interactions go. B lets the 96 tokens of one query point attend to each other. C2 keeps one field per particle, as A0 does, and lets each field depend on that particle's neighbourhood.</div>
+  <p class="dm-note">In the probe, t = (a·b)/|a|² is where neighbour k projects onto the line from r<sub>j</sub> to x (0 at r<sub>j</sub>, 1 at x), and d⊥ (written ρ⊥ in the text, the d⊥ of Lesson 05a) is k's distance from that line. The orange path on the right carries x − r<sub>j</sub> and e<sub>j</sub> to the product; the context vectors v<sub>jc</sub> and probe vectors w<sub>jc</sub> join it there. Each probe vector w<sub>jc</sub> is an attention-weighted sum of invariant gates times b̂, e<sub>k</sub> and ĉ. All cutoffs and the pair-distance RBFs scale with λ; the query-to-particle RBFs stay in physical units.</p>
+</div>
+<p><strong>Symmetry.</strong> C2 obeys the two rules of model B. Learned maps see only invariants, and vectors come out only as
+invariant coefficients times vectors that turn with the input. It is therefore exactly O(3)-equivariant,
+reflections included, as well as invariant to translations and to relabelling the particles. The research code
+checks all of this to round-off, together with the smooth entry at every cutoff and the padding invariance.
+Unlike A0 and B, C2 can tilt a particle’s field out of the plane of <span class="math notranslate nohighlight">\(\mathbf x - \mathbf r_j\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>,
+through the neighbour-built vectors <span class="math notranslate nohighlight">\(\mathbf v_{jc}\)</span> and <span class="math notranslate nohighlight">\(\mathbf w_{jc}\)</span>.</p>
+<p><strong>Where the interactions live.</strong> Model B lets the tokens of one query point attend to each other. C2 never does:
+its output is a sum of one-particle fields, and each field can be plotted on its own. The interactions are
+inside each field, through the particle’s context and the probe. That is the A0 picture, with each particle
+aware of its surroundings.</p>
+</section>
+<section id="how-it-compares">
+<h2>4. How it compares<a class="headerlink" href="#how-it-compares" title="Link to this heading">#</a></h2>
+<p>The research study compared the models first on held-out snapshots of one simulation (Case 13; the A0 and B
+rows there are the research pipeline’s numbers from Lesson 05f, the others share one recipe). It then compared
+A0, B and C2 under one training setup (the same data, input features, splits, recipe and <span class="math notranslate nohighlight">\(R^2\)</span>) on all 48 DNS
+cases, each held out once from a model trained on the others. All of it is at fixed particle states.</p>
+<div class="dm-figure">
+  <div class="dm-kicker">Results · exploratory, development snapshots (test snapshots never opened)</div>
+  <div class="dm-title">A0, B and C2 on held-out snapshots of one case, and on 48 cases the models never saw</div>
+
+  <h4>1 · Case 13 (φ = 26.2 %), trained and scored on one simulation</h4>
+  <div class="dm-tbl"><table class="dm-table dm-left">
+    <thead><tr><th>Model</th><th>Tokens per query point</th><th>Parameters</th><th>Dev R² (fixed states)</th></tr></thead>
+    <tbody>
+      <tr><td>A0 (tuned A0_p27)<sup>a</sup></td><td>96 nearest</td><td>396,800</td><td>0.760 (0.870 refined)</td></tr>
+      <tr><td>B (B_p01)<sup>a</sup></td><td>96 nearest</td><td>90,398</td><td>0.962</td></tr>
+      <tr><td>B with a 5 d radius cutoff<sup>b</sup></td><td>about 260 within 5 d</td><td>90,398</td><td>0.968</td></tr>
+      <tr><td>C (C2 without the probe)<sup>b</sup></td><td>105–164 within 4 d</td><td>199,790</td><td>0.951</td></tr>
+      <tr><td><b>C2</b><sup>b</sup></td><td>105–164 within 4 d</td><td>221,110</td><td><b>0.972</b></td></tr>
+    </tbody>
+  </table></div>
+  <ol class="dm-note" type="a" style="padding-left:1.2rem">
+    <li>The research pipeline's numbers, 8 seeds each (the table of Lesson 05f).</li>
+    <li>One shared training recipe (cosine schedule, weight decay 10<sup>−2</sup>, weight averaging, early stopping on a held-out training snapshot), 3 seeds each; the seed spread is ±0.001 or less. On this recipe B with 96 nearest scores about 0.004 below its pipeline value.</li>
+  </ol>
+
+  <h4>2 · All 48 DNS cases, each held out once</h4>
+  <p>One model is trained on 36 cases and scored on the 12 it never saw; four such splits hold out every case exactly once, and each split is run with two seeds. All three models use the same data, features, splits and recipe. A0 trained this way on Case 13 alone gives 0.752, close to the research pipeline's 0.756–0.760, so the setup reproduces A0. The recipe was tuned for B and C, not for A0.</p>
+  <div class="dm-tbl"><table class="dm-table dm-left">
+    <thead><tr><th>Model</th><th>R² on unseen cases (mean over 48, fixed states)</th><th>Better than B on</th><th>Training time per run</th></tr></thead>
+    <tbody>
+      <tr><td>A0, fixed states</td><td>0.711</td><td>0 of 48 cases</td><td>0.12 h</td></tr>
+      <tr><td>B (96 nearest)</td><td>0.898</td><td>—</td><td>0.28 h</td></tr>
+      <tr><td><b>C2, density-adaptive</b></td><td><b>0.936</b></td><td><b>48 of 48 cases</b></td><td>2.7 h</td></tr>
+    </tbody>
+  </table></div>
+  <p class="dm-note">C2 is better than A0 on all 48 cases (+0.225 on average) and better than B on all 48 (+0.038, smallest margin +0.024). Each of the four splits favours C2 at both seeds. Giving A0 256 neighbours (0.711) or 2.4 times the parameters (0.687; one held-out case collapsed) did not close its gap (one seed each). B given a density-adaptive radius (5 d · λ, slightly larger than C2's 4 d · λ token radius) scores 0.903 (one seed), so C2's lead is not explained by seeing further.</p>
+
+  <h4>3 · Unseen-case R² by volume fraction and Reynolds number (A0 / B / C2)</h4>
+  <div class="dm-tbl"><table class="dm-table">
+    <thead><tr><th>φ</th><th>Re 10</th><th>Re 20</th><th>Re 60</th></tr></thead>
+    <tbody>
+      <tr><td>1.68 %</td><td>0.77 / 0.93 / <b>0.96</b></td><td>0.79 / 0.92 / <b>0.95</b></td><td>0.70 / 0.80 / <b>0.84</b></td></tr>
+      <tr><td>5.65 %</td><td>0.78 / 0.94 / <b>0.97</b></td><td>0.78 / 0.93 / <b>0.96</b></td><td>0.74 / 0.87 / <b>0.90</b></td></tr>
+      <tr><td>13.4 %</td><td>0.68 / 0.93 / <b>0.97</b></td><td>0.69 / 0.92 / <b>0.96</b></td><td>0.70 / 0.87 / <b>0.91</b></td></tr>
+      <tr><td>26.2 %</td><td>0.59 / 0.90 / <b>0.96</b></td><td>0.63 / 0.90 / <b>0.94</b></td><td>0.67 / 0.87 / <b>0.91</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="dm-note">A0, a sum of independent pairwise messages, loses most where the suspension is dense, which is where neighbours shield and interact. B and C2 hardly depend on φ; what limits them is Re 60, where wakes are long. The hardest single case for B and C2 is dilute, light particles at Re 60 (C2 0.80, B 0.75).</p>
+
+  <h4>4 · Two properties behind the choice</h4>
+  <div class="dm-tbl"><table class="dm-table dm-left">
+    <thead><tr><th>Test</th><th>One-particle model (C)</th><th>B with a radius cutoff</th></tr></thead>
+    <tbody>
+      <tr><td>Score the trained model (Case 13) with fewer tokens than it was trained with, by keeping only the nearest particles</td><td>28 % of the in-range particles removed: R² changes by at most 0.0002</td><td>28 % removed (4 d cutoff): 0.964 → 0.955; 51 % and 63 % removed (5 d cutoff): 0.967 → 0.929 and 0.810</td></tr>
+      <tr><td>What the probe adds (C2 − C, paired by seed)</td><td colspan="2">+0.021 on Case 13; +0.024 and +0.030 on two held-out folds. Without its inputs that depend on the query point, the probe adds nothing (+0.001).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="dm-cap">Every number here is from the research study of December 2026 on development snapshots: snapshots or cases held out from training, but not the sealed test snapshots. These are exploratory results, not yet in a paper. They compare architectures at fixed particle states; C2 has not yet been combined with the self-consistent refinement of Part III.</p>
+</div>
+<p>Three readings:</p>
+<ul class="simple">
+<li><p><strong>A0 ≪ B &lt; C2, on every unseen case.</strong> Going beyond independent pairwise messages gives the big step,
+about +0.19 in <span class="math notranslate nohighlight">\(R^2\)</span>. C2’s way of adding interactions gives a further +0.04, and it holds on all 48 cases.</p></li>
+<li><p><strong>A0’s gap did not close with more neighbours or more parameters</strong> (one seed each; the recipe was tuned for B
+and C, not for A0). That is consistent with the structural limit of <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>: in a sum of
+independent pairwise terms, no particle’s message can depend on the others. A0 also loses most in the dense
+cases, where neighbours interact most.</p></li>
+<li><p><strong>The probe’s gain needs the query point.</strong> In an ablation on Case 13 (3 seeds), removing every probe input
+that depends on <span class="math notranslate nohighlight">\(\mathbf x\)</span> removed about 95 % of the probe’s gain (+0.021 fell to +0.001): a summary of a
+particle’s neighbourhood that is the same for every query point adds almost nothing. Removing only the explicit
+geometry (<span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> and two angles) cost just 0.002, because the network recovers it from the other
+query-dependent inputs. Seeing the neighbourhood <em>from the query point</em> is consistent with shielding-like
+effects, but that mechanism has not been shown.</p></li>
+</ul>
+</section>
+<section id="why-c2-and-what-is-still-open">
+<h2>5. Why C2, and what is still open<a class="headerlink" href="#why-c2-and-what-is-still-open" title="Link to this heading">#</a></h2>
+<p>C2 is the architecture the project pursues because it:</p>
+<ul class="simple">
+<li><p><strong>meets the variable-token requirement</strong>, with the number of inputs set by a physical, density-adaptive
+radius;</p></li>
+<li><p><strong>should degrade gracefully</strong> when given fewer tokens than it was trained with (shown for its probe-free
+version C; not yet tested on C2);</p></li>
+<li><p><strong>keeps the one-particle picture</strong> of A0 while representing interactions, so a single particle’s field can be
+plotted on its own (interpreting those fields is still to be done);</p></li>
+<li><p><strong>is the most accurate model so far</strong> at fixed particle states, better than B on all 48 unseen cases.</p></li>
+</ul>
+<p>Still open:</p>
+<ul class="simple">
+<li><p><strong>Cost.</strong> Training takes about ten times as long as B (2.7 h against 0.28 h per run), mostly in the probe.</p></li>
+<li><p><strong>Refinement.</strong> These comparisons use fixed particle states. A0 gains a lot from self-consistent refinement
+(Part III). Whether C2 keeps its lead with refinement in the loop has not been tested; its context is cheap to
+recompute at each Picard step.</p></li>
+<li><p><strong>Long wakes.</strong> Dilute suspensions at Re 60 remain the hardest regime for B and C2 (A0’s hardest cells are
+the dense ones).</p></li>
+<li><p><strong>Inputs.</strong> Like A0 and B, C2 takes each particle’s slip direction <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> as an input.</p></li>
+<li><p><strong>Evidence.</strong> All results are on development snapshots; the sealed test snapshots have not been used.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A <em>variable number of tokens</em> means each query point uses every particle inside a smooth cutoff. The
+envelope makes particles fade in and out, and contributions beyond the cutoff are exactly zero.</p></li>
+<li><p>Scaling every cutoff by <span class="math notranslate nohighlight">\(\lambda\)</span>, the case’s mean spacing relative to the densest case, keeps the reach and
+the token count sensible from dense to dilute suspensions. Without it the one-particle model fails in dilute
+cases.</p></li>
+<li><p>C2 computes a context per particle once per snapshot, then sums one field per token. Each field sees its
+particle’s context and, through the probe, that particle’s neighbours as seen from the query point.</p></li>
+<li><p>It obeys the same two symmetry rules as model B and is exactly O(3)-equivariant.</p></li>
+<li><p>At fixed particle states, on 48 DNS cases held out from training (exploratory, 2 seeds), C2 reaches
+<span class="math notranslate nohighlight">\(R^2 = 0.936\)</span>, against 0.898 for B and 0.711 for A0 without refinement, and beats B on every case.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>The envelope.</strong> Show that <span class="math notranslate nohighlight">\(\mathrm{env}(u) = 1 - 28u^6 + 48u^7 - 21u^8\)</span> satisfies <span class="math notranslate nohighlight">\(\mathrm{env}(1) =
+\mathrm{env}'(1) = \mathrm{env}''(1) = 0\)</span>. Why does a zero value alone not make a particle’s entry smooth?</p></li>
+<li><p><strong>Counting tokens.</strong> In 3D, the expected number of particles within <span class="math notranslate nohighlight">\(r_c\)</span> of a point is about
+<span class="math notranslate nohighlight">\(\frac{4}{3}\pi r_c^3 / s^3\)</span>. Show that with <span class="math notranslate nohighlight">\(r_c = r_0\lambda\)</span> and <span class="math notranslate nohighlight">\(\lambda = s/s_{\text{ref}}\)</span> this number
+does not depend on the case. Where does the clip at <span class="math notranslate nohighlight">\(\lambda = 2.5\)</span> break this, and what happens in the
+dilute cases with only 64 particles?</p></li>
+<li><p><strong>Why the query point matters.</strong> A probe whose inputs do not depend on <span class="math notranslate nohighlight">\(\mathbf x\)</span> gives every query point
+the same summary of particle <span class="math notranslate nohighlight">\(j\)</span>’s neighbourhood. Using the shielding toy of
+<a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>, explain why such a summary cannot say whether neighbour <span class="math notranslate nohighlight">\(k\)</span> blocks <span class="math notranslate nohighlight">\(j\)</span>’s
+effect at a particular query point, and which of the probe’s inputs can.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solution 1</p>
+<p><span class="math notranslate nohighlight">\(\mathrm{env}(1) = 1 - 28 + 48 - 21 = 0\)</span>. <span class="math notranslate nohighlight">\(\mathrm{env}'(u) = -168u^5 + 336u^6 - 168u^7\)</span>, so <span class="math notranslate nohighlight">\(\mathrm{env}'(1) =
+0\)</span>. <span class="math notranslate nohighlight">\(\mathrm{env}''(u) = -840u^4 + 2016u^5 - 1176u^6\)</span>, so <span class="math notranslate nohighlight">\(\mathrm{env}''(1) = 0\)</span>. With a zero value but a
+non-zero slope, the output would be continuous but its derivative would jump when a particle crosses the
+cutoff. Gradients (for training, and for anything that differentiates the predicted flow) would then be
+discontinuous. With value, slope and curvature all zero, a particle at distance <span class="math notranslate nohighlight">\(r_c - \varepsilon\)</span> contributes
+<span class="math notranslate nohighlight">\(O(\varepsilon^3)\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solution 2</p>
+<p><span class="math notranslate nohighlight">\(\frac{4}{3}\pi (r_0 s/s_{\text{ref}})^3 / s^3 = \frac{4}{3}\pi (r_0/s_{\text{ref}})^3\)</span>, independent of <span class="math notranslate nohighlight">\(s\)</span>.
+The clip binds only if <span class="math notranslate nohighlight">\(s/s_{\text{ref}} &gt; 2.5\)</span>; the most dilute DNS cases have <span class="math notranslate nohighlight">\(s/s_{\text{ref}} \approx 2.5\)</span>, so
+they sit at the edge. With 64 particles in a <span class="math notranslate nohighlight">\(10\times20\times10\)</span> d box, <span class="math notranslate nohighlight">\(r_c = 4\,\text{d}\times 2.5 = 10\)</span> d
+already reaches past half the box width, so the token set there is close to “all particles”, as for B. Beyond
+half the box, minimum-image distances wrap and a particle crossing that boundary makes the output jump, the
+same limitation B has when <span class="math notranslate nohighlight">\(M \ge N\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solution 3</p>
+<p>Whether <span class="math notranslate nohighlight">\(k\)</span> shields <span class="math notranslate nohighlight">\(j\)</span> at <span class="math notranslate nohighlight">\(\mathbf x\)</span> depends on where <span class="math notranslate nohighlight">\(k\)</span> sits relative to the segment from <span class="math notranslate nohighlight">\(\mathbf r_j\)</span> to
+<span class="math notranslate nohighlight">\(\mathbf x\)</span>, and that segment changes with <span class="math notranslate nohighlight">\(\mathbf x\)</span>. A query-independent summary is a fixed function of
+<span class="math notranslate nohighlight">\(j\)</span>’s neighbourhood, so it gives the same answer for a query point behind <span class="math notranslate nohighlight">\(k\)</span> and for one on the far side of
+<span class="math notranslate nohighlight">\(j\)</span>. The probe’s <span class="math notranslate nohighlight">\(t = \mathbf a\cdot\mathbf b/|\mathbf a|^2\)</span> (where <span class="math notranslate nohighlight">\(k\)</span> projects onto the segment) and <span class="math notranslate nohighlight">\(\rho_\perp\)</span>
+(how far it sits from it, the <span class="math notranslate nohighlight">\(d_\perp\)</span> of Lesson 05a) are the two coordinates of the toy’s occlusion weight
+written in <a class="reference internal" href="05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a>, Solution 2. In the research ablation, removing only these
+explicit coordinates (with two angles) cost little, because the network recovers them from the other
+query-dependent inputs; removing every <span class="math notranslate nohighlight">\(\mathbf x\)</span>-dependent input removed almost all of the probe’s gain.</p>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>M. Zaheer et al., <em>Deep Sets</em> <span id="id4">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span>: sums over set elements and why they handle any set
+size.</p></li>
+<li><p>E. Wagstaff et al., <em>On the limitations of representing functions on sets</em> <span id="id5">[<a class="reference internal" href="../appendix/references.html#id23" title="Edward Wagstaff, Fabian B. Fuchs, Martin Engelcke, Ingmar Posner, and Michael A. Osborne. On the limitations of representing functions on sets. In Proceedings of the 36th International Conference on Machine Learning (ICML). 2019.">Wagstaff <em>et al.</em>, 2019</a>]</span>:
+why a plain sum needs a wide latent space.</p></li>
+<li><p>J. Gasteiger, J. Groß and S. Günnemann, <em>Directional message passing for molecular graphs</em>
+<span id="id6">[<a class="reference internal" href="../appendix/references.html#id24" title="Johannes Gasteiger, Janek Groß, and Stephan Günnemann. Directional message passing for molecular graphs. In International Conference on Learning Representations (ICLR). 2020.">Gasteiger <em>et al.</em>, 2020</a>]</span>, and S. Batzner et al., <em>E(3)-equivariant graph neural networks for
+data-efficient and accurate interatomic potentials</em> <span id="id7">[<a class="reference internal" href="../appendix/references.html#id25" title="Simon Batzner, Albert Musaelian, Lixin Sun, Mario Geiger, Jonathan P. Mailoa, Mordechai Kornbluth, Nicola Molinari, Tess E. Smidt, and Boris Kozinsky. E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials. Nature Communications, 13:2453, 2022.">Batzner <em>et al.</em>, 2022</a>]</span>: the smooth polynomial cutoff.</p></li>
+<li><p>J. Lee et al., <em>Set Transformer</em> <span id="id8">[<a class="reference internal" href="../appendix/references.html#id16" title="Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: a framework for attention-based permutation-invariant neural networks. In Proceedings of the 36th International Conference on Machine Learning, 3744–3753. 2019.">Lee <em>et al.</em>, 2019</a>]</span>, and V. G. Satorras et al., <em>E(n) equivariant
+graph neural networks</em> <span id="id9">[<a class="reference internal" href="../appendix/references.html#id17" title="Víctor Garcia Satorras, Emiel Hoogeboom, and Max Welling. E(n) equivariant graph neural networks. In Proceedings of the 38th International Conference on Machine Learning, 9323–9332. 2021.">Satorras <em>et al.</em>, 2021</a>]</span>: attention on sets and invariant coefficients times relative
+vectors.</p></li>
+<li><p>MolSSI e3nn course <span id="id10">[<a class="reference internal" href="../appendix/references.html#id22" title="The Molecular Sciences Software Institute (MolSSI). E3nn course. https://molssi-ai.github.io/e3nn-course/book/intro.html, 2024.">The Molecular Sciences Software Institute (MolSSI), 2024</a>]</span>, for scalars (<code class="docutils literal notranslate"><span class="pre">0e</span></code>) and vectors (<code class="docutils literal notranslate"><span class="pre">1o</span></code>).</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./part5_beyond"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05f_invariant_attention.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Invariant attention with a pair-geometry bias: model B</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05g_negative_results.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Negative results as worked lessons</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-move-on-from-model-b">1. Why move on from model B</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-variable-number-of-tokens">2. A variable number of tokens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture">3. The architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-compares">4. How it compares</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">5. Why C2, and what is still open</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The u1e3nn project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>Companion to the <a href="https://molssi-ai.github.io/e3nn-course/book/intro.html">MolSSI e3nn course</a>.</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

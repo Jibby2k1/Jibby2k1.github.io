@@ -704,7 +704,22 @@ expressiveness is not free. Attention compares every pair of neighbours, so its 
 $M^2$ rather than $M$. [Lesson 06a](../part6_practice/06a_speed.md) returns to this.
 [Lesson 05g](05g_negative_results.md) collects variants that did not work as hoped.
 
-For the record, here is how the research models compare on the DNS case behind the paper. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the two footnotes: the A0 scores come from a tuned A0, and the score without pair bias from a separately tuned model.
+:::{admonition} Where the research went next: C2
+:class: important
+Model B is not the architecture the project pursues. It was the step that showed what A0 is missing:
+neighbours must be able to change each other's contribution. Its successor, **C2**
+([Lesson 05h](05h_c2_one_particle_transformer.md)), keeps that idea and addresses B's fixed neighbour count and
+its loss of the one-particle picture, at a higher training cost. C2 takes a variable number of tokens, every
+particle inside a smooth cutoff that scales with the mean particle spacing of the suspension, instead of a fixed
+96 nearest. It keeps A0's sum of one-particle fields, so a particle's field can still be plotted on its own,
+and it puts the interactions inside each field: a context transformer among particles and a probe that looks at
+each particle's neighbours from the query point. Under one training setup, at fixed particle states, on all 48 DNS
+cases held out from training, C2 reaches $R^2 = 0.936$, against 0.898 for B and 0.711 for A0 without refinement,
+and it beats B on every case. These are exploratory results on development snapshots; C2 has not yet been
+combined with refinement.
+:::
+
+For the record, here is how the research models compare on the DNS case behind the paper, with C2 from Lesson 05h for reference. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the footnotes: the A0 scores come from a tuned A0, the score without pair bias from a separately tuned model, and the C2 score from a different training recipe.
 
 ```{raw} html
 :file: ../demos/compare.html

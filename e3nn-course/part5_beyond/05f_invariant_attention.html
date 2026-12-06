@@ -59,11 +59,11 @@
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05f_invariant_attention';</script>
-    <script defer="defer" src="../_static/demos/demos.js?v=ce440d69"></script>
-    <script src="../_static/demos/demos.js?v=ce440d69"></script>
+    <script defer="defer" src="../_static/demos/demos.js?v=a6440f3b"></script>
+    <script src="../_static/demos/demos.js?v=a6440f3b"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Negative results as worked lessons" href="05g_negative_results.html" />
+    <link rel="next" title="C2: an equivariant one-particle transformer with a variable number of tokens" href="05h_c2_one_particle_transformer.html" />
     <link rel="prev" title="The transformer block: residuals, LayerNorm and the feed-forward network" href="05e_transformer_block.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -207,7 +207,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../part4_training/04c_seeds_paired.html">Seeds and paired comparisons</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../part4_training/04d_worked_case.html">A worked toy case: fixed versus refined</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part V · Beyond pairwise: attention and model B</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part V · Beyond pairwise: attention, model B and C2</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="05a_shielding.html">Shielding: why a sum of pairs falls short</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05b_attention_from_scratch.html">Attention from scratch: queries, keys, values</a></li>
@@ -215,6 +215,7 @@
 <li class="toctree-l1"><a class="reference internal" href="05d_permutation.html">Why attention suits sets of particles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05e_transformer_block.html">The transformer block: residuals, LayerNorm and the feed-forward network</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Invariant attention with a pair-geometry bias: model B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05h_c2_one_particle_transformer.html">C2: an equivariant one-particle transformer with a variable number of tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05g_negative_results.html">Negative results as worked lessons</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part VI · Practice</span></p>
@@ -1440,21 +1441,35 @@ that B without the pair bias is still exactly equivariant, yet it gives up part 
 expressiveness is not free. Attention compares every pair of neighbours, so its cost per query point grows like
 <span class="math notranslate nohighlight">\(M^2\)</span> rather than <span class="math notranslate nohighlight">\(M\)</span>. <a class="reference internal" href="../part6_practice/06a_speed.html"><span class="std std-doc">Lesson 06a</span></a> returns to this.
 <a class="reference internal" href="05g_negative_results.html"><span class="std std-doc">Lesson 05g</span></a> collects variants that did not work as hoped.</p>
-<p>For the record, here is how the research models compare on the DNS case behind the paper. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the two footnotes: the A0 scores come from a tuned A0, and the score without pair bias from a separately tuned model.</p>
+<div class="important admonition">
+<p class="admonition-title">Where the research went next: C2</p>
+<p>Model B is not the architecture the project pursues. It was the step that showed what A0 is missing:
+neighbours must be able to change each other’s contribution. Its successor, <strong>C2</strong>
+(<a class="reference internal" href="05h_c2_one_particle_transformer.html"><span class="std std-doc">Lesson 05h</span></a>), keeps that idea and addresses B’s fixed neighbour count and
+its loss of the one-particle picture, at a higher training cost. C2 takes a variable number of tokens, every
+particle inside a smooth cutoff that scales with the mean particle spacing of the suspension, instead of a fixed
+96 nearest. It keeps A0’s sum of one-particle fields, so a particle’s field can still be plotted on its own,
+and it puts the interactions inside each field: a context transformer among particles and a probe that looks at
+each particle’s neighbours from the query point. Under one training setup, at fixed particle states, on all 48 DNS
+cases held out from training, C2 reaches <span class="math notranslate nohighlight">\(R^2 = 0.936\)</span>, against 0.898 for B and 0.711 for A0 without refinement,
+and it beats B on every case. These are exploratory results on development snapshots; C2 has not yet been
+combined with refinement.</p>
+</div>
+<p>For the record, here is how the research models compare on the DNS case behind the paper, with C2 from Lesson 05h for reference. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the footnotes: the A0 scores come from a tuned A0, the score without pair bias from a separately tuned model, and the C2 score from a different training recipe.</p>
 <div class="dm-figure">
   <div class="dm-kicker">Side by side · the research models on DNS Case 13</div>
-  <div class="dm-title">A0, B and the control arm E</div>
+  <div class="dm-title">A0, B, the control arm E, and C2</div>
   <div class="dm-tbl">
   <table class="dm-table dm-left dm-cmp">
-    <thead><tr><th></th><th>A0 (e3nn, Part II)</th><th>B (invariant transformer)</th><th>E (control)</th></tr></thead>
+    <thead><tr><th></th><th>A0 (e3nn, Part II)</th><th>B (invariant transformer)</th><th>E (control)</th><th>C2 (pursued, Lesson 05h)</th></tr></thead>
     <tbody>
-      <tr><td><b>Where symmetry lives</b></td><td>Built in: e3nn vector channels; message a<sub>j</sub>x<sub>fj</sub> + b<sub>j</sub>e<sub>j</sub></td><td>Built in: invariant features, then α<sub>j</sub>x<sub>fj</sub> + β<sub>j</sub>e<sub>j</sub></td><td>Not built in: raw x, y, z inputs, free 3-vector head</td></tr>
-      <tr><td><b>Equivariance</b></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-no">approximate</span> (random rotations and mirrors in training)</td></tr>
-      <tr><td><b>Neighbours interact?</b></td><td>No: message j sees only neighbour j</td><td>Yes: attention over all M, steered by pair geometry</td><td>Yes: attention on raw coordinates (can learn geometry, not exactly symmetric)</td></tr>
-      <tr><td><b>Neighbour order</b></td><td>Sum over neighbours</td><td>Attention without positional encoding, then a sum</td><td>Same as B</td></tr>
-      <tr><td><b>Refinement needed?</b></td><td>Yes: fixed 0.760 → refined 0.870<sup>a</sup></td><td>No: fixed 0.962, refined 0.951</td><td>No: fixed 0.949, refined 0.924</td></tr>
-      <tr><td><b>Size</b></td><td>162,400 in the paper (M = 64); the scores here are from a tuned A0 with 396,800 (M = 96)<sup>a</sup></td><td>90,398 (M = 96)</td><td>235,107 (M = 96)</td></tr>
-      <tr><td><b>Case 13 dev R²</b>, best of fixed and refined (fixed: 8 seeds)</td><td>0.870 refined<sup>a</sup></td><td><b>0.962</b> fixed</td><td>0.949 fixed</td></tr>
+      <tr><td><b>Where symmetry lives</b></td><td>Built in: e3nn vector channels; message a<sub>j</sub>x<sub>fj</sub> + b<sub>j</sub>e<sub>j</sub></td><td>Built in: invariant features, then α<sub>j</sub>x<sub>fj</sub> + β<sub>j</sub>e<sub>j</sub></td><td>Not built in: raw x, y, z inputs, free 3-vector head</td><td>Built in: invariant features, then coefficients × x − r<sub>j</sub>, e<sub>j</sub> and neighbour-built vectors</td></tr>
+      <tr><td><b>Equivariance</b></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-no">approximate</span> (random rotations and mirrors in training)</td><td><span class="dm-badge dm-b-ok">exact</span></td></tr>
+      <tr><td><b>Neighbours interact?</b></td><td>No: message j sees only neighbour j</td><td>Yes: attention over all M, steered by pair geometry</td><td>Yes: attention on raw coordinates (can learn geometry, not exactly symmetric)</td><td>Yes, inside each particle's field: a context among particles and a probe of each particle's neighbours</td></tr>
+      <tr><td><b>Neighbour order</b></td><td>Sum over neighbours</td><td>Attention without positional encoding, then a sum</td><td>Same as B</td><td>Sum of one-particle fields over every particle within a smooth cutoff (a variable number of tokens)</td></tr>
+      <tr><td><b>Refinement needed?</b></td><td>Yes: fixed 0.760 → refined 0.870<sup>a</sup></td><td>No: fixed 0.962, refined 0.951</td><td>No: fixed 0.949, refined 0.924</td><td>Not tested yet</td></tr>
+      <tr><td><b>Size</b></td><td>162,400 in the paper (M = 64); the scores here are from a tuned A0 with 396,800 (M = 96)<sup>a</sup></td><td>90,398 (M = 96)</td><td>235,107 (M = 96)</td><td>221,110 (105–164 tokens within 4 d)</td></tr>
+      <tr><td><b>Case 13 dev R²</b>, best of fixed and refined (fixed: 8 seeds)</td><td>0.870 refined<sup>a</sup></td><td><b>0.962</b> fixed</td><td>0.949 fixed</td><td><b>0.972</b> fixed<sup>c</sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -1463,6 +1478,7 @@ expressiveness is not free. Attention compares every pair of neighbours, so its 
   <ol class="dm-note" type="a" style="padding-left:1.2rem">
     <li>The A0 scores are from the tuned A0_p27 (width 256, depth 4, 396,800 parameters, M = 96), not from the paper's 162,400-parameter A0 at M = 64. The paper-size A0 at M = 96 scored 0.8695 refined in a single-seed screen.</li>
     <li>0.853 is B0_p28 (width 64, depth 1, 56,898 parameters), a separately tuned configuration, not B_p01 with the bias removed.</li>
+    <li>C2: 3 seeds on a different training recipe (cosine schedule, weight decay, weight averaging, early stopping on a held-out training snapshot), on which B with a 5 d radius cutoff scores 0.968. On 48 DNS cases held out from training, C2 reaches 0.936 against 0.898 for B (Lesson 05h).</li>
   </ol>
 </div>
 </section>
@@ -1636,11 +1652,11 @@ compares against.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="05g_negative_results.html"
+       href="05h_c2_one_particle_transformer.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Negative results as worked lessons</p>
+        <p class="prev-next-title">C2: an equivariant one-particle transformer with a variable number of tokens</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
