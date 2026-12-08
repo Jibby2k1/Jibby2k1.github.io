@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-08",
+  "cohort": "120126",
+  "key_finding": "Post-ring-subtraction disc_dff_pct traces across all 22 recordings suppress 1-4 Hz cardiac power to 0.61x-1.05x of the 40-120 Hz shot-noise floor (vs 20x-186x in raw frame means), while Fish 1-4 held-out amplitudes span 0.99-1.60% dF/F.",
+  "fish_summary": {
+    "Fish 1": {
+      "n_recordings": 4,
+      "total_detected_site_instances": 59,
+      "median_heldout_amp_pct": 1.122,
+      "median_bootstrap_stability": 0.0,
+      "median_local_event_fraction": 1.0,
+      "median_event_rate_hz": 0.192,
+      "post_ring_cardiac_to_hf_ratio": 0.92
+    },
+    "Fish 2": {
+      "n_recordings": 6,
+      "total_detected_site_instances": 33,
+      "median_heldout_amp_pct": 1.321,
+      "median_bootstrap_stability": 1.0,
+      "median_local_event_fraction": 1.0,
+      "median_event_rate_hz": 0.223,
+      "post_ring_cardiac_to_hf_ratio": 0.61
+    },
+    "Fish 3": {
+      "n_recordings": 6,
+      "total_detected_site_instances": 52,
+      "median_heldout_amp_pct": 1.203,
+      "median_bootstrap_stability": 1.0,
+      "median_local_event_fraction": 1.0,
+      "median_event_rate_hz": 0.222,
+      "post_ring_cardiac_to_hf_ratio": 0.83
+    },
+    "Fish 4": {
+      "n_recordings": 6,
+      "total_detected_site_instances": 35,
+      "median_heldout_amp_pct": 1.539,
+      "median_bootstrap_stability": 1.0,
+      "median_local_event_fraction": 1.0,
+      "median_event_rate_hz": 0.447,
+      "post_ring_cardiac_to_hf_ratio": 1.05
+    }
+  }
+}

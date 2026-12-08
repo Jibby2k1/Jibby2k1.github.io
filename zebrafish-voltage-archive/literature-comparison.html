@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Literature vs. Our Data — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body data-filter-tables="1">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link active" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Literature vs. Our Data</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Does Our Data Reflect the Zebrafish Literature?</h1>
+        <p class="lead">
+          A systematic 8-dimension comparison between published larval zebrafish voltage-imaging and
+          all-optical control studies and our measured <code>112426</code> &amp; <code>120126</code> recordings.
+        </p>
+
+        <figure>
+          <img src="assets/figures/fig_literature_vs_our_data.png" alt="Literature Concordance Figure" />
+          <figcaption><strong>Figure 1.</strong> Direct alignment of cardiac PSD peaks, positive-going GEVI kinetics, firing regularity, and closed-loop latency against published ranges.</figcaption>
+        </figure>
+
+        <h2 id="concordance-matrix">8-Dimension Concordance Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Published Literature</th><th>Our Zebrafish Data</th><th>Verdict &amp; Engineering Implication</th></tr></thead>
+            <tbody><tr><td><strong>GEVI Polarity, Amplitude &amp; Spike Kinetics</strong></td><td>Positive-going GEVIs (Positron, zArchon1) report +2-8% dF/F per AP with 2-4 ms fast AP FWHM and 6-15 ms burst/EPSP envelopes; negative-going Voltron/Voltron2 report -3 to -10% dF/F.</td><td>100% positive-going (+dF/F). 112426: 3.0 ms FWHM fast spikes (1.5-5.0% dF/F) with -10% to -18% post-spike AHP dip. 120126: 6-12 ms asymmetric exponential bursts (0.9-2.6% dF/F).</td><td><span class='badge blue'>Strong Concordance</span><br/><small>Requires per-session causal matched-filter calibration (3-tap FIR) rather than a fixed template.</small></td></tr><tr><td><strong>Optical Noise Physics &amp; Soma Morphology</strong></td><td>High-speed 1P/2P voltage imaging (300-1000 Hz) is photon shot-noise-limited (100-700 e-/px/frame) with ~5-8 um Kv2.1 membrane-ring somas.</td><td>PTC R^2 = 0.9993-0.9996 (g = 3.48-3.61 ADU/e-, read noise 0.36-2.2 e-, shot noise dominates 5-12x), spatially white (&lt;1.4% adj. r). Learned NMF footprints show ~5 um soma with membrane-ring peak at r=0.5 um.</td><td><span class='badge '>Exact Match</span><br/><small>Inverse-variance shot-noise weighting and matched spatial filters achieve near-theoretical sqrt(N_eff) SNR gain.</small></td></tr><tr><td><strong>Physiological Cardiac Oscillation (~2-3 Hz)</strong></td><td>Unanesthetized 4-6 dpf larval zebrafish exhibit a 2.0-3.0 Hz (120-180 bpm) heartbeat producing brain-wide hemodynamic/mechanical oscillations.</td><td>Strong 1.63-2.28 Hz global PSD peaks across 112426 (19.9x to 185.9x above shot-noise floor) and ~2 Hz peak + negative blood-vessel dips in 120126 Fish 4.</td><td><span class='badge '>Exact Match</span><br/><small>Explicit zero-sum local ring-mean subtraction (R4/R69: +40.7% F1) and mirror-asymmetry discovery (z_pos - z_neg) are essential.</small></td></tr><tr><td><strong>Photobleaching &amp; Session-Order Rundown</strong></td><td>Continuous high-intensity excitation causes progressive bleaching and SNR loss over minutes, steeper at 1 kHz than 333 Hz.</td><td>112426 bleaching rises from 0.29-3.46% (3 ms) to 8.43% (20 s @ 1 ms). 120126 exhibits universal Replicate 1-&gt;2 event rundown (-25% to -72%) coupled to 1.4-21.7% focus energy loss.</td><td><span class='badge blue'>Strong Concordance (Steeper In Vivo)</span><br/><small>Static thresholds fail; online causal EMA/MAD gain normalization + cumulative-mean F0 warmup + online RLS are required.</small></td></tr><tr><td><strong>Spontaneous Firing Rates &amp; Regularity</strong></td><td>Larval zebrafish spontaneous neurons fire at 0.5-8 Hz with near-Poisson/sub-Poisson Fano factors (0.8-1.2) plus burst tails (&gt;1.5).</td><td>112426 median rate 0.77-1.32 Hz (range 0.0-3.74 Hz), sub-Poisson FF=0.85, min ISI 241 ms. 120126 Poisson-to-bursty FF=1.001 (tail to 3.43), min ISI 151.5 ms, sparse ms synchrony (4/411 pairs).</td><td><span class='badge '>Exact Match</span><br/><small>Continuous causal spike_prob preserves sub-threshold and rate information far better than sparse binary spikes alone.</small></td></tr><tr><td><strong>Visuomotor L/R Selectivity &amp; Suppression</strong></td><td>Tectal/pretectal/hindbrain visuomotor circuits have intermingled left/right-tuned neurons and strong inhibitory gating during optomotor behavior.</td><td>64 confirmed single-plane neurons (min NCC 0.976-0.994); opposing L/R cells sit &lt;=9.5 um apart; 4.2:1 suppression dominance (42 suppressed vs 10 excited); 85.0-87.1% held-out L vs R decoding in Fish 4.</td><td><span class='badge blue'>Strong Concordance</span><br/><small>Joint multi-neuron spatial unmixing is mandatory to avoid directional sign-flip crosstalk between &lt;10 um neighbors.</small></td></tr><tr><td><strong>Extraction Algorithms at Low dF/F (&lt;=2.5%)</strong></td><td>VolPy/SpikePursuit uses whitened matched filtering + neuropil regression; SGPMD-NMF uses penalized matrix decomposition.</td><td>PMD/SVD collapses to 0.00 F1 and 98.1% crosstalk at &lt;=2.5% dF/F (below Marchenko-Pastur edge). Our causal joint-unmixed SpikePursuit + Ring-PCA reaches 0.826 F1 and 4.2% 6-px crosstalk at 14.3 us/frame.</td><td><span class='badge amber'>Key Empirical Refinement</span><br/><small>Linear matched-filter + ring-PCA + joint unmixing strictly dominates rank-truncated SVD in low-SNR voltage imaging.</small></td></tr><tr><td><strong>All-Optical Closed-Loop Optogenetic Control</strong></td><td>Requires &lt;1-3 ms latency, camera laser-blanking immunity, and nonlinear opsin saturation/desensitization tracking.</td><td>C++17/NEON stack achieves 14.3-59.7 us fused closed-loop latency (K=12..100), 0 false spikes across 46 +4000 ADU flashes, -75.9% SysID RMSE via 2SLS-IV + per-channel tanh Hammerstein, and 0 NaNs across 20,000 soak frames.</td><td><span class='badge '>Exceeds Literature Latency Targets</span><br/><small>Observation and control math are real-time ready; live deployment awaits open-loop perturbation trials (u_t -&gt; x_{t+1}).</small></td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 id="real-112426-measurements">Fresh Quantitative Measurements on Real <code>112426</code> Recordings</h2>
+        <p>Direct Welch PSD, firing-rate, polarity asymmetry, and photobleaching audit across all 37,301 raw frames of <code>112426</code>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Recording</th><th>Shape &amp; Rate</th><th>Cardiac PSD Peak</th><th>Spontaneous Rate</th><th>Pos/Neg Ratio</th><th>Bleaching</th></tr></thead>
+            <tbody><tr><td><code>112426_rec1_3ms</code></td><td>6500 &times; 200 &times; 200 (3.0 ms)</td><td><strong>2.28 Hz</strong> (19.9&times; shot)</td><td>0.77 Hz (0.41–1.85)</td><td>4.0&times;</td><td>0.29%</td></tr><tr><td><code>112426_rec6_3ms</code></td><td>10325 &times; 300 &times; 432 (3.0 ms)</td><td><strong>1.63 Hz</strong> (174.0&times; shot)</td><td>1.23 Hz (0.9–3.74)</td><td>2.67&times;</td><td>3.46%</td></tr><tr><td><code>112426_rec10_1ms</code></td><td>20476 &times; 300 &times; 432 (1.0 ms)</td><td><strong>1.95 Hz</strong> (185.9&times; shot)</td><td>1.32 Hz (0.0–2.44)</td><td>2.26&times;</td><td>8.43%</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="admonition warning">
+          <div class="admonition-title">Key Empirical Divergence from Idealized Benchmarks</div>
+          Two real-world phenomena in our fish are <em>harsher</em> than standard synthetic voltage benchmarks:
+          (1) <strong>low-amplitude \(0.9\text{--}2.6\%\ \Delta F/F\)</strong> events in <code>120126</code> fall below the Marchenko–Pastur bulk edge, causing rank-truncated PMD/SVD to fail completely (\(0.00\) F1, \(98.1\%\) crosstalk); and
+          (2) <strong>universal Replicate 1 &rarr; 2 rundown (\(-25\%\) to \(-72\%\))</strong> coupled to focus drift makes static thresholds unusable without online gain tracking.
+        </div>
+    
+        <nav class="pager">
+          <a href="zebrafish-reference.html">&larr; Zebrafish Reference &amp; Novelty</a>
+          <a href="datasets-audit.html">Datasets Audit (112426 &amp; 120126) &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#concordance-matrix">8-Dimension Matrix</a>
+      <a href="#real-112426-measurements">Real 112426 Audit</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

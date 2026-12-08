@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code, Artifacts &amp; Downloads — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link active" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Code, Artifacts &amp; Downloads</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Code, Artifacts &amp; Reproducibility Guide</h1>
+        <p class="lead">
+          All benchmarks, C++17 / ARM64 NEON kernels, regression tests, and machine-readable JSON
+          archives live in <code>NeuRev-Workbench</code> on branch <code>apple-silicon-port</code>
+          (tip <code>409dd0f</code>).
+        </p>
+
+        <h2 id="quick-commands">Quick Verification Commands</h2>
+        <pre><code># 1. Run full 34-test voltage + control + digital-twin regression suite
+.venv-neurobench/bin/pytest -q \
+  tests/test_digital_twin_rehearsal.py tests/test_openloop_perturbation.py \
+  tests/test_frontiers_abc.py tests/test_realtime_native_engine.py \
+  tests/test_voltage_control_extractor.py tests/test_voltage_unsupervised.py \
+  tests/test_voltage_inverse_bridge.py tests/test_control_action_schema.py \
+  tests/test_control_system_id_and_mpc.py tests/test_intent_pipeline.py
+
+# 2. Rebuild native C++17 / ARM64 NEON engine (zero warnings)
+SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+DIR=neurobench/voltage/native
+clang++ -std=c++17 -O3 -mcpu=native -fno-math-errno -pthread -shared -fPIC -Wall -Wextra \
+  -isysroot $SDK -o $DIR/librealtime_voltage_engine.dylib \
+  $DIR/realtime_voltage_engine.cpp $DIR/fast_discovery.cpp $DIR/realtime_runtime.cpp
+
+# 3. Rebuild this static research archive website
+.venv-neurobench/bin/python scripts/build_research_archive_site.py</code></pre>
+
+        <h2 id="downloads">Machine-Readable Archive Downloads</h2>
+        <ul>
+          <li><a href="assets/references.bib" download><code>references.bib</code></a> — Complete verified BibTeX library (28 papers).</li>
+          <li><a href="assets/zebrafish_deep_reference.json" download><code>zebrafish_deep_reference.json</code></a> — Larval zebrafish constants, GEVI/opsin compendium, SOTA benchmark table &amp; Novelty Frontier matrix.</li>
+          <li><a href="assets/literature_archive.json" download><code>literature_archive.json</code></a> — 8-dimension concordance matrix &amp; structured reference metadata.</li>
+          <li><a href="assets/our_results_archive.json" download><code>our_results_archive.json</code></a> — Consolidated <code>112426</code>, <code>120126</code>, and R1–R201 champion benchmarks.</li>
+          <li><a href="assets/real_112426_literature_comparison.json" download><code>real_112426_literature_comparison.json</code></a> — Fresh Welch cardiac PSD, firing rate, polarity, and bleaching metrics on real <code>112426</code> stacks.</li>
+          <li><a href="assets/real_120126_accuracy_audit.json" download><code>real_120126_accuracy_audit.json</code></a> — Post-ring cardiac suppression and per-fish SNR/bootstrap audit across all 22 <code>120126</code> recordings.</li>
+          <li><a href="assets/real_120126_deep_physiology_audit.json" download><code>real_120126_deep_physiology_audit.json</code></a> — Fish 1 bootstrap root-cause &amp; 3-tap FIR lift, subthreshold spectra, burst/ISI structure, crosstalk vs. distance, and Rep 1&rarr;2 rundown calibration.</li>
+        </ul>
+
+        <h2 id="deploy">Deploying to <code>raulv.dev</code> / GitHub Pages</h2>
+        <p>The entire website in <code>docs/zebrafish-voltage-archive/</code> is 100% static HTML/CSS/JS with zero runtime server dependencies. Copy the directory directly to your <code>raulv.dev</code> static host or GitHub Pages branch to publish immediately at e.g. <code>https://www.raulv.dev/zebrafish-voltage-archive/intro.html</code>.</p>
+    
+        <nav class="pager">
+          <a href="references.html">&larr; Curated Literature &amp; BibTeX</a>
+          <span></span>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#quick-commands">Verification Commands</a>
+      <a href="#downloads">Archive Downloads</a>
+      <a href="#deploy">Deploying to raulv.dev</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

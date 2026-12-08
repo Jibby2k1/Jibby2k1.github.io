@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curated Literature &amp; BibTeX — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link active" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Curated Literature &amp; BibTeX</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Curated Literature Archive &amp; BibTeX</h1>
+        <p class="lead">
+          Verified references spanning genetically encoded voltage indicators (GEVIs), larval zebrafish
+          visuomotor circuits, voltage extraction algorithms, and closed-loop optogenetic control.
+          Use the sidebar search box or topic pills below to filter.
+        </p>
+
+        <h2 id="library">Filterable Reference Library (28 Core Papers)</h2>
+        <div class="filter-bar"><button class="filter-pill active" data-cat="ALL">All Categories</button><button class="filter-pill" data-cat="GEVI Probes &amp; Biophysics">GEVI Probes &amp; Biophysics</button><button class="filter-pill" data-cat="Zebrafish Circuits &amp; Physiology">Zebrafish Circuits &amp; Physiology</button><button class="filter-pill" data-cat="Voltage Extraction Algorithms">Voltage Extraction Algorithms</button><button class="filter-pill" data-cat="Closed-Loop Optogenetic Control">Closed-Loop Optogenetic Control</button></div>
+        <div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Abdelfattah et al. (2019) — <em>Science</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>abdelfattah2019voltron</code> &middot; DOI: <a href="https://doi.org/10.1126/science.aav6416" target="_blank" rel="noopener">10.1126/science.aav6416 &nearr;</a></div>
+              <div>Introduced chemigenetic Voltron (HaloTag + Janelia Fluor dyes), enabling extended in vivo larval zebrafish voltage imaging with sub-ms kinetics.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Abdelfattah et al. (2020) — <em>Nature Communications</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>abdelfattah2020positron</code> &middot; DOI: <a href="https://doi.org/10.1038/s41467-020-17322-1" target="_blank" rel="noopener">10.1038/s41467-020-17322-1 &nearr;</a></div>
+              <div>Engineered positive-going (+dF/F) chemigenetic voltage indicators (Positron) matching the positive spike polarity seen in our 112426 &amp; 120126 datasets.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Abdelfattah et al. (2023) — <em>Neuron</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>abdelfattah2023voltron2</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2023.03.009" target="_blank" rel="noopener">10.1016/j.neuron.2023.03.009 &nearr;</a></div>
+              <div>Voltron2 improved single-AP sensitivity by ~65% and subthreshold sensitivity ~3x while preserving sub-millisecond response times.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Bohm et al. (2022) — <em>Neuron</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>bohm2022zarchon1</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2022.01.001" target="_blank" rel="noopener">10.1016/j.neuron.2022.01.001 &nearr;</a></div>
+              <div>Deployed positive-going zArchon1 in behaving larval zebrafish spinal circuits, resolving single action potentials and locomotor adaptation.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Piatkevich et al. (2019) — <em>Nature</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>piatkevich2019somarchon</code> &middot; DOI: <a href="https://doi.org/10.1038/s41586-019-1641-1" target="_blank" rel="noopener">10.1038/s41586-019-1641-1 &nearr;</a></div>
+              <div>Soma-targeted (Kv2.1) Archon variant showing membrane-ring localization and reduced neuropil cross-contamination.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Liu et al. (2022) — <em>Cell</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>liu2022jedi2p</code> &middot; DOI: <a href="https://doi.org/10.1016/j.cell.2022.07.013" target="_blank" rel="noopener">10.1016/j.cell.2022.07.013 &nearr;</a></div>
+              <div>Demonstrated sustained two-photon deep-tissue voltage imaging and quantified photobleaching vs. photon budget trade-offs.</div>
+            </div><div class="ref-card" data-cat="Voltage Extraction Algorithms">
+              <div class="ref-head">
+                <strong>Cai et al. (2021) — <em>PLOS Computational Biology</em></strong>
+                <span class="badge blue">Voltage Extraction Algorithms</span>
+              </div>
+              <div class="ref-meta">Key: <code>cai2021volpy</code> &middot; DOI: <a href="https://doi.org/10.1371/journal.pcbi.1008806" target="_blank" rel="noopener">10.1371/journal.pcbi.1008806 &nearr;</a></div>
+              <div>VolPy/SpikePursuit pipeline for whitened matched spatial filtering, local neuropil regression, and adaptive spike thresholding.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Orger et al. (2008) — <em>Nature Neuroscience</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>orger2008visuomotor</code> &middot; DOI: <a href="https://doi.org/10.1038/nn2048" target="_blank" rel="noopener">10.1038/nn2048 &nearr;</a></div>
+              <div>Identified distinct left/right spinal projection neuron populations transforming directional visual motion into steering commands.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Portugues et al. (2014) — <em>Neuron</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>portugues2014wholebrain</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2014.01.040" target="_blank" rel="noopener">10.1016/j.neuron.2014.01.040 &nearr;</a></div>
+              <div>Mapped stereotyped distributed hindbrain and tectal visuomotor networks during larval zebrafish optomotor behavior.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Naumann et al. (2016) — <em>Cell</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>naumann2016omr</code> &middot; DOI: <a href="https://doi.org/10.1016/j.cell.2016.10.019" target="_blank" rel="noopener">10.1016/j.cell.2016.10.019 &nearr;</a></div>
+              <div>Constructed circuit-level models of the zebrafish optomotor response, highlighting bilateral inhibitory gating and L/R competition.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Dal Maschio et al. (2017) — <em>Neuron</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>dalmaschio2017holographic</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2017.04.034" target="_blank" rel="noopener">10.1016/j.neuron.2017.04.034 &nearr;</a></div>
+              <div>Combined two-photon holographic optogenetics with volumetric imaging in larval zebrafish to causally link ensembles to tail behavior.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Bolus et al. (2021) — <em>Journal of Neural Engineering</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>bolus2021closedloop</code> &middot; DOI: <a href="https://doi.org/10.1088/1741-2552/abb89c" target="_blank" rel="noopener">10.1088/1741-2552/abb89c &nearr;</a></div>
+              <div>Formulated state-space optimal feedback control (LQR/Kalman/MPC) for real-time closed-loop optogenetic clamping.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>O&#x27;Donoghue &amp; Candes (2015) — <em>Foundations of Computational Mathematics</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>odonoghue2015restart</code> &middot; DOI: <a href="https://doi.org/10.1007/s10208-013-9150-3" target="_blank" rel="noopener">10.1007/s10208-013-9150-3 &nearr;</a></div>
+              <div>Adaptive momentum restart for FISTA, deployed in our C++17 condensed-horizon MPC solver (Round 33) to prevent constraint oscillation.</div>
+            </div><div class="ref-card" data-cat="Voltage Extraction Algorithms">
+              <div class="ref-head">
+                <strong>Cai et al. (2023) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Voltage Extraction Algorithms</span>
+              </div>
+              <div class="ref-meta">Key: <code>cai2023fiola</code> &middot; DOI: <a href="https://doi.org/10.1038/s41592-023-01964-2" target="_blank" rel="noopener">10.1038/s41592-023-01964-2 &nearr;</a></div>
+              <div>FIOLA online GPU+CPU pipeline for fluorescence imaging; requires 15-20 ms lookahead median-filter lag (FIOLA15/20), contrasting with our 0-lookahead 14.3 us CPU-only NEON engine.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Wang, Boyden et al. (2026) — <em>Nature Methods</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>wang2026zebrafishvoltage</code> &middot; DOI: <a href="https://doi.org/10.1038/s41592-026-03179-7" target="_blank" rel="noopener">10.1038/s41592-026-03179-7 &nearr;</a></div>
+              <div>Remote-scanning light-sheet microscopy (rsLSM) achieving 200.8 Hz volumetric (6,024 fps single-plane) whole-brain voltage imaging in larval zebrafish (offline analysis, no closed-loop control).</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Vladimirov, Ahrens et al. (2018) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>vladimirov2018online</code> &middot; DOI: <a href="https://doi.org/10.1038/s41592-018-0221-x" target="_blank" rel="noopener">10.1038/s41592-018-0221-x &nearr;</a></div>
+              <div>Online-guided brain-wide cellular optogenetic interrogation in larval zebrafish using light-sheet calcium imaging (~2-5 Hz), establishing the calcium-era baseline for real-time circuit control.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Antinucci, Wyart et al. (2020) — <em>eLife</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>antinucci2020opsins</code> &middot; DOI: <a href="https://doi.org/10.7554/eLife.54937" target="_blank" rel="noopener">10.7554/eLife.54937 &nearr;</a></div>
+              <div>Calibrated stable transgenic zebrafish opsin lines (CoChR, ChrimsonR, GtACR1/2), quantifying photocurrent saturation and kinetics that motivate our per-channel tanh Hammerstein model.</div>
+            </div><div class="ref-card" data-cat="Voltage Extraction Algorithms">
+              <div class="ref-head">
+                <strong>Buchanan, Paninski et al. (2021) — <em>Cell Reports</em></strong>
+                <span class="badge blue">Voltage Extraction Algorithms</span>
+              </div>
+              <div class="ref-meta">Key: <code>buchanan2021sgpmd</code> &middot; DOI: <a href="https://doi.org/10.1016/j.celrep.2021.108954" target="_blank" rel="noopener">10.1016/j.celrep.2021.108954 &nearr;</a></div>
+              <div>SGPMD-NMF offline penalized matrix decomposition for 1P voltage imaging; directly motivates our F4 benchmark showing rank-truncated PMD/SVD collapse at &lt;=2.5% dF/F.</div>
+            </div><div class="ref-card" data-cat="Voltage Extraction Algorithms">
+              <div class="ref-head">
+                <strong>Eom, Yoon et al. (2023) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Voltage Extraction Algorithms</span>
+              </div>
+              <div class="ref-meta">Key: <code>eom2023support</code> &middot; DOI: <a href="https://doi.org/10.1038/s41592-023-02005-8" target="_blank" rel="noopener">10.1038/s41592-023-02005-8 &nearr;</a></div>
+              <div>SUPPORT self-supervised spatiotemporal denoising for shot-noise-limited voltage imaging; powerful offline GPU denoiser, but non-causal and unsuitable for sub-ms closed-loop control.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Kunst, Baier et al. (2019) — <em>Neuron</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>kunst2019atlas</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2019.04.034" target="_blank" rel="noopener">10.1016/j.neuron.2019.04.034 &nearr;</a></div>
+              <div>Cellular-resolution morphological atlas of the 6 dpf larval zebrafish brain (~100,000 neurons, 36 anatomical regions), providing ground-truth spatial coordinates for tectal/pretectal/hindbrain circuits.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Ahrens, Keller et al. (2013) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>ahrens2013wholebrain</code> &middot; DOI: <a href="https://doi.org/10.1038/nmeth.2434" target="_blank" rel="noopener">10.1038/nmeth.2434 &nearr;</a></div>
+              <div>Landmark whole-brain cellular-resolution light-sheet imaging in larval zebrafish (&gt;80% of all ~100k neurons at 0.8 Hz), establishing the anatomical and optical reference scale.</div>
+            </div><div class="ref-card" data-cat="GEVI Probes &amp; Biophysics">
+              <div class="ref-head">
+                <strong>Kannan, Pieribone et al. (2022) — <em>Science</em></strong>
+                <span class="badge blue">GEVI Probes &amp; Biophysics</span>
+              </div>
+              <div class="ref-meta">Key: <code>kannan2022pace</code> &middot; DOI: <a href="https://doi.org/10.1126/science.abm8797" target="_blank" rel="noopener">10.1126/science.abm8797 &nearr;</a></div>
+              <div>Engineered positive-going pAce and red-shifted VARNAM2/pAceR dual-polarity eFRET GEVIs, enabling high-SNR positive-going spike imaging with sub-ms kinetics.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Kubo, Arrenberg et al. (2014) — <em>Neuron</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>kubo2014pretectum</code> &middot; DOI: <a href="https://doi.org/10.1016/j.neuron.2014.02.043" target="_blank" rel="noopener">10.1016/j.neuron.2014.02.043 &nearr;</a></div>
+              <div>Mapped direction-selective pretectal optic-flow clusters in larval zebrafish that drive horizontal visuomotor steering, establishing the anatomical basis for L/R-intermingled direction selectivity.</div>
+            </div><div class="ref-card" data-cat="Zebrafish Circuits &amp; Physiology">
+              <div class="ref-head">
+                <strong>Bahl &amp; Engert (2020) — <em>Nature Neuroscience</em></strong>
+                <span class="badge blue">Zebrafish Circuits &amp; Physiology</span>
+              </div>
+              <div class="ref-meta">Key: <code>bahl2020evidence</code> &middot; DOI: <a href="https://doi.org/10.1038/s41593-019-0534-9" target="_blank" rel="noopener">10.1038/s41593-019-0534-9 &nearr;</a></div>
+              <div>Identified anterior hindbrain evidence-accumulation neurons in larval zebrafish that integrate directional motion and compete bilaterally via inhibition before swim-turn commitment.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Klapoetke, Boyden et al. (2014) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>klapoetke2014chrimson</code> &middot; DOI: <a href="https://doi.org/10.1038/nmeth.2836" target="_blank" rel="noopener">10.1038/nmeth.2836 &nearr;</a></div>
+              <div>Introduced fast blue-shifted Chronos and red-shifted Chrimson channelrhodopsins, enabling spectrally orthogonal all-optical stimulation alongside green/yellow GEVIs.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Govorunova et al. (2015) — <em>Science</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>govorunova2015gtacr</code> &middot; DOI: <a href="https://doi.org/10.1126/science.aaa7484" target="_blank" rel="noopener">10.1126/science.aaa7484 &nearr;</a></div>
+              <div>Discovered natural light-gated anion channels (GtACR1/GtACR2) providing rapid, high-conductance hyperpolarizing shunts for bidirectional optogenetic control.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Newman, Potter et al. (2015) — <em>eLife</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>newman2015optoclamp</code> &middot; DOI: <a href="https://doi.org/10.7554/eLife.07192" target="_blank" rel="noopener">10.7554/eLife.07192 &nearr;</a></div>
+              <div>Demonstrated Optoclamp closed-loop optogenetic firing-rate control using proportional-integral feedback, highlighting opsin desensitization and non-stationary plant gain.</div>
+            </div><div class="ref-card" data-cat="Closed-Loop Optogenetic Control">
+              <div class="ref-head">
+                <strong>Zhang, Hausser et al. (2018) — <em>Nature Methods</em></strong>
+                <span class="badge blue">Closed-Loop Optogenetic Control</span>
+              </div>
+              <div class="ref-meta">Key: <code>zhang2018closedloop</code> &middot; DOI: <a href="https://doi.org/10.1038/s41592-018-0183-z" target="_blank" rel="noopener">10.1038/s41592-018-0183-z &nearr;</a></div>
+              <div>Achieved closed-loop all-optical 2P interrogation in vivo using calcium imaging (~20-30 ms frame-to-photostimulus latency), establishing the mammalian calcium closed-loop benchmark.</div>
+            </div>
+
+        <h2 id="bibtex">Complete BibTeX Archive</h2>
+        <p>
+          <button class="btn copy-bib-btn" data-target="bib-block">Copy BibTeX</button>
+          <a class="btn" href="assets/references.bib" download>Download references.bib</a>
+        </p>
+        <pre><code id="bib-block">% Zebrafish Voltage Imaging &amp; Closed-Loop Optogenetic Control — Curated Reference Archive
+% Compiled for NeuRev-Workbench (2026)
+
+@article{abdelfattah2019voltron,
+  author  = {Abdelfattah, Ahmed S. and others},
+  title   = {Bright and photostable chemigenetic indicators for extended in vivo voltage imaging},
+  journal = {Science},
+  year    = {2019},
+  doi     = {10.1126/science.aav6416}
+}
+
+@article{abdelfattah2020positron,
+  author  = {Abdelfattah, Ahmed S. and others},
+  title   = {A general approach to engineer positive-going eFRET voltage indicators},
+  journal = {Nature Communications},
+  year    = {2020},
+  doi     = {10.1038/s41467-020-17322-1}
+}
+
+@article{abdelfattah2023voltron2,
+  author  = {Abdelfattah, Ahmed S. and others},
+  title   = {Sensitivity optimization of a rhodopsin-based fluorescent voltage indicator},
+  journal = {Neuron},
+  year    = {2023},
+  doi     = {10.1016/j.neuron.2023.03.009}
+}
+
+@article{bohm2022zarchon1,
+  author  = {B{\&quot;o}hm, Urs L. and others},
+  title   = {Voltage imaging identifies spinal circuits that modulate locomotor adaptation in zebrafish},
+  journal = {Neuron},
+  year    = {2022},
+  doi     = {10.1016/j.neuron.2022.01.001}
+}
+
+@article{piatkevich2019somarchon,
+  author  = {Piatkevich, Kiryl D. and others},
+  title   = {Population imaging of neural activity in awake behaving mice},
+  journal = {Nature},
+  year    = {2019},
+  doi     = {10.1038/s41586-019-1641-1}
+}
+
+@article{liu2022jedi2p,
+  author  = {Liu, Zhuohe and others},
+  title   = {Sustained deep-tissue voltage recording using a fast indicator evolved for two-photon microscopy},
+  journal = {Cell},
+  year    = {2022},
+  doi     = {10.1016/j.cell.2022.07.013}
+}
+
+@article{cai2021volpy,
+  author  = {Cai, Changjia and others},
+  title   = {VolPy: Automated and scalable analysis pipelines for voltage imaging datasets},
+  journal = {PLOS Computational Biology},
+  year    = {2021},
+  doi     = {10.1371/journal.pcbi.1008806}
+}
+
+@article{orger2008visuomotor,
+  author  = {Orger, Michael B. and others},
+  title   = {Control of visually guided behavior by distinct populations of spinal projection neurons},
+  journal = {Nature Neuroscience},
+  year    = {2008},
+  doi     = {10.1038/nn2048}
+}
+
+@article{portugues2014wholebrain,
+  author  = {Portugues, Ruben and others},
+  title   = {Whole-brain activity maps reveal stereotyped, distributed networks for visuomotor behavior},
+  journal = {Neuron},
+  year    = {2014},
+  doi     = {10.1016/j.neuron.2014.01.040}
+}
+
+@article{naumann2016omr,
+  author  = {Naumann, Eva A. and others},
+  title   = {From whole-brain data to functional circuit models: The zebrafish optomotor response},
+  journal = {Cell},
+  year    = {2016},
+  doi     = {10.1016/j.cell.2016.10.019}
+}
+
+@article{dalmaschio2017holographic,
+  author  = {Dal Maschio, Marco and others},
+  title   = {Linking neurons to network function and behavior by two-photon holographic optogenetics and volumetric imaging},
+  journal = {Neuron},
+  year    = {2017},
+  doi     = {10.1016/j.neuron.2017.04.034}
+}
+
+@article{bolus2021closedloop,
+  author  = {Bolus, Michael F. and others},
+  title   = {State-space optimal feedback control of optogenetically driven neural activity},
+  journal = {Journal of Neural Engineering},
+  year    = {2021},
+  doi     = {10.1088/1741-2552/abb89c}
+}
+
+@article{odonoghue2015restart,
+  author  = {O&#x27;Donoghue, Brendan and Cand{\`e}s, Emmanuel},
+  title   = {Adaptive restart for accelerated gradient schemes},
+  journal = {Foundations of Computational Mathematics},
+  year    = {2015},
+  doi     = {10.1007/s10208-013-9150-3}
+}
+
+@article{cai2023fiola,
+  author  = {Cai, Changjia and Dong, Cynthia and Friedrich, Johannes and Rozsa, Marton and Pnevmatikakis, Eftychios A. and Giovannucci, Andrea},
+  title   = {FIOLA: an accelerated pipeline for fluorescence imaging online analysis},
+  journal = {Nature Methods},
+  year    = {2023},
+  doi     = {10.1038/s41592-023-01964-2}
+}
+
+@article{wang2026zebrafishvoltage,
+  author  = {Wang, Zeguan and others},
+  title   = {Voltage imaging of neurons distributed across entire brains of larval zebrafish},
+  journal = {Nature Methods},
+  year    = {2026},
+  doi     = {10.1038/s41592-026-03179-7}
+}
+
+@article{vladimirov2018online,
+  author  = {Vladimirov, Nikita and Wang, Chen and H{\&quot;o}ckendorf, Burkhard and Mu, Yu and Tanimoto, Masashi and Wittenbach, Jason D. and Freeman, Jeremy and Preibisch, Stephan and Keller, Philipp J. and Ahrens, Misha B.},
+  title   = {Brain-wide circuit interrogation at the cellular level guided by online analysis of neuronal function},
+  journal = {Nature Methods},
+  year    = {2018},
+  doi     = {10.1038/s41592-018-0221-x}
+}
+
+@article{antinucci2020opsins,
+  author  = {Antinucci, Paride and Dumitrescu, Adna and Deleuze, Charlotte and Morley, Hannah J. and Leung, Kelvin and Hagley, Tanguy and Kubo, Fumi and Baier, Herwig and Bianco, Isaac H. and Wyart, Claire},
+  title   = {A calibrated optogenetic toolbox of stable zebrafish opsin lines},
+  journal = {eLife},
+  year    = {2020},
+  doi     = {10.7554/eLife.54937}
+}
+
+@article{buchanan2021sgpmd,
+  author  = {Buchanan, E. Kelly and Kinsella, Ian and Zhou, Ding and Zhu, Rongwei and Zhou, Pengcheng and Gerhard, Felipe and Ferrante, John and Ma, Ying and Kim, Sharon and Shaik, Mohammed and Liang, Yajie and Lu, Rongwen and Reimer, Jacob and Fahey, Paul and Muhammad, Taliah and Dempsey, Graham and Hillman, Elizabeth and Ji, Na and Tolias, Andreas and Paninski, Liam},
+  title   = {High-fidelity estimates of spikes and subthreshold waveforms from 1-photon voltage imaging in vivo},
+  journal = {Cell Reports},
+  year    = {2021},
+  doi     = {10.1016/j.celrep.2021.108954}
+}
+
+@article{eom2023support,
+  author  = {Eom, Minho and Han, Seungjae and Park, Pojeong and Kim, Gaeun and Cho, Eun-Seo and Sim, Jueun and Lee, Kang-Han and Kim, Seonghoon and Tian, He and B{\&quot;o}hm, Urs L. and Lowet, Eric and Tseng, Hua-An and Choi, Jieun and Lucia, Sara E. and Ryu, Seung Hyun and Rozsa, Marton and Chang, Sunghoe and Kim, Pilhan and Han, Xue and Piatkevich, Kiryl D. and Cohen, Adam E. and Chang, Jae-Byum and Yoon, Young-Gyu},
+  title   = {Statistically unbiased prediction enables accurate denoising of voltage imaging data},
+  journal = {Nature Methods},
+  year    = {2023},
+  doi     = {10.1038/s41592-023-02005-8}
+}
+
+@article{kunst2019atlas,
+  author  = {Kunst, Michael and Laurell, Eva and Mokayes, Nouwar and Kramer, Anna and Kubo, Fumi and Fernandes, Ant{\&#x27;o}nio M. and F{\&quot;o}rster, Dominique and Dal Maschio, Marco and Baier, Herwig},
+  title   = {A Cellular-Resolution Atlas of the Larval Zebrafish Brain},
+  journal = {Neuron},
+  year    = {2019},
+  doi     = {10.1016/j.neuron.2019.04.034}
+}
+
+@article{ahrens2013wholebrain,
+  author  = {Ahrens, Misha B. and Orger, Michael B. and Robson, Drew N. and Li, Jennifer M. and Keller, Philipp J.},
+  title   = {Whole-brain functional imaging at cellular resolution using light-sheet microscopy},
+  journal = {Nature Methods},
+  year    = {2013},
+  doi     = {10.1038/nmeth.2434}
+}
+
+@article{kannan2022pace,
+  author  = {Kannan, Madhuvanthi and Vasan, Ganesh and Haziza, Simon and Huang, Cheng and Chrapkiewicz, Radoslaw and Luo, Junjie and Cardin, Jessica A. and Schnitzer, Mark J. and Pieribone, Vincent A.},
+  title   = {Dual-polarity voltage imaging of the concurrent dynamics of multiple neuron types},
+  journal = {Science},
+  year    = {2022},
+  doi     = {10.1126/science.abm8797}
+}
+
+@article{kubo2014pretectum,
+  author  = {Kubo, Fumi and Hablitzel, Bastian and Dal Maschio, Marco and Driever, Wolfgang and Baier, Herwig and Arrenberg, Aristides B.},
+  title   = {Functional architecture of an optic flow-responsive area that drives horizontal eye movements in zebrafish},
+  journal = {Neuron},
+  year    = {2014},
+  doi     = {10.1016/j.neuron.2014.02.043}
+}
+
+@article{bahl2020evidence,
+  author  = {Bahl, Armin and Engert, Florian},
+  title   = {Neural circuits for evidence accumulation and decision making in larval zebrafish},
+  journal = {Nature Neuroscience},
+  year    = {2020},
+  doi     = {10.1038/s41593-019-0534-9}
+}
+
+@article{klapoetke2014chrimson,
+  author  = {Klapoetke, Nathan C. and Murata, Yasunobu and Kim, Sung Soo and Pulver, Stefan R. and Birdsey-Benson, Amanda and Cho, Yong Ku and Morimoto, Tania K. and Chuong, Amy S. and Carpenter, Eric J. and Tian, Zhijian and Wang, Jun and Xie, Yinlong and Yan, Zhixiang and Zhang, Yong and Chow, Brian Y. and Surek, Barbara and Melkonian, Michael and Jayaraman, Vivek and Constantine-Paton, Martha and Wong, Gane Ka-Shu and Boyden, Edward S.},
+  title   = {Independent optical excitation of distinct neural populations},
+  journal = {Nature Methods},
+  year    = {2014},
+  doi     = {10.1038/nmeth.2836}
+}
+
+@article{govorunova2015gtacr,
+  author  = {Govorunova, Elena G. and Sineshchekov, Oleg A. and Janz, Roger and Liu, Xiaoqin and Spudich, John L.},
+  title   = {Natural light-gated anion channels: A family of microbial rhodopsins for hyperpolarization of neurons},
+  journal = {Science},
+  year    = {2015},
+  doi     = {10.1126/science.aaa7484}
+}
+
+@article{newman2015optoclamp,
+  author  = {Newman, Jonathan P. and Fong, Ming-fai and Millard, Daniel C. and Whitmire, Clarissa J. and Stanley, Garrett B. and Potter, Steve M.},
+  title   = {Optogenetic feedback control of neural activity},
+  journal = {eLife},
+  year    = {2015},
+  doi     = {10.7554/eLife.07192}
+}
+
+@article{zhang2018closedloop,
+  author  = {Zhang, Zihui and Russell, Lloyd E. and Packer, Adam M. and Gauld, Oliver M. and H{\&quot;a}usser, Michael},
+  title   = {Closed-loop all-optical interrogation of neural circuits in vivo},
+  journal = {Nature Methods},
+  year    = {2018},
+  doi     = {10.1038/s41592-018-0183-z}
+}
+</code></pre>
+    
+        <nav class="pager">
+          <a href="optimization-campaign.html">&larr; 200-Round Optimization (R1–R200)</a>
+          <a href="reproducibility.html">Code, Artifacts &amp; Downloads &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#library">Reference Library</a>
+      <a href="#bibtex">Complete BibTeX</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datasets Audit (112426 &amp; 120126) — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link active" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Datasets Audit (112426 &amp; 120126)</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Multi-Level Audit of Our Zebrafish Datasets (<code>112426</code> &amp; <code>120126</code>)</h1>
+        <p class="lead">
+          Four-level forensic characterization across 25 single-plane recordings:
+          <strong>112426</strong> (3 spontaneous recordings, 1 ms &amp; 3 ms, 37,301 frames) and
+          <strong>120126</strong> (4 fish, 22 recordings across <code>spon</code>, <code>left</code>, <code>right</code> &times; 2 replicates, ~129 GiB raw).
+        </p>
+
+        <h2 id="level1">Level 1: Pixel &amp; Optical Physics (PTC)</h2>
+        <p>All four audited stacks collapse onto a single shot-noise-limited Photon Transfer Curve (PTC) with \(R^2 = 0.9993\text{--}0.9996\), constant sCMOS gain \(g \approx 3.53\text{ ADU}/e^-\), read noise \(0.36\text{--}2.2\ e^-\), and spatially white noise (adjacent-pixel correlation \(&lt; 1.4\%\)).</p>
+        <figure>
+          <img src="assets/figures/fig1_pixel_optical_audit.png" alt="Level 1 Pixel Optical Audit" />
+          <figcaption><strong>Figure 2 (Level 1).</strong> Photon transfer curve, temporal power spectrum showing 2 Hz physiological peaks, adjacent-pixel noise whiteness, and photobleaching-to-focus-drift coupling.</figcaption>
+        </figure>
+
+        <h2 id="level2">Level 2: Waveforms, Morphology &amp; Artifacts</h2>
+        <p>Peak-aligned spike-triggered averages partition the two sessions cleanly: <code>112426</code> displays \(3.0\text{ ms}\) symmetric spikes with a \(-10\%\) to \(-18\%\) afterhyperpolarization dip, whereas <code>120126</code> displays \(6\text{--}12\text{ ms}\) asymmetric bursts. Learned spatial footprints peak on a \(\sim 5\ \mu\text{m}\) membrane ring (\(r = 0.5\ \mu\text{m}\)).</p>
+        <figure>
+          <img src="assets/figures/fig2_lowlevel_waveforms_morphology.png" alt="Level 2 Waveforms and Morphology" />
+          <figcaption><strong>Figure 3 (Level 2).</strong> Spike-triggered waveform kinetics, (FWHM, amplitude) regime separation, membrane-ring radial profile, and travelling-band slow artifact variance.</figcaption>
+        </figure>
+
+        <h2 id="level3">Level 3: Registered Single-Plane Circuits, Modulation &amp; Rundown</h2>
+        <p>Rigid registration locks each fish to a single plane (\(\min \text{NCC} = 0.976\text{--}0.994\)), yielding <strong>64 unique confirmed neurons</strong> (15 / 15 / 25 / 9). Opposing L/R direction-selective cells sit as close as \(9.5\ \mu\text{m}\), sensory modulation is \(4.2:1\) suppression-dominated, and Replicate 1 &rarr; 2 rundown spans \(-25\%\) to \(-72\%\).</p>
+        <figure>
+          <img src="assets/figures/fig3_fish1_to_4_spatial_circuits.png" alt="Level 3 Spatial Circuits" />
+          <figcaption><strong>Figure 4 (Level 3a).</strong> Registered single-plane spatial topology of all 64 confirmed neurons across Fish 1–4 showing intermingled directional selectivity.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figures/fig4_highlevel_modulation_rundown.png" alt="Level 3 Modulation and Rundown" />
+          <figcaption><strong>Figure 5 (Level 3b).</strong> Directional tuning, suppression dominance, Replicate 1 &rarr; 2 rundown, and Fano-factor regularity distributions.</figcaption>
+        </figure>
+
+        <h2 id="level4">Level 4: 5-Family Extraction Tournament &amp; Control Readiness</h2>
+        <figure>
+          <img src="assets/figures/fig5_control_readiness_synthesis.png" alt="Level 4 Control Readiness Synthesis" />
+          <figcaption><strong>Figure 6 (Level 4).</strong> 5-family extraction comparison showing PMD-SVD collapse at low \(\Delta F/F\) vs. our joint-unmixed causal SpikePursuit + Ring-PCA extractor.</figcaption>
+        </figure>
+    
+        <nav class="pager">
+          <a href="literature-comparison.html">&larr; Literature vs. Our Data</a>
+          <a href="extraction-control.html">Extraction &amp; Inverse Control &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#level1">Level 1: Pixel &amp; PTC</a>
+      <a href="#level2">Level 2: Waveforms</a>
+      <a href="#level3">Level 3: Spatial Circuits</a>
+      <a href="#level4">Level 4: Control Readiness</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

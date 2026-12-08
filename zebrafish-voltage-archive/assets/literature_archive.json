@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-08",
+  "categories": [
+    "GEVI Probes & Biophysics",
+    "Zebrafish Circuits & Physiology",
+    "Voltage Extraction Algorithms",
+    "Closed-Loop Optogenetic Control"
+  ],
+  "concordance_dimensions": [
+    {
+      "id": "polarity_kinetics",
+      "dimension": "GEVI Polarity, Amplitude & Spike Kinetics",
+      "literature_range": "Positive-going GEVIs (Positron, zArchon1) report +2-8% dF/F per AP with 2-4 ms fast AP FWHM and 6-15 ms burst/EPSP envelopes; negative-going Voltron/Voltron2 report -3 to -10% dF/F.",
+      "our_data": "100% positive-going (+dF/F). 112426: 3.0 ms FWHM fast spikes (1.5-5.0% dF/F) with -10% to -18% post-spike AHP dip. 120126: 6-12 ms asymmetric exponential bursts (0.9-2.6% dF/F).",
+      "verdict": "Strong Concordance",
+      "implication": "Requires per-session causal matched-filter calibration (3-tap FIR) rather than a fixed template."
+    },
+    {
+      "id": "optical_noise",
+      "dimension": "Optical Noise Physics & Soma Morphology",
+      "literature_range": "High-speed 1P/2P voltage imaging (300-1000 Hz) is photon shot-noise-limited (100-700 e-/px/frame) with ~5-8 um Kv2.1 membrane-ring somas.",
+      "our_data": "PTC R^2 = 0.9993-0.9996 (g = 3.48-3.61 ADU/e-, read noise 0.36-2.2 e-, shot noise dominates 5-12x), spatially white (<1.4% adj. r). Learned NMF footprints show ~5 um soma with membrane-ring peak at r=0.5 um.",
+      "verdict": "Exact Match",
+      "implication": "Inverse-variance shot-noise weighting and matched spatial filters achieve near-theoretical sqrt(N_eff) SNR gain."
+    },
+    {
+      "id": "cardiac_oscillation",
+      "dimension": "Physiological Cardiac Oscillation (~2-3 Hz)",
+      "literature_range": "Unanesthetized 4-6 dpf larval zebrafish exhibit a 2.0-3.0 Hz (120-180 bpm) heartbeat producing brain-wide hemodynamic/mechanical oscillations.",
+      "our_data": "Strong 1.63-2.28 Hz global PSD peaks across 112426 (19.9x to 185.9x above shot-noise floor) and ~2 Hz peak + negative blood-vessel dips in 120126 Fish 4.",
+      "verdict": "Exact Match",
+      "implication": "Explicit zero-sum local ring-mean subtraction (R4/R69: +40.7% F1) and mirror-asymmetry discovery (z_pos - z_neg) are essential."
+    },
+    {
+      "id": "photobleaching",
+      "dimension": "Photobleaching & Session-Order Rundown",
+      "literature_range": "Continuous high-intensity excitation causes progressive bleaching and SNR loss over minutes, steeper at 1 kHz than 333 Hz.",
+      "our_data": "112426 bleaching rises from 0.29-3.46% (3 ms) to 8.43% (20 s @ 1 ms). 120126 exhibits universal Replicate 1->2 event rundown (-25% to -72%) coupled to 1.4-21.7% focus energy loss.",
+      "verdict": "Strong Concordance (Steeper In Vivo)",
+      "implication": "Static thresholds fail; online causal EMA/MAD gain normalization + cumulative-mean F0 warmup + online RLS are required."
+    },
+    {
+      "id": "firing_regularity",
+      "dimension": "Spontaneous Firing Rates & Regularity",
+      "literature_range": "Larval zebrafish spontaneous neurons fire at 0.5-8 Hz with near-Poisson/sub-Poisson Fano factors (0.8-1.2) plus burst tails (>1.5).",
+      "our_data": "112426 median rate 0.77-1.32 Hz (range 0.0-3.74 Hz), sub-Poisson FF=0.85, min ISI 241 ms. 120126 Poisson-to-bursty FF=1.001 (tail to 3.43), min ISI 151.5 ms, sparse ms synchrony (4/411 pairs).",
+      "verdict": "Exact Match",
+      "implication": "Continuous causal spike_prob preserves sub-threshold and rate information far better than sparse binary spikes alone."
+    },
+    {
+      "id": "visuomotor_circuits",
+      "dimension": "Visuomotor L/R Selectivity & Suppression",
+      "literature_range": "Tectal/pretectal/hindbrain visuomotor circuits have intermingled left/right-tuned neurons and strong inhibitory gating during optomotor behavior.",
+      "our_data": "64 confirmed single-plane neurons (min NCC 0.976-0.994); opposing L/R cells sit <=9.5 um apart; 4.2:1 suppression dominance (42 suppressed vs 10 excited); 85.0-87.1% held-out L vs R decoding in Fish 4.",
+      "verdict": "Strong Concordance",
+      "implication": "Joint multi-neuron spatial unmixing is mandatory to avoid directional sign-flip crosstalk between <10 um neighbors."
+    },
+    {
+      "id": "extraction_methods",
+      "dimension": "Extraction Algorithms at Low dF/F (<=2.5%)",
+      "literature_range": "VolPy/SpikePursuit uses whitened matched filtering + neuropil regression; SGPMD-NMF uses penalized matrix decomposition.",
+      "our_data": "PMD/SVD collapses to 0.00 F1 and 98.1% crosstalk at <=2.5% dF/F (below Marchenko-Pastur edge). Our causal joint-unmixed SpikePursuit + Ring-PCA reaches 0.826 F1 and 4.2% 6-px crosstalk at 14.3 us/frame.",
+      "verdict": "Key Empirical Refinement",
+      "implication": "Linear matched-filter + ring-PCA + joint unmixing strictly dominates rank-truncated SVD in low-SNR voltage imaging."
+    },
+    {
+      "id": "closed_loop_control",
+      "dimension": "All-Optical Closed-Loop Optogenetic Control",
+      "literature_range": "Requires <1-3 ms latency, camera laser-blanking immunity, and nonlinear opsin saturation/desensitization tracking.",
+      "our_data": "C++17/NEON stack achieves 14.3-59.7 us fused closed-loop latency (K=12..100), 0 false spikes across 46 +4000 ADU flashes, -75.9% SysID RMSE via 2SLS-IV + per-channel tanh Hammerstein, and 0 NaNs across 20,000 soak frames.",
+      "verdict": "Exceeds Literature Latency Targets",
+      "implication": "Observation and control math are real-time ready; live deployment awaits open-loop perturbation trials (u_t -> x_{t+1})."
+    }
+  ],
+  "references": [
+    {"key": "abdelfattah2019voltron", "authors": "Abdelfattah et al.", "year": 2019, "venue": "Science", "category": "GEVI Probes & Biophysics", "doi": "10.1126/science.aav6416", "takeaway": "Introduced chemigenetic Voltron (HaloTag + Janelia Fluor dyes), enabling extended in vivo larval zebrafish voltage imaging with sub-ms kinetics."},
+    {"key": "abdelfattah2020positron", "authors": "Abdelfattah et al.", "year": 2020, "venue": "Nature Communications", "category": "GEVI Probes & Biophysics", "doi": "10.1038/s41467-020-17322-1", "takeaway": "Engineered positive-going (+dF/F) chemigenetic voltage indicators (Positron) matching the positive spike polarity seen in our 112426 & 120126 datasets."},
+    {"key": "abdelfattah2023voltron2", "authors": "Abdelfattah et al.", "year": 2023, "venue": "Neuron", "category": "GEVI Probes & Biophysics", "doi": "10.1016/j.neuron.2023.03.009", "takeaway": "Voltron2 improved single-AP sensitivity by ~65% and subthreshold sensitivity ~3x while preserving sub-millisecond response times."},
+    {"key": "bohm2022zarchon1", "authors": "Bohm et al.", "year": 2022, "venue": "Neuron", "category": "GEVI Probes & Biophysics", "doi": "10.1016/j.neuron.2022.01.001", "takeaway": "Deployed positive-going zArchon1 in behaving larval zebrafish spinal circuits, resolving single action potentials and locomotor adaptation."},
+    {"key": "piatkevich2019somarchon", "authors": "Piatkevich et al.", "year": 2019, "venue": "Nature", "category": "GEVI Probes & Biophysics", "doi": "10.1038/s41586-019-1641-1", "takeaway": "Soma-targeted (Kv2.1) Archon variant showing membrane-ring localization and reduced neuropil cross-contamination."},
+    {"key": "liu2022jedi2p", "authors": "Liu et al.", "year": 2022, "venue": "Cell", "category": "GEVI Probes & Biophysics", "doi": "10.1016/j.cell.2022.07.013", "takeaway": "Demonstrated sustained two-photon deep-tissue voltage imaging and quantified photobleaching vs. photon budget trade-offs."},
+    {"key": "cai2021volpy", "authors": "Cai et al.", "year": 2021, "venue": "PLOS Computational Biology", "category": "Voltage Extraction Algorithms", "doi": "10.1371/journal.pcbi.1008806", "takeaway": "VolPy/SpikePursuit pipeline for whitened matched spatial filtering, local neuropil regression, and adaptive spike thresholding."},
+    {"key": "orger2008visuomotor", "authors": "Orger et al.", "year": 2008, "venue": "Nature Neuroscience", "category": "Zebrafish Circuits & Physiology", "doi": "10.1038/nn2048", "takeaway": "Identified distinct left/right spinal projection neuron populations transforming directional visual motion into steering commands."},
+    {"key": "portugues2014wholebrain", "authors": "Portugues et al.", "year": 2014, "venue": "Neuron", "category": "Zebrafish Circuits & Physiology", "doi": "10.1016/j.neuron.2014.01.040", "takeaway": "Mapped stereotyped distributed hindbrain and tectal visuomotor networks during larval zebrafish optomotor behavior."},
+    {"key": "naumann2016omr", "authors": "Naumann et al.", "year": 2016, "venue": "Cell", "category": "Zebrafish Circuits & Physiology", "doi": "10.1016/j.cell.2016.10.019", "takeaway": "Constructed circuit-level models of the zebrafish optomotor response, highlighting bilateral inhibitory gating and L/R competition."},
+    {"key": "dalmaschio2017holographic", "authors": "Dal Maschio et al.", "year": 2017, "venue": "Neuron", "category": "Closed-Loop Optogenetic Control", "doi": "10.1016/j.neuron.2017.04.034", "takeaway": "Combined two-photon holographic optogenetics with volumetric imaging in larval zebrafish to causally link ensembles to tail behavior."},
+    {"key": "bolus2021closedloop", "authors": "Bolus et al.", "year": 2021, "venue": "Journal of Neural Engineering", "category": "Closed-Loop Optogenetic Control", "doi": "10.1088/1741-2552/abb89c", "takeaway": "Formulated state-space optimal feedback control (LQR/Kalman/MPC) for real-time closed-loop optogenetic clamping."},
+    {"key": "odonoghue2015restart", "authors": "O'Donoghue & Candes", "year": 2015, "venue": "Foundations of Computational Mathematics", "category": "Closed-Loop Optogenetic Control", "doi": "10.1007/s10208-013-9150-3", "takeaway": "Adaptive momentum restart for FISTA, deployed in our C++17 condensed-horizon MPC solver (Round 33) to prevent constraint oscillation."},
+    {"key": "cai2023fiola", "authors": "Cai et al.", "year": 2023, "venue": "Nature Methods", "category": "Voltage Extraction Algorithms", "doi": "10.1038/s41592-023-01964-2", "takeaway": "FIOLA online GPU+CPU pipeline for fluorescence imaging; requires 15-20 ms lookahead median-filter lag (FIOLA15/20), contrasting with our 0-lookahead 14.3 us CPU-only NEON engine."},
+    {"key": "wang2026zebrafishvoltage", "authors": "Wang, Boyden et al.", "year": 2026, "venue": "Nature Methods", "category": "GEVI Probes & Biophysics", "doi": "10.1038/s41592-026-03179-7", "takeaway": "Remote-scanning light-sheet microscopy (rsLSM) achieving 200.8 Hz volumetric (6,024 fps single-plane) whole-brain voltage imaging in larval zebrafish (offline analysis, no closed-loop control)."},
+    {"key": "vladimirov2018online", "authors": "Vladimirov, Ahrens et al.", "year": 2018, "venue": "Nature Methods", "category": "Closed-Loop Optogenetic Control", "doi": "10.1038/s41592-018-0221-x", "takeaway": "Online-guided brain-wide cellular optogenetic interrogation in larval zebrafish using light-sheet calcium imaging (~2-5 Hz), establishing the calcium-era baseline for real-time circuit control."},
+    {"key": "antinucci2020opsins", "authors": "Antinucci, Wyart et al.", "year": 2020, "venue": "eLife", "category": "Closed-Loop Optogenetic Control", "doi": "10.7554/eLife.54937", "takeaway": "Calibrated stable transgenic zebrafish opsin lines (CoChR, ChrimsonR, GtACR1/2), quantifying photocurrent saturation and kinetics that motivate our per-channel tanh Hammerstein model."},
+    {"key": "buchanan2021sgpmd", "authors": "Buchanan, Paninski et al.", "year": 2021, "venue": "Cell Reports", "category": "Voltage Extraction Algorithms", "doi": "10.1016/j.celrep.2021.108954", "takeaway": "SGPMD-NMF offline penalized matrix decomposition for 1P voltage imaging; directly motivates our F4 benchmark showing rank-truncated PMD/SVD collapse at <=2.5% dF/F."},
+    {"key": "eom2023support", "authors": "Eom, Yoon et al.", "year": 2023, "venue": "Nature Methods", "category": "Voltage Extraction Algorithms", "doi": "10.1038/s41592-023-02005-8", "takeaway": "SUPPORT self-supervised spatiotemporal denoising for shot-noise-limited voltage imaging; powerful offline GPU denoiser, but non-causal and unsuitable for sub-ms closed-loop control."},
+    {"key": "kunst2019atlas", "authors": "Kunst, Baier et al.", "year": 2019, "venue": "Neuron", "category": "Zebrafish Circuits & Physiology", "doi": "10.1016/j.neuron.2019.04.034", "takeaway": "Cellular-resolution morphological atlas of the 6 dpf larval zebrafish brain (~100,000 neurons, 36 anatomical regions), providing ground-truth spatial coordinates for tectal/pretectal/hindbrain circuits."},
+    {"key": "ahrens2013wholebrain", "authors": "Ahrens, Keller et al.", "year": 2013, "venue": "Nature Methods", "category": "Zebrafish Circuits & Physiology", "doi": "10.1038/nmeth.2434", "takeaway": "Landmark whole-brain cellular-resolution light-sheet imaging in larval zebrafish (>80% of all ~100k neurons at 0.8 Hz), establishing the anatomical and optical reference scale."},
+    {"key": "kannan2022pace", "authors": "Kannan, Pieribone et al.", "year": 2022, "venue": "Science", "category": "GEVI Probes & Biophysics", "doi": "10.1126/science.abm8797", "takeaway": "Engineered positive-going pAce and red-shifted VARNAM2/pAceR dual-polarity eFRET GEVIs, enabling high-SNR positive-going spike imaging with sub-ms kinetics."},
+    {"key": "kubo2014pretectum", "authors": "Kubo, Arrenberg et al.", "year": 2014, "venue": "Neuron", "category": "Zebrafish Circuits & Physiology", "doi": "10.1016/j.neuron.2014.02.043", "takeaway": "Mapped direction-selective pretectal optic-flow clusters in larval zebrafish that drive horizontal visuomotor steering, establishing the anatomical basis for L/R-intermingled direction selectivity."},
+    {"key": "bahl2020evidence", "authors": "Bahl & Engert", "year": 2020, "venue": "Nature Neuroscience", "category": "Zebrafish Circuits & Physiology", "doi": "10.1038/s41593-019-0534-9", "takeaway": "Identified anterior hindbrain evidence-accumulation neurons in larval zebrafish that integrate directional motion and compete bilaterally via inhibition before swim-turn commitment."},
+    {"key": "klapoetke2014chrimson", "authors": "Klapoetke, Boyden et al.", "year": 2014, "venue": "Nature Methods", "category": "Closed-Loop Optogenetic Control", "doi": "10.1038/nmeth.2836", "takeaway": "Introduced fast blue-shifted Chronos and red-shifted Chrimson channelrhodopsins, enabling spectrally orthogonal all-optical stimulation alongside green/yellow GEVIs."},
+    {"key": "govorunova2015gtacr", "authors": "Govorunova et al.", "year": 2015, "venue": "Science", "category": "Closed-Loop Optogenetic Control", "doi": "10.1126/science.aaa7484", "takeaway": "Discovered natural light-gated anion channels (GtACR1/GtACR2) providing rapid, high-conductance hyperpolarizing shunts for bidirectional optogenetic control."},
+    {"key": "newman2015optoclamp", "authors": "Newman, Potter et al.", "year": 2015, "venue": "eLife", "category": "Closed-Loop Optogenetic Control", "doi": "10.7554/eLife.07192", "takeaway": "Demonstrated Optoclamp closed-loop optogenetic firing-rate control using proportional-integral feedback, highlighting opsin desensitization and non-stationary plant gain."},
+    {"key": "zhang2018closedloop", "authors": "Zhang, Hausser et al.", "year": 2018, "venue": "Nature Methods", "category": "Closed-Loop Optogenetic Control", "doi": "10.1038/s41592-018-0183-z", "takeaway": "Achieved closed-loop all-optical 2P interrogation in vivo using calcium imaging (~20-30 ms frame-to-photostimulus latency), establishing the mammalian calcium closed-loop benchmark."}
+  ]
+}

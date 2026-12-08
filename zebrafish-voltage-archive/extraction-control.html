@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Extraction &amp; Inverse Control — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link active" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Extraction &amp; Inverse Control</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Real-Time C++17 Extraction &amp; Inverse-Control Architecture</h1>
+        <p class="lead">
+          Mathematical formulation of our Apple Silicon ARM64 NEON observation and closed-loop optogenetic
+          control stack (<code>realtime_voltage_engine.cpp</code>, <code>fast_discovery.cpp</code>,
+          <code>realtime_runtime.cpp</code>, and <code>perturbation_protocol.py</code>).
+        </p>
+
+        <h2 id="discovery">1. L1-Resident Full-FOV Unsupervised Discovery</h2>
+        <p>Full-FOV discovery streams each camera frame row-by-row through an \(85\text{ KB}\) L1-cache-resident rolling ring buffer to compute a zero-sum Difference-of-Boxes (\(r_{\text{in}} = 4\), \(r_{\text{out}} = 11\)), temporal matched filter, and Winsorized mirror-asymmetry exceedance:</p>
+        $$z_{\text{pos}}(x,y) = \max\!\left(0,\ \sqrt{\sum_t \min(\max(0, z_t - 2.8), 5)^2} - \sqrt{\sum_t \min(\max(0, -z_t - 2.8), 5)^2}\right)$$
+        <p>Symmetric \(2\text{ Hz}\) cardiac and motion oscillations cancel identically (\(z_{\text{pos}} \approx z_{\text{neg}}\)), achieving <strong>11,726–14,087 fps</strong> on <code>3000 &times; 555 &times; 531</code> raw <code>uint16</code> stacks with <code>0</code> false positives.</p>
+
+        <h2 id="online-extraction">2. Strictly Causal Joint-Unmixed Online Extraction</h2>
+        <p>Offline calibration (<code>0.105 s</code> for 25 neurons &times; 3,000 frames) folds explicit local ring-mean subtraction, 1-PC matrix-free ring-PCA, shot-noise-weighted SpikePursuit, joint spatial unmixing (\(\lambda = 0.12\)), and non-negative drift decorrelation into a single sparse CSR weight matrix \(W \in \mathbb{R}^{K \times P_{\text{act}}}\). Online per-frame execution runs in 4-wide NEON with zero heap allocations:</p>
+        $$\frac{\Delta F}{F_0}(t) = \frac{I_t - F_0(t)}{\max(F_0(t) - I_{\text{off}}, 50)}, \qquad F_0(t+1) = (1 - \alpha_{\text{eff}}) F_0(t) + \alpha_{\text{eff}} I_t$$
+        <p>where \(\alpha_{\text{eff}} = \max(\alpha_{F_0}, 1/t)\) for \(t \le 30\) eliminates single-frame shot-noise cold-start bias (Round 13, \(+0.065\) F1). Causal 3-tap FIR filtering and spike-masked EMA/MAD normalization (\(\alpha_m = 0.005, \alpha_v = 0.002\), initialized from calibration \(\text{MAD}^2\)) emit calibrated \(z_t\) and continuous <code>spike_prob</code> \(p_t = \sigma(1.5(z_t - \theta_k))\) in <strong>14.3–59.7 &mu;s/frame</strong>.</p>
+
+        <h2 id="sysid-mpc">3. Blanking-Aware 2SLS-IV Hammerstein SysID &amp; Adaptive Kalman-MPC</h2>
+        <p>To eliminate Errors-in-Variables attenuation bias on \(A\) under \(\sigma = 0.35\) optical shot noise, open-loop perturbation identification projects noisy states \(S_t\) onto causal instruments \(Z_t = [S_{t-1}, f(U_{t-1}), 1]\) over non-blanked transitions (<code>valid_mask</code>), with adaptive weak-instrument Stage-2 ridge and 2-sweep coordinate descent for per-channel opsin saturation \(f_j(u_j) = u_{\text{sat},j}\tanh(u_j / u_{\text{sat},j})\):</p>
+        $$x_{t+1} = A x_t + B\, f(u_t) + c, \qquad \hat{x}_{t|t} = \begin{cases} \hat{x}_{t|t-1} & \text{if stim-blanked} \\ (1 - K_g)\hat{x}_{t|t-1} + K_g y_t & \text{otherwise} \end{cases}$$
+        <p>Online PSD-safe RLS tracks photobleaching rundown on \((B, c)\) with an <strong>idle-excitation covariance guard</strong> (\(\lambda_{\text{eff}} = \max(\lambda, 0.999)\) when \(\|f(u)\|^2 &lt; 10^{-4}\)) and zero-allocation Toeplitz recondensation, feeding a warm-started condensed-horizon FISTA solver with O'Donoghue–Cand&egrave;s adaptive momentum restart and analytic inverse-Hammerstein projection.</p>
+    
+        <nav class="pager">
+          <a href="datasets-audit.html">&larr; Datasets Audit (112426 &amp; 120126)</a>
+          <a href="optimization-campaign.html">200-Round Optimization (R1–R200) &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#discovery">1. L1-Resident Discovery</a>
+      <a href="#online-extraction">2. Online Extraction</a>
+      <a href="#sysid-mpc">3. 2SLS-IV &amp; Kalman-MPC</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

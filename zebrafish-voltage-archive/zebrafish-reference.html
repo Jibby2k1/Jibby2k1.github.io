@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zebrafish Reference &amp; Novelty — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body data-filter-tables="1">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link active" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>Zebrafish Reference &amp; Novelty</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>Larval Zebrafish Deep Reference &amp; Innovation Frontier</h1>
+        <p class="lead">
+          A quantitative reference of larval zebrafish (5&ndash;7 dpf) neurobiology, GEVIs, opsins, and
+          real-time voltage pipelines &mdash; paired with an explicit <strong>Novelty Frontier Matrix</strong>
+          distinguishing established physiology from genuine innovations already demonstrated on our side
+          versus the next open experimental breakthrough.
+        </p>
+
+        <div class="admonition tip">
+          <div class="admonition-title">Where Are We Innovating Today?</div>
+          <strong>In our biological data (<code>112426</code> &amp; <code>120126</code>):</strong> We have faithfully validated known larval zebrafish voltage physiology (not yet recorded live closed-loop perturbation data), while empirically documenting the exact low-\(\Delta F/F\) (\(\le 2.6\%\)) failure boundary of rank-truncated PMD/SVD.<br/>
+          <strong>In our algorithmic &amp; systems stack:</strong> We are innovating directly at the frontier &mdash; strictly causal (0-lookahead) <code>14.3&ndash;68.7 &mu;s</code> CPU-only NEON extraction (~1,000&times; lower lag than FIOLA15/20's 15&ndash;20 ms lookahead), <code>0.36 s</code> cardiac-cancelling unsupervised discovery, and blanking-aware 2SLS-IV Hammerstein RLS-MPC.<br/>
+          <strong>Open Scientific Frontier (Not Yet Observed):</strong> Live millisecond-scale closed-loop all-optical voltage control in an awake larval zebrafish (all published closed-loop zebrafish optogenetics to date operate at ~200&ndash;500 ms calcium timescales).
+        </div>
+
+        <h2 id="novelty-frontier">1. Novelty &amp; Innovation Frontier Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Research / Engineering Axis</th><th>Innovation Status</th><th>Observed on Our Side?</th><th>Scientific Significance</th></tr></thead>
+            <tbody><tr><td><strong>Larval zebrafish biophysical &amp; circuit observables (112426 &amp; 120126)</strong></td><td><span class='badge blue'>Established &amp; Validated</span></td><td>Yes — verified across 8/8 dimensions (PTC shot noise, +dF/F kinetics, 1.63-2.28 Hz cardiac PSD, ~5 um rings, 64 L/R neurons, rundown).</td><td><small>Confirms our data are physically authentic larval zebrafish voltage recordings rather than artifactual or atypical outliers.</small></td></tr><tr><td><strong>Failure boundary of rank-truncated PMD/SVD below &lt;=2.5% dF/F</strong></td><td><span class='badge '>Empirical Innovation (Observed)</span></td><td>Yes — quantified on real 120126-matched regimes: PMD/SVD (F4) drops to 0.00 F1 &amp; 98.1% crosstalk, whereas linear matched-filter + Ring-PCA + joint unmixing holds 0.826 F1 &amp; 4.2% crosstalk.</td><td><small>Directly contradicts the assumption that offline SVD denoisers universally improve low-SNR 1P zebrafish voltage extraction.</small></td></tr><tr><td><strong>Sub-100 us strictly causal (0-lookahead) CPU-only voltage extraction</strong></td><td><span class='badge '>Systems Innovation (Demonstrated)</span></td><td>Yes — 14.3 us p50 on real 1 kHz 112426 and 68.7 us for K=100 @ 2 kHz on Apple Silicon NEON (~1,000x lower lag than FIOLA15/20&#x27;s 15-20 ms lookahead).</td><td><small>Eliminates GPU dependency and multi-frame lookahead lag, leaving &gt;93% of a 1 ms frame budget for optogenetic feedback.</small></td></tr><tr><td><strong>Sub-second (0.36 s) unsupervised full-FOV discovery with cardiac cancellation</strong></td><td><span class='badge '>Algorithmic Innovation (Demonstrated)</span></td><td>Yes — 11,726-14,087 fps L1-resident NEON Winsorized mirror-asymmetry discovery cancels symmetric 2 Hz cardiac oscillations algebraically (0 FPs, no pre-trained U-Net).</td><td><small>Enables walk-up cold-start deployment on a fresh fish in &lt;0.4 seconds before photobleaching degrades SNR.</small></td></tr><tr><td><strong>Blanking-aware 2SLS-IV + per-channel tanh Hammerstein SysID &amp; O(H^2) Toeplitz RLS-MPC</strong></td><td><span class='badge '>Control Innovation (Digital-Twin Verified)</span></td><td>Yes (in realistic zebrafish digital twin &amp; native NEON benchmarks) — -75.9% closed-loop RMSE vs OLS, 0 false spikes during +4000 ADU laser flashes, 0 NaNs over 20k soak frames, and -52.5% to -57.5% faster RLS recondensation (216.9 us at K=50, H=8; 46.3 us at K=25, H=8) via exact O(H^2) reverse-cumulative Toeplitz Hessian + 4-pipe NEON fast_dot.</td><td><small>Unifies optical shot-noise EIV debiasing, laser-blanking immunity, opsin saturation, and photobleaching rundown tracking in a sub-millisecond real-time controller even at K=50-100 neurons.</small></td></tr><tr><td><strong>In vivo low-SNR (Fish 1) bootstrap bottleneck, &lt;15 px crosstalk decay &amp; threshold-clipping rundown</strong></td><td><span class='badge '>Empirical Innovation (Observed)</span></td><td>Yes — across all 22 real 120126 recordings (179 site instances, 1,465 pairs): 75% of Fish 1 low-bootstrap sites fail on time_reg margin (lifted +16.9% SNR via causal 3-tap FIR); fast (&gt;5 Hz) crosstalk decays sharply from |r|=0.266 (&lt;8 px) &amp; 0.125 (8-15 px) to 0.014 (&gt;30 px); Rep 1-&gt;2 rundown is -43.8% site-count threshold clipping while surviving-site SNR stays flat (+3.5%).</td><td><small>Quantifies the exact physical boundaries for joint unmixing radius (&lt;15 px), causal matched-filter gain (+13-17% across all 4 fish), and adaptive threshold/RLS tracking during photobleaching.</small></td></tr><tr><td><strong>Live millisecond-scale closed-loop all-optical voltage control in awake larval zebrafish</strong></td><td><span class='badge amber'>Open Scientific Frontier (NOT YET OBSERVED)</span></td><td>Not yet — requires live wet-lab open-loop perturbation (u_t -&gt; x_{t+1}) and closed-loop SLM/AOM photostimulation on an awake larval zebrafish.</td><td><small>All published closed-loop zebrafish optogenetics to date operate at calcium timescales (200-500 ms). Achieving millisecond-scale closed-loop voltage clamping/steering in vivo will be a landmark publication-grade first.</small></td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 id="sota-comparison">2. Real-Time Voltage &amp; Closed-Loop SOTA Comparison</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>System / Study</th><th>Causality</th><th>Latency / Speed</th><th>Hardware</th><th>Closed-Loop Control</th></tr></thead>
+            <tbody><tr><td><strong>VolPy / SpikePursuit (Cai 2021)</strong></td><td>Non-causal (full trace)</td><td>Minutes / recording</td><td>CPU / GPU (Python)</td><td>No</td></tr><tr><td><strong>SGPMD-NMF (Buchanan 2021)</strong></td><td>Non-causal (SVD/PMD)</td><td>Minutes / recording (fails &lt;=2.5% dF/F)</td><td>CPU / GPU</td><td>No</td></tr><tr><td><strong>SUPPORT (Eom 2023)</strong></td><td>Non-causal (3D CNN)</td><td>Offline GPU inference</td><td>Discrete GPU</td><td>No</td></tr><tr><td><strong>FIOLA15 / FIOLA20 (Cai 2023)</strong></td><td>Lookahead (4-8 future frames)</td><td>15-20 ms algorithmic lag</td><td>GPU + CPU</td><td>Partial (high lag for ms spikes)</td></tr><tr><td><strong>Vladimirov et al. (2018)</strong></td><td>Causal (calcium, ~2-5 Hz)</td><td>~200-500 ms (Ca2+ kinetics)</td><td>Light-sheet + GPU cluster</td><td>Yes (calcium timescale only)</td></tr><tr><td><strong>Zhang, Hausser et al. (2018)</strong></td><td>Causal (calcium, 30 Hz)</td><td>~20-30 ms loop (Ca2+ kinetics)</td><td>2P resonant scan + SLM</td><td>Yes (calcium timescale only)</td></tr><tr><td><strong>rsLSM Whole-Brain (Wang &amp; Boyden 2026)</strong></td><td>Offline analysis</td><td>200.8 Hz volume (6,024 fps cam), offline</td><td>Custom remote-scanning light-sheet</td><td>No</td></tr><tr style='background: rgba(13,148,136,0.08);'><td><strong>NeuRev-Workbench (Ours, 409dd0f)</strong></td><td>Strictly causal (0 lookahead)</td><td>14.3 us p50 (real 1 kHz) / 68.7 us (K=100 @ 2 kHz); 0.36 s cold-start</td><td>CPU-only C++17 / ARM64 NEON (zero GPU)</td><td>Yes (Blanking-aware 2SLS-IV + Hammerstein RLS-MPC, verified in digital twin)</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 id="zf-constants">3. Larval Zebrafish (5&ndash;7 dpf) Quantitative Reference Constants</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Domain &amp; Parameter</th><th>Published Quantitative Value</th><th>Source</th><th>Relevance to NeuRev-Workbench</th></tr></thead>
+            <tbody><tr><td><strong>Whole-Brain Scale</strong><br/><small>Brain dimensions &amp; neuron count (5-7 dpf)</small></td><td>~800 um (A-P) x 500 um (M-L) x 300 um (D-V); ~100,000 neurons across 36 major regions</td><td><small>Ahrens et al. 2013; Kunst et al. 2019</small></td><td>A single 555 x 531 px field-of-view captures a dense functional plane of tens to hundreds of active somata.</td></tr><tr><td><strong>Cellular Morphology</strong><br/><small>Soma diameter &amp; membrane-ring thickness</small></td><td>4-7 um soma diameter (tightly packed, often &lt;10 um center-to-center); Kv2.1 soma-targeted GEVIs peak on the plasma membrane ring</td><td><small>Kunst et al. 2019; Piatkevich et al. 2019</small></td><td>Matches our measured ~5 um ring peak (r = 0.5 um) and &lt;=9.5 um opposing L/R neighbor spacing, mandating joint spatial unmixing.</td></tr><tr><td><strong>Cardiovascular Physiology</strong><br/><small>Larval heartbeat frequency (22-28 C)</small></td><td>1.7-3.0 Hz (100-180 bpm); temperature-sensitive, creates brain-wide vascular pulsation and mechanical shift</td><td><small>Standard larval zebrafish physiology</small></td><td>Matches our measured 1.63-2.28 Hz PSD peaks (20x-186x above shot noise) in 112426; algebraically cancelled by zero-sum ring-mean subtraction and mirror-asymmetry discovery.</td></tr><tr><td><strong>Motor &amp; Behavioral Timescales</strong><br/><small>Swim bouts &amp; tail-beat frequency</small></td><td>Bout rate 0.5-2 Hz; bout duration 150-300 ms; tail-beat oscillation 20-40 Hz (25-50 ms/cycle)</td><td><small>Orger et al. 2008; Portugues et al. 2014; Bohm et al. 2022</small></td><td>Requires sub-5 ms closed-loop latency to intervene within a single tail-beat half-cycle (12-25 ms).</td></tr><tr><td><strong>Visuomotor Circuit Architecture</strong><br/><small>Retinotectal -&gt; Pretectum -&gt; Anterior Hindbrain / nMLF -&gt; Spinal chain</small></td><td>Direction-selective pretectal optic-flow clusters (Kubo 2014) feed anterior hindbrain evidence accumulators (Bahl &amp; Engert 2020) and bilateral inhibitory-gated nMLF steering neurons</td><td><small>Orger et al. 2008; Kubo et al. 2014; Portugues et al. 2014; Naumann et al. 2016; Bahl &amp; Engert 2020</small></td><td>Directly reflected in our 120126 cohort: 4.2:1 suppression dominance, intermingled L/R tuning, and 87.1% held-out causal L vs R decoding.</td></tr><tr><td><strong>Optical Properties &amp; Photon Budget</strong><br/><small>Tissue transparency &amp; 1 kHz sCMOS shot noise</small></td><td>Naturally transparent (n ~ 1.35-1.38); 1 ms exposure yields ~100-700 e-/px/frame, strictly shot-noise limited</td><td><small>Abdelfattah et al. 2019; Liu et al. 2022</small></td><td>Matches our PTC R^2 = 0.9993-0.9996 (g = 3.53 ADU/e-). Also sets the fundamental photobleaching tradeoff (8.43% in 20 s @ 1 kHz).</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 id="gevi-opsins">4. Zebrafish GEVI &amp; Optogenetic Actuator Compendium</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicator / Opsin</th><th>Class &amp; Polarity</th><th>Kinetics &amp; Amplitude</th><th>Larval Zebrafish Status</th></tr></thead>
+            <tbody><tr><td><strong>Positron / Positron2 / pAce</strong></td><td>Positive-going chemigenetic &amp; eFRET GEVIs (+dF/F)</td><td>+2 to +8% dF/F per AP; sub-ms to ~2 ms tau (pAce enables dual-polarity multiplexing)</td><td>Positron validated in vivo in zebrafish; matches positive polarity of 112426 &amp; 120126<br/><small>Key: <code>abdelfattah2020positron; kannan2022pace</code></small></td></tr><tr><td><strong>zArchon1</strong></td><td>Positive-going opsin GEVI (+dF/F, far-red)</td><td>+4 to +12% dF/F per AP; ~1-2 ms tau; requires high red illumination</td><td>Validated in behaving larval zebrafish spinal cord @ 1 kHz<br/><small>Key: <code>bohm2022zarchon1</code></small></td></tr><tr><td><strong>Voltron / Voltron2</strong></td><td>Negative-going chemigenetic GEVI (-dF/F)</td><td>-3 to -10% dF/F per AP; sub-ms tau; +65% sensitivity in Voltron2</td><td>Extensively validated in larval zebrafish (requires dye incubation)<br/><small>Key: <code>abdelfattah2023voltron2</code></small></td></tr><tr><td><strong>JEDI-2P / ASAP-family</strong></td><td>Negative-going GFP-based GEVI (-dF/F)</td><td>-5 to -15% dF/F; optimized for 2P deep-tissue imaging</td><td>Used in 2P/light-sheet voltage imaging; photobleaching sensitive at 1 kHz<br/><small>Key: <code>liu2022jedi2p</code></small></td></tr><tr><td><strong>CoChR / ChrimsonR / Chronos (Actuators)</strong></td><td>Excitatory channelrhodopsins (blue / red-shifted)</td><td>High photocurrent, saturating input-output curve; ChrimsonR pairs spectrally with green/blue imaging</td><td>Calibrated stable transgenic zebrafish lines (Antinucci et al. 2020; Klapoetke et al. 2014)<br/><small>Key: <code>antinucci2020opsins; klapoetke2014chrimson</code></small></td></tr><tr><td><strong>GtACR1 / GtACR2 (Actuators)</strong></td><td>Inhibitory anion channelrhodopsins</td><td>Strong hyperpolarizing shunt; rapid onset, slower off-kinetics</td><td>Calibrated stable zebrafish lines for bidirectional silencing (Govorunova et al. 2015; Antinucci et al. 2020)<br/><small>Key: <code>govorunova2015gtacr; antinucci2020opsins</code></small></td></tr></tbody>
+          </table>
+        </div>
+    
+        <nav class="pager">
+          <a href="intro.html">&larr; Welcome &amp; Synthesis</a>
+          <a href="literature-comparison.html">Literature vs. Our Data &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#novelty-frontier">1. Novelty Frontier</a>
+      <a href="#sota-comparison">2. Real-Time SOTA</a>
+      <a href="#zf-constants">3. Zebrafish Constants</a>
+      <a href="#gevi-opsins">4. GEVIs &amp; Opsins</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>200-Round Optimization (R1–R200) — Zebrafish Voltage Research Archive</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body data-filter-tables="1">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
+      <div class="nav-group">Overview</div>
+      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
+      <div class="nav-group">Research Findings</div>
+      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
+      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
+      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
+      <div class="nav-group">Systems &amp; Optimization</div>
+      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
+      <a class="nav-link active" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
+      <div class="nav-group">Archives</div>
+      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
+      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
+      <div class="nav-group">Downloads &amp; Links</div>
+      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
+      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
+      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
+      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <button id="menu-toggle" class="btn menu-btn">Menu</button>
+          <span>Zebrafish Voltage Research Archive / <strong>200-Round Optimization (R1–R200)</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn">Dark mode</button>
+        </div>
+      </header>
+
+      <main class="content">
+        
+        <h1>200-Round Autonomous Optimization Campaign (R1–R200)</h1>
+        <p class="lead">
+          Every round followed strict <strong>Discovery &rarr; Examination &rarr; Analysis &rarr; Optimization (Pareto-gated)</strong>.
+          Only strictly verified Pareto winners were promoted into production C++17 / Python; non-improving hypotheses were rejected and archived.
+        </p>
+
+        <figure>
+          <img src="assets/figures/fig_campaign_r1_to_r200.png" alt="200-Round Campaign Summary" />
+          <figcaption><strong>Figure 7.</strong> Full Round 1 &rarr; Round 200 Pareto trajectory: 12.7&times; cold-start speedup (4.57 s &rarr; 0.36 s), 5.2&times; causal extraction F1 gain, K=100 SPSC scaling at 2 kHz (0 drops), and -76% SysID RMSE + 20k-frame soak.</figcaption>
+        </figure>
+
+        <h2 id="milestones">Major Promoted Upgrades (R1–R200)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Round / Commit</th><th>Upgrade</th><th>Measured Impact</th></tr></thead>
+            <tbody>
+              <tr><td>R1–R6 (<code>9fd9a47</code>–<code>8e3977d</code>)</td><td>C12 spatial/temporal config, explicit ring-mean, STA shrinkage, <code>init_tr_var</code></td><td>Causal online F1 <code>0.160 &rarr; 0.747</code>; 0% positive neighbor crosstalk</td></tr>
+              <tr><td>R8 (<code>9154915</code>)</td><td>C++17 Adaptive Kalman State Estimator + PSD-safe RLS</td><td><code>-58.1%</code> composite cost, <code>-85.3%</code> action chatter under blanking</td></tr>
+              <tr><td>R9–R11 (<code>6f668ed</code>–<code>8d7c5c3</code>)</td><td>Native C++17 calibration prep, matrix-free PC1, L1-streaming fused NEON DoG</td><td>3 ms discovery <code>2.32 s &rarr; 1.09 s</code>; calibration <code>1.49 s &rarr; 0.68 s</code></td></tr>
+              <tr><td>R12 (<code>5cacc68</code>)</td><td>Hoisted bilinear NEON LK/gather + hoisted FISTA bounds &amp; early-stop</td><td>Motion extraction <code>-56.7%</code> (<code>40.8 &mu;s</code>); MPC <code>-34.7%</code> (<code>15.4 &mu;s</code>)</td></tr>
+              <tr><td>R13 (<code>46ad11a</code>)</td><td>Causal cumulative-mean <code>f0</code> warmup &amp; clean zero-sum <code>tr_mean</code> init</td><td>Eliminated +2.55&sigma; cold-start bias: F1 <code>0.747 &rarr; 0.812</code>, real <code>112426</code> <code>+10%</code></td></tr>
+              <tr><td>R15 &amp; R38 (<code>025bbab</code>, <code>8180864</code>)</td><td>Blanking-aware 2SLS-IV + per-channel <code>tanh</code> Hammerstein SysID</td><td>Closed-loop RMSE <code>0.709 &rarr; 0.171</code> (<code>-75.9%</code>); blanked SysID <code>-50.1%</code></td></tr>
+              <tr><td>R21–R26 (<code>d771524</code>, <code>80438c7</code>)</td><td><code>unmix_ridge=0.12</code>, zero-waste calib, 8-wide NEON Pass 1/2a discovery</td><td>Discovery <code>0.256 s</code> (<code>11,726 fps</code>); calib <code>0.105 s</code> (total cold-start <code>0.361 s</code>)</td></tr>
+              <tr><td>R33–R36 (<code>04b1436</code>)</td><td>O'Donoghue–Cand&egrave;s FISTA restart &amp; zero-alloc Toeplitz <code>recondense_B_c</code></td><td><code>K=50, H=8</code> RLS recondensation <code>328 &mu;s &rarr; 123 &mu;s</code> (<code>-62.5%</code>)</td></tr>
+              <tr><td>R54 &amp; R99 (<code>b3093fd</code>, <code>53b6496</code>)</td><td><code>gain_mean_alpha=0.005</code>, 5-step PC1, discovery <code>r_in=4 / r_out=11</code></td><td>Causal F1 <code>0.826</code> (<code>XT 4.2%</code>); discovery stress F1 <code>0.633 &rarr; 0.862</code> (<code>+36%</code>)</td></tr>
+              <tr><td>R154 &amp; R193–R198 (<code>c8d9e5d</code>, <code>409dd0f</code>)</td><td>Idle-excitation RLS covariance guard &amp; 20,000-frame multi-seed soak</td><td>Post-idle RMSE <code>-13.5%</code> to <code>-17.6%</code>; <code>0</code> NaNs across 20k frames; <code>K=100</code> SPSC <code>68.7 &mu;s</code></td></tr>
+              <tr><td>R201 (Cycle 201)</td><td>Exact \(O(H^2)\) reverse-cumulative Toeplitz Hessian, upper-triangular <code>g_lin</code> skip &amp; 4-pipe NEON <code>fast_dot</code></td><td>RLS recondensation <code>-52.5%</code> at <code>K=25, H=8</code> (<code>97.4 &rarr; 46.3 &mu;s</code>) &amp; <code>-57.5%</code> at <code>K=50, H=8</code> (<code>510.5 &rarr; 216.9 &mu;s</code>); MPC <code>act</code> p99 <code>-12.8%</code> to <code>-31.9%</code> (exact <code>1e-6</code> parity)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rejections">Notable Pareto Rejections (Documented So We Never Repeat Them)</h2>
+        <ul>
+          <li><strong>PMD / Gavish–Donoho SVD (F4):</strong> <code>0.00</code> F1 at &le;2.5% dF/F, 98.1% crosstalk.</li>
+          <li><strong>2D <code>float64</code> Summed-Area Table DoG (R9):</strong> Higher cache pressure &amp; serial prefix sums vs. L1-streaming separable NEON DoG.</li>
+          <li><strong>Riccati / Huber-VFF / Offset-Free DOB MPC (R10):</strong> Post-blanking gain spikes injected shot noise; DOB double-counted RLS <code>c_mean</code>.</li>
+          <li><strong>Anscombe dF/F &amp; Truncated-Gaussian Unbiasing (R7, R14):</strong> Lowered <code>rundown</code> recall on borderline spikes.</li>
+          <li><strong>Neighbor-Soma Ring Exclusion (R14):</strong> Doubled <code>6 px</code> crosstalk (<code>+35.6% &rarr; +66.5%</code>) because ring-PCA actively uses neighbor-soma ring pixels to regress out optical scatter.</li>
+          <li><strong><code>causal_taps = 4</code> (R17):</strong> Lifted F1 to <code>0.829</code> but tripped the strict <code>0.12</code> crosstalk gate (<code>0.136</code>).</li>
+        </ul>
+    
+        <nav class="pager">
+          <a href="extraction-control.html">&larr; Extraction &amp; Inverse Control</a>
+          <a href="references.html">Curated Literature &amp; BibTeX &rarr;</a>
+        </nav>
+      </main>
+    </div>
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#milestones">Promoted Upgrades</a>
+      <a href="#rejections">Pareto Rejections</a>
+    </aside>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
