@@ -176,7 +176,8 @@ aware of its surroundings.
 The research study compared the models first on held-out snapshots of one simulation (Case 13; the A0 and B
 rows there are the research pipeline's numbers from Lesson 05f, the others share one recipe). It then compared
 A0, B and C2 under one training setup (the same data, input features, splits, recipe and $R^2$) on all 48 DNS
-cases, each held out once from a model trained on the others. All of it is at fixed particle states.
+cases, each held out once from a model trained on the others. Tables 1–5 are at fixed particle states; table 6
+tests self-consistent refinement.
 
 ```{raw} html
 :file: ../demos/c2_results.html
@@ -197,6 +198,11 @@ Three readings:
   query-dependent inputs. Seeing the neighbourhood *from the query point* is consistent with shielding-like
   effects, but that mechanism has not been shown.
 
+Tables 5 and 6 above record what came next. A cheaper probe and a longer schedule bring C2 to 0.938. A periodic
+far-field head, aimed at the hardest dilute Re 60 cases, adds a little more: 0.941. In the tests that were run
+(frozen on Case 13 and one held-out split, trained on Case 13 only), self-consistent refinement, which helps A0 a
+lot, gave C2 nothing.
+
 ## 5. Why C2, and what is still open
 
 C2 is the architecture the project pursues because it:
@@ -211,12 +217,13 @@ C2 is the architecture the project pursues because it:
 
 Still open:
 
-- **Cost.** Training takes about ten times as long as B (2.7 h against 0.28 h per run), mostly in the probe.
-- **Refinement.** These comparisons use fixed particle states. A0 gains a lot from self-consistent refinement
-  (Part III). Whether C2 keeps its lead with refinement in the loop has not been tested; its context is cheap to
-  recompute at each Picard step.
+- **Cost.** Training takes about ten times as long as B (2.6–2.75 h for the current versions against 0.28 h
+  per run), mostly in the probe.
 - **Long wakes.** Dilute suspensions at Re 60 remain the hardest regime for B and C2 (A0's hardest cells are
-  the dense ones).
+  the dense ones). C2's remaining error there is mostly a smooth field on the scale of the whole periodic box.
+  The far-field head removed only about a tenth of it. That suggests, but does not show, that the missing
+  information is the flow's history rather than something visible in a single snapshot. Testing that would
+  need inputs from earlier times.
 - **Inputs.** Like A0 and B, C2 takes each particle's slip direction $\mathbf e_j$ as an input.
 - **Evidence.** All results are on development snapshots; the sealed test snapshots have not been used.
 
@@ -231,7 +238,9 @@ Still open:
   particle's context and, through the probe, that particle's neighbours as seen from the query point.
 - It obeys the same two symmetry rules as model B and is exactly O(3)-equivariant.
 - At fixed particle states, on 48 DNS cases held out from training (exploratory, 2 seeds), C2 reaches
-  $R^2 = 0.936$, against 0.898 for B and 0.711 for A0 without refinement, and beats B on every case.
+  $R^2 = 0.936$, against 0.898 for B and 0.711 for A0 without refinement, and beats B on every case. A
+  longer schedule and a periodic far-field head bring it to 0.941. In limited tests, self-consistent refinement
+  did not help it.
 
 ## Exercises
 

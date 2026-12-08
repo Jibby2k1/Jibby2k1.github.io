@@ -715,8 +715,9 @@ particle inside a smooth cutoff that scales with the mean particle spacing of th
 and it puts the interactions inside each field: a context transformer among particles and a probe that looks at
 each particle's neighbours from the query point. Under one training setup, at fixed particle states, on all 48 DNS
 cases held out from training, C2 reaches $R^2 = 0.936$, against 0.898 for B and 0.711 for A0 without refinement,
-and it beats B on every case. These are exploratory results on development snapshots; C2 has not yet been
-combined with refinement.
+and it beats B on every case. A longer schedule and a periodic far-field head later brought it to 0.941. In
+tests on Case 13 and one held-out split, self-consistent refinement did not improve it. These are exploratory
+results on development snapshots.
 :::
 
 For the record, here is how the research models compare on the DNS case behind the paper, with C2 from Lesson 05h for reference. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the footnotes: the A0 scores come from a tuned A0, the score without pair bias from a separately tuned model, and the C2 score from a different training recipe.

@@ -1452,8 +1452,9 @@ particle inside a smooth cutoff that scales with the mean particle spacing of th
 and it puts the interactions inside each field: a context transformer among particles and a probe that looks at
 each particle’s neighbours from the query point. Under one training setup, at fixed particle states, on all 48 DNS
 cases held out from training, C2 reaches <span class="math notranslate nohighlight">\(R^2 = 0.936\)</span>, against 0.898 for B and 0.711 for A0 without refinement,
-and it beats B on every case. These are exploratory results on development snapshots; C2 has not yet been
-combined with refinement.</p>
+and it beats B on every case. A longer schedule and a periodic far-field head later brought it to 0.941. In
+tests on Case 13 and one held-out split, self-consistent refinement did not improve it. These are exploratory
+results on development snapshots.</p>
 </div>
 <p>For the record, here is how the research models compare on the DNS case behind the paper, with C2 from Lesson 05h for reference. The control arm E is a plain transformer on raw coordinates, trained with random rotations and mirrors. Note the footnotes: the A0 scores come from a tuned A0, the score without pair bias from a separately tuned model, and the C2 score from a different training recipe.</p>
 <div class="dm-figure">
@@ -1467,7 +1468,7 @@ combined with refinement.</p>
       <tr><td><b>Equivariance</b></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-ok">exact</span></td><td><span class="dm-badge dm-b-no">approximate</span> (random rotations and mirrors in training)</td><td><span class="dm-badge dm-b-ok">exact</span></td></tr>
       <tr><td><b>Neighbours interact?</b></td><td>No: message j sees only neighbour j</td><td>Yes: attention over all M, steered by pair geometry</td><td>Yes: attention on raw coordinates (can learn geometry, not exactly symmetric)</td><td>Yes, inside each particle's field: a context among particles and a probe of each particle's neighbours</td></tr>
       <tr><td><b>Neighbour order</b></td><td>Sum over neighbours</td><td>Attention without positional encoding, then a sum</td><td>Same as B</td><td>Sum of one-particle fields over every particle within a smooth cutoff (a variable number of tokens)</td></tr>
-      <tr><td><b>Refinement needed?</b></td><td>Yes: fixed 0.760 → refined 0.870<sup>a</sup></td><td>No: fixed 0.962, refined 0.951</td><td>No: fixed 0.949, refined 0.924</td><td>Not tested yet</td></tr>
+      <tr><td><b>Refinement needed?</b></td><td>Yes: fixed 0.760 → refined 0.870<sup>a</sup></td><td>No: fixed 0.962, refined 0.951</td><td>No: fixed 0.949, refined 0.924</td><td>No: in the refinement study (Case 13, its own recipe), 0.962 fixed against 0.960 trained with refined states; frozen refinement makes it worse (Lesson 05h)</td></tr>
       <tr><td><b>Size</b></td><td>162,400 in the paper (M = 64); the scores here are from a tuned A0 with 396,800 (M = 96)<sup>a</sup></td><td>90,398 (M = 96)</td><td>235,107 (M = 96)</td><td>221,110 (105–164 tokens within 4 d)</td></tr>
       <tr><td><b>Case 13 dev R²</b>, best of fixed and refined (fixed: 8 seeds)</td><td>0.870 refined<sup>a</sup></td><td><b>0.962</b> fixed</td><td>0.949 fixed</td><td><b>0.972</b> fixed<sup>c</sup></td></tr>
     </tbody>
