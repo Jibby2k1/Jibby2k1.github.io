@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Datasets Audit (112426 &amp; 120126) — Zebrafish Voltage Research Archive</title>
+  <title>Inside the Recordings — Zebrafish Voltage Archive</title>
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -13,34 +13,31 @@
 <body>
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
-      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
-      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
-      <div class="nav-group">Overview</div>
-      <a class="nav-link" href="intro.html">Welcome &amp; Synthesis</a>
-      <div class="nav-group">Research Findings</div>
-      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
-      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
-      <a class="nav-link active" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
-      <div class="nav-group">Systems &amp; Optimization</div>
-      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
-      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
-      <div class="nav-group">Archives</div>
-      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
-      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
-      <div class="nav-group">Downloads &amp; Links</div>
-      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
-      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
-      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
-      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
-      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Living Research Essay &amp; Technical Archive</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter this page..." />
+      <div class="nav-group">The Story</div>
+      <a class="nav-link" href="intro.html">Overview &amp; Story</a>
+      <a class="nav-link" href="zebrafish-reference.html">Why Zebrafish &amp; What&#x27;s New</a>
+      <a class="nav-link" href="literature-comparison.html">How Our Data Compares</a>
+      <a class="nav-link active" href="datasets-audit.html">Inside the Recordings</a>
+      <div class="nav-group">The Engine</div>
+      <a class="nav-link" href="extraction-control.html">How the Engine Works</a>
+      <a class="nav-link" href="optimization-campaign.html">201 Rounds of Engineering</a>
+      <div class="nav-group">Technical Archive</div>
+      <a class="nav-link" href="references.html">Literature Library (28 Papers)</a>
+      <a class="nav-link" href="reproducibility.html">Raw Metrics, Code &amp; Downloads</a>
+      <div class="nav-group">Quick Links</div>
+      <a class="nav-link" href="assets/references.bib" download>BibTeX Library (.bib)</a>
+      <a class="nav-link" href="reproducibility.html#downloads">All JSON Data Archives</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">Back to raulv.dev &nearr;</a>
     </aside>
 
     <div class="main-wrap">
       <header class="topbar">
         <div>
           <button id="menu-toggle" class="btn menu-btn">Menu</button>
-          <span>Zebrafish Voltage Research Archive / <strong>Datasets Audit (112426 &amp; 120126)</strong></span>
+          <span>Zebrafish Voltage Archive / <strong>Inside the Recordings</strong></span>
         </div>
         <div class="topbar-actions">
           <button id="theme-toggle" class="btn">Dark mode</button>
@@ -49,57 +46,100 @@
 
       <main class="content">
         
-        <h1>Multi-Level Audit of Our Zebrafish Datasets (<code>112426</code> &amp; <code>120126</code>)</h1>
+        <div class="kicker">Visual Data Tour</div>
+        <h1>Inside Our Zebrafish Recordings</h1>
         <p class="lead">
-          Four-level forensic characterization across 25 single-plane recordings:
-          <strong>112426</strong> (3 spontaneous recordings, 1 ms &amp; 3 ms, 37,301 frames) and
-          <strong>120126</strong> (4 fish, 22 recordings across <code>spon</code>, <code>left</code>, <code>right</code> &times; 2 replicates, ~129 GiB raw).
+          We audited 25 high-speed single-plane movies across two cohorts (~129 GiB of raw camera data):
+          a fast spontaneous session (<code>112426</code>, up to 1,000 fps) and a four-fish visual-steering
+          cohort (<code>120126</code>, spontaneous plus leftward and rightward visual motion).
         </p>
 
-        <h2 id="level1">Level 1: Pixel &amp; Optical Physics (PTC)</h2>
-        <p>All four audited stacks collapse onto a single shot-noise-limited Photon Transfer Curve (PTC) with \(R^2 = 0.9993\text{--}0.9996\), constant sCMOS gain \(g \approx 3.53\text{ ADU}/e^-\), read noise \(0.36\text{--}2.2\ e^-\), and spatially white noise (adjacent-pixel correlation \(&lt; 1.4\%\)).</p>
+        <h2 id="level1">1. From Individual Photons to Brain-Wide Ripples</h2>
+        <p>
+          At the pixel level, the camera is remarkably clean: noise is dominated by the fundamental physics of
+          counting individual photons rather than electronic artifacts, and neighboring pixels are virtually
+          uncorrelated. At the whole-frame level, however, a strong 2 Hz heartbeat wave and gradual focus drift
+          dominate the raw movie &mdash; explaining why simple brightness thresholding fails without local spatial
+          background removal.
+        </p>
         <figure>
           <img src="assets/figures/fig1_pixel_optical_audit.png" alt="Level 1 Pixel Optical Audit" />
-          <figcaption><strong>Figure 2 (Level 1).</strong> Photon transfer curve, temporal power spectrum showing 2 Hz physiological peaks, adjacent-pixel noise whiteness, and photobleaching-to-focus-drift coupling.</figcaption>
+          <figcaption><strong>Figure 2.</strong> Photon transfer curve (shot-noise limit), 2 Hz heartbeat peak in the power spectrum, spatial noise whiteness, and photobleaching vs. focus drift.</figcaption>
         </figure>
 
-        <h2 id="level2">Level 2: Waveforms, Morphology &amp; Artifacts</h2>
-        <p>Peak-aligned spike-triggered averages partition the two sessions cleanly: <code>112426</code> displays \(3.0\text{ ms}\) symmetric spikes with a \(-10\%\) to \(-18\%\) afterhyperpolarization dip, whereas <code>120126</code> displays \(6\text{--}12\text{ ms}\) asymmetric bursts. Learned spatial footprints peak on a \(\sim 5\ \mu\text{m}\) membrane ring (\(r = 0.5\ \mu\text{m}\)).</p>
+        <h2 id="level2">2. What a Single Spike Looks Like</h2>
+        <p>
+          Every confirmed neuron lights up positively when it fires, with its brightest signal tracing a crisp
+          ~5-micron ring around the cell membrane. Interestingly, the two recording sessions capture two distinct
+          timescales: razor-sharp 3 ms action potentials (with a brief post-spike dip) in the 1 kHz session, and
+          broader 6&ndash;12 ms burst envelopes in the 333 Hz visuomotor cohort.
+        </p>
         <figure>
           <img src="assets/figures/fig2_lowlevel_waveforms_morphology.png" alt="Level 2 Waveforms and Morphology" />
-          <figcaption><strong>Figure 3 (Level 2).</strong> Spike-triggered waveform kinetics, (FWHM, amplitude) regime separation, membrane-ring radial profile, and travelling-band slow artifact variance.</figcaption>
+          <figcaption><strong>Figure 3.</strong> Average spike shapes across sessions, membrane-ring footprint profile, and slow travelling background bands.</figcaption>
         </figure>
 
-        <h2 id="level3">Level 3: Registered Single-Plane Circuits, Modulation &amp; Rundown</h2>
-        <p>Rigid registration locks each fish to a single plane (\(\min \text{NCC} = 0.976\text{--}0.994\)), yielding <strong>64 unique confirmed neurons</strong> (15 / 15 / 25 / 9). Opposing L/R direction-selective cells sit as close as \(9.5\ \mu\text{m}\), sensory modulation is \(4.2:1\) suppression-dominated, and Replicate 1 &rarr; 2 rundown spans \(-25\%\) to \(-72\%\).</p>
+        <h2 id="level3">3. Mapping 64 Steering Neurons &amp; Why Some Fade</h2>
+        <p>
+          Aligning each fish across repeated visual trials revealed <strong>64 confirmed single-plane neurons</strong>.
+          Cells that prefer leftward vs. rightward visual motion often sit right next to each other &mdash; sometimes
+          less than 10 microns apart &mdash; and visual stimuli suppress roughly four times as many neurons as they excite.
+        </p>
+        <p>
+          In our deep audit of all 22 recordings, we also uncovered three practical findings that directly shape our
+          software: (1) optical crosstalk between neighboring cells is sharp and local (strong inside 15 pixels, negligible
+          past 30 pixels); (2) genuine 4&ndash;12 Hz subthreshold brain rhythms sit clearly above the noise floor; and
+          (3) when recordings repeat, dimmer neurons drop below fixed cutoffs while brighter surviving neurons keep
+          nearly steady SNR &mdash; proving that adaptive online thresholds are essential.
+        </p>
         <figure>
           <img src="assets/figures/fig3_fish1_to_4_spatial_circuits.png" alt="Level 3 Spatial Circuits" />
-          <figcaption><strong>Figure 4 (Level 3a).</strong> Registered single-plane spatial topology of all 64 confirmed neurons across Fish 1–4 showing intermingled directional selectivity.</figcaption>
+          <figcaption><strong>Figure 4.</strong> Registered spatial maps of all 64 confirmed neurons across Fish 1&ndash;4, showing closely intermingled left- and right-selective cells.</figcaption>
         </figure>
         <figure>
           <img src="assets/figures/fig4_highlevel_modulation_rundown.png" alt="Level 3 Modulation and Rundown" />
-          <figcaption><strong>Figure 5 (Level 3b).</strong> Directional tuning, suppression dominance, Replicate 1 &rarr; 2 rundown, and Fano-factor regularity distributions.</figcaption>
+          <figcaption><strong>Figure 5.</strong> Directional selectivity, inhibitory suppression dominance, Replicate 1 &rarr; 2 rundown, and firing regularity.</figcaption>
         </figure>
 
-        <h2 id="level4">Level 4: 5-Family Extraction Tournament &amp; Control Readiness</h2>
+        <details class="tech-drawer">
+          <summary>Technical Details: 120126 Deep Physiology Audit (Fish 1 SNR, Crosstalk &amp; Rundown)</summary>
+          <div class="drawer-body">
+            <ul>
+              <li><strong>Optical Physics:</strong> PTC \(R^2 = 0.9993\text{--}0.9996\), gain \(g \approx 3.53\text{ ADU}/e^-\), read noise \(0.36\text{--}2.2\ e^-\), adjacent-pixel correlation &lt; 1.4%.</li>
+              <li><strong>Fish 1 Low-SNR Bootstrap Bottleneck:</strong> 36/59 Fish 1 instances sit in the <code>likely</code> tier (median SNR 2.113 vs. 2.789 in Fish 4), with 27/36 failing specifically on <code>time_reg</code> margin. A causal 3-tap matched FIR lifts Fish 1 event z-score by <strong>+16.88%</strong> (3.909 &rarr; 4.569).</li>
+              <li><strong>Subthreshold Spectra (post-ring):</strong> Cardiac 1.5&ndash;3.5 Hz suppressed to 0.15&ndash;0.31&times; HF floor; 4&ndash;12 Hz theta/delta excess stands at <strong>1.64&ndash;2.46&times;</strong> HF floor.</li>
+              <li><strong>Crosstalk vs. Distance (&gt;5 Hz, 1,465 pairs):</strong> <code>&lt;8 px</code> |r| = 0.2658, <code>8&ndash;15 px</code> = 0.1252, <code>15&ndash;30 px</code> = 0.0273, <code>30&ndash;60 px</code> = 0.0145.</li>
+              <li><strong>Replicate 1 &rarr; 2 Rundown (8 matched pairs):</strong> Detected site count drops <strong>-43.8%</strong>, while surviving-site rate (+0.4%), amplitude (+3.2%), and SNR (+3.5%) remain nearly flat.</li>
+            </ul>
+            <p>Full machine-readable audit: <a href="assets/real_120126_deep_physiology_audit.json" download><code>real_120126_deep_physiology_audit.json</code></a>.</p>
+          </div>
+        </details>
+
+        <h2 id="level4">4. Why Linear Matched Filtering Wins on Real Fish</h2>
+        <p>
+          When we pitted five families of extraction algorithms against realistic, low-amplitude zebrafish regimes,
+          rank-truncated SVD denoisers collapsed completely &mdash; mistaking dim spikes for noise. By contrast,
+          jointly unmixed linear matched filtering with local ring subtraction preserved individual spikes cleanly
+          while keeping neighbor crosstalk minimal.
+        </p>
         <figure>
           <img src="assets/figures/fig5_control_readiness_synthesis.png" alt="Level 4 Control Readiness Synthesis" />
-          <figcaption><strong>Figure 6 (Level 4).</strong> 5-family extraction comparison showing PMD-SVD collapse at low \(\Delta F/F\) vs. our joint-unmixed causal SpikePursuit + Ring-PCA extractor.</figcaption>
+          <figcaption><strong>Figure 6.</strong> Five-family extraction tournament comparing offline SVD/PMD against our causal joint-unmixed SpikePursuit + Ring-PCA extractor.</figcaption>
         </figure>
     
         <nav class="pager">
-          <a href="literature-comparison.html">&larr; Literature vs. Our Data</a>
-          <a href="extraction-control.html">Extraction &amp; Inverse Control &rarr;</a>
+          <a href="literature-comparison.html">&larr; How Our Data Compares</a>
+          <a href="extraction-control.html">How the Engine Works &rarr;</a>
         </nav>
       </main>
     </div>
 
     <aside class="toc">
       <div class="toc-title">On this page</div>
-      <a href="#level1">Level 1: Pixel &amp; PTC</a>
-      <a href="#level2">Level 2: Waveforms</a>
-      <a href="#level3">Level 3: Spatial Circuits</a>
-      <a href="#level4">Level 4: Control Readiness</a>
+      <a href="#level1">1. Photons &amp; Heartbeat</a>
+      <a href="#level2">2. Spike Shapes</a>
+      <a href="#level3">3. 64 Steering Neurons</a>
+      <a href="#level4">4. Why Linear Filters Win</a>
     </aside>
   </div>
   <script src="assets/app.js"></script>

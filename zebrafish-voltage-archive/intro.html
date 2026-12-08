@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Welcome &amp; Synthesis — Zebrafish Voltage Research Archive</title>
+  <title>Overview &amp; Story — Zebrafish Voltage Archive</title>
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -13,34 +13,31 @@
 <body>
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage Archive</span></div>
-      <div class="brand-sub">NeuRev-Workbench &middot; Literature &amp; Real-Time Control</div>
-      <input id="site-search" class="search-box" type="search" placeholder="Filter entries on this page..." />
-      <div class="nav-group">Overview</div>
-      <a class="nav-link active" href="intro.html">Welcome &amp; Synthesis</a>
-      <div class="nav-group">Research Findings</div>
-      <a class="nav-link" href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty</a>
-      <a class="nav-link" href="literature-comparison.html">Literature vs. Our Data</a>
-      <a class="nav-link" href="datasets-audit.html">Datasets Audit (112426 &amp; 120126)</a>
-      <div class="nav-group">Systems &amp; Optimization</div>
-      <a class="nav-link" href="extraction-control.html">Extraction &amp; Inverse Control</a>
-      <a class="nav-link" href="optimization-campaign.html">200-Round Optimization (R1–R200)</a>
-      <div class="nav-group">Archives</div>
-      <a class="nav-link" href="references.html">Curated Literature &amp; BibTeX</a>
-      <a class="nav-link" href="reproducibility.html">Code, Artifacts &amp; Downloads</a>
-      <div class="nav-group">Downloads &amp; Links</div>
-      <a class="nav-link" href="assets/references.bib" download>Download references.bib</a>
-      <a class="nav-link" href="assets/zebrafish_deep_reference.json" download>zebrafish_deep_reference.json</a>
-      <a class="nav-link" href="assets/literature_archive.json" download>literature_archive.json</a>
-      <a class="nav-link" href="assets/our_results_archive.json" download>our_results_archive.json</a>
-      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">raulv.dev &nearr;</a>
+      <div class="brand"><span class="brand-badge">ZV</span><span>Zebrafish Voltage</span></div>
+      <div class="brand-sub">NeuRev-Workbench &middot; Living Research Essay &amp; Technical Archive</div>
+      <input id="site-search" class="search-box" type="search" placeholder="Filter this page..." />
+      <div class="nav-group">The Story</div>
+      <a class="nav-link active" href="intro.html">Overview &amp; Story</a>
+      <a class="nav-link" href="zebrafish-reference.html">Why Zebrafish &amp; What&#x27;s New</a>
+      <a class="nav-link" href="literature-comparison.html">How Our Data Compares</a>
+      <a class="nav-link" href="datasets-audit.html">Inside the Recordings</a>
+      <div class="nav-group">The Engine</div>
+      <a class="nav-link" href="extraction-control.html">How the Engine Works</a>
+      <a class="nav-link" href="optimization-campaign.html">201 Rounds of Engineering</a>
+      <div class="nav-group">Technical Archive</div>
+      <a class="nav-link" href="references.html">Literature Library (28 Papers)</a>
+      <a class="nav-link" href="reproducibility.html">Raw Metrics, Code &amp; Downloads</a>
+      <div class="nav-group">Quick Links</div>
+      <a class="nav-link" href="assets/references.bib" download>BibTeX Library (.bib)</a>
+      <a class="nav-link" href="reproducibility.html#downloads">All JSON Data Archives</a>
+      <a class="nav-link" href="https://www.raulv.dev" target="_blank" rel="noopener">Back to raulv.dev &nearr;</a>
     </aside>
 
     <div class="main-wrap">
       <header class="topbar">
         <div>
           <button id="menu-toggle" class="btn menu-btn">Menu</button>
-          <span>Zebrafish Voltage Research Archive / <strong>Welcome &amp; Synthesis</strong></span>
+          <span>Zebrafish Voltage Archive / <strong>Overview &amp; Story</strong></span>
         </div>
         <div class="topbar-actions">
           <button id="theme-toggle" class="btn">Dark mode</button>
@@ -49,57 +46,105 @@
 
       <main class="content">
         
-        <h1>Zebrafish Voltage Imaging &amp; Closed-Loop Control Archive</h1>
-        <p class="lead">
-          A living scientific archive comparing our larval zebrafish voltage-imaging datasets
-          (<code>112426</code> &amp; <code>120126</code>, 25 recordings, ~129 GiB raw sCMOS) against
-          published GEVI biophysics, visuomotor circuitry, signal-extraction methods, and real-time
-          closed-loop optogenetic control — alongside our 200-round autonomous C++17 optimization campaign.
-        </p>
+        <div class="hero-banner">
+          <div class="kicker">NeuRev-Workbench &middot; Living Research Essay</div>
+          <h1>Listening to a Zebrafish Brain at 1,000 Frames per Second</h1>
+          <p class="lead">
+            A five-day-old zebrafish is completely transparent and holds roughly 100,000 neurons.
+            Using fluorescent voltage sensors, we can watch individual brain cells fire in real time &mdash;
+            and build software fast enough to respond with pulses of light before a single neural spike finishes.
+          </p>
+        </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-val">8 / 8</div><div class="kpi-lbl">Literature Concordance Dimensions Verified</div></div>
-          <div class="kpi-card"><div class="kpi-val">0.826 F1</div><div class="kpi-lbl">Causal Online Spike Detection (5.2&times; vs C0)</div></div>
-          <div class="kpi-card"><div class="kpi-val">0.36 s</div><div class="kpi-lbl">1.77 GB Full-FOV Cold-Start (12.7&times; faster)</div></div>
-          <div class="kpi-card"><div class="kpi-val">14.3 &mu;s</div><div class="kpi-lbl">Real 1 kHz <code>112426</code> p50 Latency (70&times; margin)</div></div>
+          <div class="kpi-card">
+            <div class="kpi-val">8 / 8 Matched</div>
+            <div class="kpi-lbl">Our real fish recordings match published zebrafish voltage biology across every checked dimension.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">&lt; 0.4 seconds</div>
+            <div class="kpi-lbl">Automatic cell discovery on a brand-new fish &mdash; fast enough to run before fluorescent dye fades.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">14 microseconds</div>
+            <div class="kpi-lbl">Time to read spikes from a live camera frame on a laptop CPU &mdash; ~70&times; faster than the 1 ms frame budget.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">28 Papers</div>
+            <div class="kpi-lbl">Curated, verified bibliography spanning voltage dyes, zebrafish circuits, and closed-loop optogenetics.</div>
+          </div>
         </div>
 
-        <h2 id="core-question">Does Our Data Reflect Published Zebrafish Literature?</h2>
-        <div class="admonition tip">
-          <div class="admonition-title">Short Answer: Yes — Across Every Biophysical &amp; Circuit Level</div>
-          Our recordings exhibit textbook <strong>shot-noise-limited sCMOS physics</strong> (PTC \(R^2 = 0.9993\text{--}0.9996\)),
-          <strong>positive-going somatic voltage transients</strong> (\(+1.5\text{--}5.0\%\ \Delta F/F\), \(3.0\text{ ms}\) FWHM with afterhyperpolarization dips in <code>112426</code>; \(6\text{--}12\text{ ms}\) asymmetric bursts in <code>120126</code>),
-          <strong>\(1.63\text{--}2.28\text{ Hz}\) larval cardiac oscillations</strong> (\(20\times\text{--}186\times\) above shot noise),
-          <strong>\(\sim 5\ \mu\text{m}\) membrane-ring soma morphology</strong>, and
-          <strong>intermingled L/R direction-selective visuomotor circuits</strong> (\(\le 9.5\ \mu\text{m}\) spacing, \(4.2:1\) suppression dominance, \(87.1\%\) causal decoding).
+        <h2 id="big-picture">What This Project Is About</h2>
+        <p>
+          Most optical brain recordings track <em>calcium</em>, which glows slowly over hundreds of milliseconds.
+          <strong>Voltage imaging</strong> is far harder &mdash; and far more revealing. It captures the actual electrical
+          spikes of neurons at 300 to 1,000 frames per second, along with the quiet subthreshold ripples between spikes.
+        </p>
+        <p>
+          The catch is that each spike is tiny (often just a 1&ndash;3% flicker in brightness), buried inside photon noise
+          and drowned out by the fish&rsquo;s own beating heart. Conventional analysis pipelines take minutes offline on a GPU.
+          We built a strictly causal, CPU-only engine that discovers active cells in under half a second, extracts clean spikes
+          with zero future lookahead, and computes closed-loop optogenetic light commands in microseconds.
+        </p>
+
+        <blockquote class="pull-quote">
+          Our biological recordings confirm that we are seeing authentic larval zebrafish voltage activity &mdash;
+          while our software pushes real-time extraction and closed-loop control roughly a thousand times closer
+          to true zero-lag feedback.
+        </blockquote>
+
+        <h2 id="explore">How to Read This Site</h2>
+        <p>
+          The main pages below are written as a plain-English visual tour. Whenever you want the exact equations,
+          per-fish statistics, or raw benchmarks, open any <strong>Technical Details</strong> drawer or jump straight
+          to the <strong>Technical Archive</strong>.
+        </p>
+
+        <div class="story-grid">
+          <div class="story-card">
+            <h3>1. Why Zebrafish &amp; What&rsquo;s New</h3>
+            <p>Why larval zebrafish are ideal for all-optical neuroscience, what is already well-known in the field, and exactly where our work innovates.</p>
+            <a class="card-link" href="zebrafish-reference.html">Read the frontier &rarr;</a>
+          </div>
+          <div class="story-card">
+            <h3>2. How Our Data Compares</h3>
+            <p>Do our fish look like published zebrafish voltage studies? Yes &mdash; plus two harsh real-world effects that break standard offline denoisers.</p>
+            <a class="card-link" href="literature-comparison.html">See the comparison &rarr;</a>
+          </div>
+          <div class="story-card">
+            <h3>3. Inside the Recordings</h3>
+            <p>A four-part visual walkthrough from single-pixel light physics up to 64 mapped left/right steering neurons across four fish.</p>
+            <a class="card-link" href="datasets-audit.html">Tour the datasets &rarr;</a>
+          </div>
+          <div class="story-card">
+            <h3>4. How the Engine Works</h3>
+            <p>How we cancel the fish&rsquo;s heartbeat, separate neighboring neurons, ignore laser flashes, and steer neural activity in microseconds.</p>
+            <a class="card-link" href="extraction-control.html">Explore the architecture &rarr;</a>
+          </div>
+          <div class="story-card">
+            <h3>5. 201 Rounds of Engineering</h3>
+            <p>What worked, what surprisingly failed, and how disciplined Pareto testing sped up cold-start setup by more than 12&times;.</p>
+            <a class="card-link" href="optimization-campaign.html">Follow the journey &rarr;</a>
+          </div>
+          <div class="story-card">
+            <h3>6. Technical Archive &amp; Data</h3>
+            <p>The complete searchable 28-paper bibliography, BibTeX export, exact verification commands, and all raw JSON metric files.</p>
+            <a class="card-link" href="reproducibility.html">Open the archive &rarr;</a>
+          </div>
         </div>
-
-        <figure>
-          <img src="assets/figures/fig_literature_vs_our_data.png" alt="Literature vs Our Data Summary" />
-          <figcaption><strong>Figure 1.</strong> Quantitative comparison of our <code>112426</code> and <code>120126</code> larval zebrafish recordings against published cardiac oscillation bands, positive-going GEVI kinetics, spontaneous firing regularity, and 1 kHz closed-loop latency targets.</figcaption>
-        </figure>
-
-        <h2 id="guide">How to Navigate This Archive</h2>
-        <ul>
-          <li><a href="zebrafish-reference.html"><strong>Zebrafish Reference &amp; Novelty</strong></a> — Deep larval zebrafish neurobiology/GEVI/opsin reference, SOTA pipeline table, and explicit Novelty Frontier audit.</li>
-          <li><a href="literature-comparison.html"><strong>Literature vs. Our Data</strong></a> — 8-dimension side-by-side biophysical &amp; algorithmic concordance audit.</li>
-          <li><a href="datasets-audit.html"><strong>Datasets Audit (112426 &amp; 120126)</strong></a> — Pixel-level PTC, waveform kinetics, 64-neuron single-plane circuits, and rundown.</li>
-          <li><a href="extraction-control.html"><strong>Extraction &amp; Inverse Control</strong></a> — Mathematical formulation of our C++17 / ARM64 NEON observation and Hammerstein MPC stack.</li>
-          <li><a href="optimization-campaign.html"><strong>200-Round Optimization (R1–R200)</strong></a> — Full Pareto trajectory, promoted upgrades, rejected hypotheses, and 20k-frame endurance soak.</li>
-          <li><a href="references.html"><strong>Curated Literature &amp; BibTeX</strong></a> — Filterable bibliography with verified DOIs and one-click BibTeX export.</li>
-        </ul>
     
         <nav class="pager">
           <span></span>
-          <a href="zebrafish-reference.html">Zebrafish Reference &amp; Novelty &rarr;</a>
+          <a href="zebrafish-reference.html">Why Zebrafish &amp; What&#x27;s New &rarr;</a>
         </nav>
       </main>
     </div>
 
     <aside class="toc">
       <div class="toc-title">On this page</div>
-      <a href="#core-question">Does Our Data Reflect Literature?</a>
-      <a href="#guide">How to Navigate</a>
+      <a href="#big-picture">What This Project Is About</a>
+      <a href="#explore">How to Read This Site</a>
     </aside>
   </div>
   <script src="assets/app.js"></script>
