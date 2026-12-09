@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=ef4db828" />
+    <link rel="stylesheet" type="text/css" href="../_static/demos/demos.css?v=a2ee4a5e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -59,8 +59,8 @@
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05h_c2_one_particle_transformer';</script>
-    <script defer="defer" src="../_static/demos/demos.js?v=a6440f3b"></script>
-    <script src="../_static/demos/demos.js?v=a6440f3b"></script>
+    <script defer="defer" src="../_static/demos/demos.js?v=f9b964f2"></script>
+    <script src="../_static/demos/demos.js?v=f9b964f2"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Negative results as worked lessons" href="05g_negative_results.html" />
@@ -629,6 +629,160 @@ and the field is</p>
   </div>
   <div class="dm-callout">The same two rules as model B keep C2 exactly equivariant. Every learned map sees only invariants (lengths, dot products, |q<sub>j</sub>|, ρ, φ<sub>j</sub>), and vectors leave the network only as invariant coefficients times vectors that turn with the input (x − r<sub>j</sub>, e<sub>j</sub>, the context vectors v<sub>jc</sub> and the probe vectors w<sub>jc</sub>). The difference from B is where the interactions go. B lets the 96 tokens of one query point attend to each other. C2 keeps one field per particle, as A0 does, and lets each field depend on that particle's neighbourhood.</div>
   <p class="dm-note">In the probe, t = (a·b)/|a|² is where neighbour k projects onto the line from r<sub>j</sub> to x (0 at r<sub>j</sub>, 1 at x), and d⊥ (written ρ⊥ in the text, the d⊥ of Lesson 05a) is k's distance from that line. The orange path on the right carries x − r<sub>j</sub> and e<sub>j</sub> to the product; the context vectors v<sub>jc</sub> and probe vectors w<sub>jc</sub> join it there. Each probe vector w<sub>jc</sub> is an attention-weighted sum of invariant gates times b̂, e<sub>k</sub> and ĉ. All cutoffs and the pair-distance RBFs scale with λ; the query-to-particle RBFs stay in physical units.</p>
+</div>
+<p>The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.</p>
+<div class="dm-figure dm-steps" data-dm="c2steps">
+  <div class="dm-kicker">Interactive · step through C2 block by block · arrow keys or the buttons; drag the teal query point wherever it is shown (or focus it and use the arrow keys)</div>
+  <div class="dm-title">C2, one block at a time: where you are in the architecture, the maths at that block, and what it means physically</div>
+  <div class="dm-stepnav" role="tablist" aria-label="C2 steps">
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-0" aria-controls="c2s-panel-0" data-go="0">1 · inputs</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-1" aria-controls="c2s-panel-1" data-go="1">2 · λ</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-2" aria-controls="c2s-panel-2" data-go="2">3 · embed</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-3" aria-controls="c2s-panel-3" data-go="3">4 · context</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-4" aria-controls="c2s-panel-4" data-go="4">5 · c<sub>j</sub></button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-5" aria-controls="c2s-panel-5" data-go="5">6 · tokens</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-6" aria-controls="c2s-panel-6" data-go="6">7 · probe</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-7" aria-controls="c2s-panel-7" data-go="7">8 · decoder</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-8" aria-controls="c2s-panel-8" data-go="8">9 · sum</button>
+    <button class="dm-btn" type="button" role="tab" id="c2s-tab-9" aria-controls="c2s-panel-9" data-go="9">10 · shadow</button>
+  </div>
+  <div class="dm-steps-grid">
+    <div class="dm-steps-diag">
+      <svg class="dm-svg" viewBox="0 0 240 616" role="group" aria-label="C2 block diagram. Inputs; stage 1, once per snapshot: density scale lambda, embedding, context transformer with three layers, particle context c_j; stage 2, per query point: tokens, probe, decoder, sum over tokens; output velocity u(x). The block for the current step is highlighted.">
+        <defs><marker id="c2s-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fm"/></marker></defs>
+        <g data-b="inputs" class="dm-blk"><rect x="20" y="6" width="200" height="44" rx="9" class="bv"/>
+          <text x="120" y="25" text-anchor="middle" font-size="12" class="t-bold">Inputs</text>
+          <text x="120" y="41" text-anchor="middle" font-size="10" class="t-mono t-mute">r_j, q_j, ρ, φ_j · query x</text></g>
+        <path d="M120 50 v14" class="lm" marker-end="url(#c2s-a)"/>
+        <rect x="8" y="68" width="224" height="248" rx="12" class="grp"/>
+        <text x="16" y="84" font-size="10" class="t-mono t-mute">Stage 1 · once per snapshot</text>
+        <g data-b="lambda" class="dm-blk"><rect x="24" y="92" width="192" height="34" rx="8" class="box"/>
+          <text x="120" y="113" text-anchor="middle" font-size="11" class="t-mono">λ = density scale</text></g>
+        <path d="M120 126 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="embed" class="dm-blk"><rect x="24" y="138" width="192" height="40" rx="8" class="bs"/>
+          <text x="120" y="155" text-anchor="middle" font-size="11" class="t-bold t-s">Embed</text>
+          <text x="120" y="170" text-anchor="middle" font-size="10" class="t-mono t-mute">h⁰ (64 scalars), v⁰ (16 vectors)</text></g>
+        <path d="M120 178 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="ctx" class="dm-blk"><rect x="24" y="190" width="192" height="62" rx="8" class="bs"/>
+          <text x="120" y="208" text-anchor="middle" font-size="11" class="t-bold t-s">Context transformer × 3</text>
+          <text x="120" y="224" text-anchor="middle" font-size="10" class="t-mono t-mute">j attends to k within 3 d·λ</text>
+          <text x="120" y="239" text-anchor="middle" font-size="10" class="t-mono t-mute">4 heads · equivariant</text></g>
+        <path d="M120 252 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="cj" class="dm-blk"><rect x="24" y="264" width="192" height="40" rx="8" class="bv"/>
+          <text x="120" y="281" text-anchor="middle" font-size="11" class="t-bold">Context c_j = (h_j, v_j)</text>
+          <text x="120" y="296" text-anchor="middle" font-size="10" class="t-mono t-mute">reused for every query point</text></g>
+        <path d="M120 316 v14" class="lm" marker-end="url(#c2s-a)"/>
+        <rect x="8" y="334" width="224" height="222" rx="12" class="grp"/>
+        <text x="16" y="350" font-size="10" class="t-mono t-mute">Stage 2 · per query point x</text>
+        <g data-b="tokens" class="dm-blk"><rect x="24" y="358" width="192" height="36" rx="8" class="box"/>
+          <text x="120" y="374" text-anchor="middle" font-size="11" class="t-bold">Tokens</text>
+          <text x="120" y="388" text-anchor="middle" font-size="10" class="t-mono t-mute">j within 4 d·λ, weight env</text></g>
+        <path d="M120 394 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="probe" class="dm-blk"><rect x="24" y="406" width="192" height="44" rx="8" class="ba"/>
+          <text x="120" y="424" text-anchor="middle" font-size="11" class="t-bold t-a">Probe</text>
+          <text x="120" y="440" text-anchor="middle" font-size="10" class="t-mono t-mute">(x, j) attends over j's neighbours</text></g>
+        <path d="M120 450 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="dec" class="dm-blk"><rect x="24" y="462" width="192" height="40" rx="8" class="bs"/>
+          <text x="120" y="479" text-anchor="middle" font-size="11" class="t-bold t-s">Decoder MLP</text>
+          <text x="120" y="494" text-anchor="middle" font-size="10" class="t-mono t-mute">invariants → α, β, γ, δ</text></g>
+        <path d="M120 502 v10" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="sum" class="dm-blk"><rect x="24" y="514" width="192" height="34" rx="8" class="bo"/>
+          <text x="120" y="535" text-anchor="middle" font-size="11" class="t-mono">Σ_j env · F_j(x)</text></g>
+        <path d="M120 556 v14" class="lm" marker-end="url(#c2s-a)"/>
+        <g data-b="out" class="dm-blk"><rect x="20" y="572" width="200" height="38" rx="9" class="bo"/>
+          <text x="120" y="595" text-anchor="middle" font-size="12" class="t-bold t-o">u(x)</text></g>
+      </svg>
+    </div>
+    <div class="dm-steps-main">
+      <svg class="dm-svg dm-stage" data-role="scene" viewBox="-160 -105 320 210" role="group" aria-label="Physical picture for the current step: a two-dimensional slice of particles with their slip directions and a query point."></svg>
+      <div data-role="readout" class="dm-readout"></div>
+    </div>
+  </div>
+  <div class="dm-controls">
+    <button class="dm-btn" type="button" data-role="prev">← previous</button>
+    <span class="dm-mono" data-role="count"></span>
+    <button class="dm-btn" type="button" data-role="next">next →</button>
+  </div>
+  <div class="dm-sr" data-role="live" aria-live="polite"></div>
+
+  <section class="dm-step" id="c2s-panel-0" role="tabpanel" aria-labelledby="c2s-tab-0" data-step="0" data-blocks="inputs out">
+    <h4>1 · Inputs and output</h4>
+    <p>A snapshot holds <span class="math notranslate nohighlight">\(N\)</span> particles (64 to 1000 in the DNS database). For each particle <span class="math notranslate nohighlight">\(j\)</span> the model receives its position <span class="math notranslate nohighlight">\(\mathbf r_j\)</span>, its slip vector <span class="math notranslate nohighlight">\(\mathbf q_j\)</span> (its velocity relative to the snapshot's mean fluid velocity, in Reynolds-number units), split into a magnitude and a direction <span class="math notranslate nohighlight">\(\mathbf e_j = \mathbf q_j/|\mathbf q_j|\)</span>, plus two scalars: the density ratio <span class="math notranslate nohighlight">\(\rho\)</span> and the local volume fraction <span class="math notranslate nohighlight">\(\phi_j\)</span>.</p>
+    <p>The output is the fluid velocity <span class="math notranslate nohighlight">\(\mathbf u(\mathbf x)\)</span>, in the frame where the mean fluid velocity is zero, at any query point <span class="math notranslate nohighlight">\(\mathbf x\)</span> outside the particles. Training compares it with the PR-DNS velocity at lattice points.</p>
+    <p class="dm-note">In the picture: grey discs are particles (diameter d), orange arrows their slip directions <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>, the teal ring the query point. The picture is a thin 2D slice drawn at <span class="math notranslate nohighlight">\(\lambda = 1.3\)</span>, so every circle in later steps holds far fewer particles than the 3D sphere it stands for.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-1" role="tabpanel" aria-labelledby="c2s-tab-1" data-step="1" data-blocks="lambda">
+    <h4>2 · One length scale per case: λ</h4>
+    <p>Every cutoff in C2 is a multiple of the particle diameter d times <span class="math notranslate nohighlight">\(\lambda\)</span>, the case's mean particle spacing relative to the densest case:</p>
+    <div class="math notranslate nohighlight">\[ s = \Big(\frac{\pi}{6\phi}\Big)^{1/3} d, \qquad \lambda = \mathrm{clip}\Big(\frac{s}{s_{26.2\%}},\, 1,\, 2.5\Big), \]</div>
+    <p>so <span class="math notranslate nohighlight">\(\lambda = 1,\ 1.25,\ 1.67,\ 2.5\)</span> for <span class="math notranslate nohighlight">\(\phi = 26.2,\ 13.4,\ 5.65,\ 1.68\,\%\)</span>. Distances between particles are also measured in units of <span class="math notranslate nohighlight">\(\lambda\)</span> inside the networks.</p>
+    <p><b>Why:</b> a sphere of radius <span class="math notranslate nohighlight">\(r_0\lambda\)</span> then holds about the same number of particles in every case, so a dense and a dilute suspension present the network with comparable neighbourhoods. Without it the one-particle model fails in dilute cases.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-2" role="tabpanel" aria-labelledby="c2s-tab-2" data-step="2" data-blocks="embed">
+    <h4>3 · Embedding: scalars and vectors from the start</h4>
+    <p>Each particle starts with 64 invariant scalars and 16 vectors:</p>
+    <div class="math notranslate nohighlight">\[ \mathbf h_j^{0} = \mathrm{MLP}\big(f_j\big) \in \mathbb R^{64}, \qquad \mathbf v_{jc}^{0} = \ell_c\, \mathbf e_j,\quad c = 1,\dots,16, \]</div>
+    <p>where <span class="math notranslate nohighlight">\(f_j = (\log(1+|\mathbf q_j|),\ \log\rho,\ \phi_j)\)</span>, standardised with the training cases' mean and spread, the MLP has one hidden layer of 64, and <span class="math notranslate nohighlight">\(\ell_c\)</span> are 16 learned numbers. The scalars (blue) never change under a rotation; the vectors (orange) rotate with the particles. Every later step keeps this split.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-3" role="tabpanel" aria-labelledby="c2s-tab-3" data-step="3" data-blocks="ctx">
+    <h4>4 · Context transformer: each particle reads its neighbourhood (3 layers)</h4>
+    <p>Particle <span class="math notranslate nohighlight">\(j\)</span> attends to every particle <span class="math notranslate nohighlight">\(k\)</span> with <span class="math notranslate nohighlight">\(|\mathbf r_k-\mathbf r_j| &lt; 3\,d\lambda\)</span> (and to itself). With <span class="math notranslate nohighlight">\(\hat{\mathbf r}_{jk}\)</span> the unit vector from <span class="math notranslate nohighlight">\(j\)</span> to <span class="math notranslate nohighlight">\(k\)</span>, each layer computes, for each of 4 heads <span class="math notranslate nohighlight">\(m\)</span>,</p>
+    <div class="math notranslate nohighlight">\[ \ell^{(m)}_{jk} = \frac{(Q^{(m)}\hat{\mathbf h}_j)\!\cdot\!(K^{(m)}\hat{\mathbf h}_k)}{\sqrt{16}} + b^{(m)}_{jk}, \qquad a^{(m)}_{jk} = \frac{\mathrm{env}_{jk}\, e^{\ell^{(m)}_{jk}}}{\sum_{k'} \mathrm{env}_{jk'}\, e^{\ell^{(m)}_{jk'}}}, \]</div>
+    <p>where <span class="math notranslate nohighlight">\(Q^{(m)}, K^{(m)}\)</span> are linear maps of the layer-normed scalars <span class="math notranslate nohighlight">\(\hat{\mathbf h}\)</span> (4 heads of 16 numbers), the sum includes <span class="math notranslate nohighlight">\(j\)</span> itself (envelope 1), and the bias <span class="math notranslate nohighlight">\(b_{jk}\)</span> is an MLP of pair invariants: radial basis functions of the distance, <span class="math notranslate nohighlight">\(\mathbf e_j\!\cdot\!\mathbf e_k\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf r}_{jk}\!\cdot\!\mathbf e_j\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf r}_{jk}\!\cdot\!\mathbf e_k\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf r}_{jk}\!\cdot\!\mathbf v_{k}\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf r}_{jk}\!\cdot\!\mathbf v_{j}\)</span> and <span class="math notranslate nohighlight">\(\mathbf h_k\)</span>. The updates are</p>
+    <div class="math notranslate nohighlight">\[ \mathbf h_j \mathrel{+}= W\Big[\sum_k a^{(m)}_{jk}\,(\mathbf g_{jk}\odot V\hat{\mathbf h}_k)^{(m)}\Big]_{m}, \qquad \mathbf v_{jc} \mathrel{+}= \sum_{c'} U_{cc'} \sum_k a^{(m(c'))}_{jk}\big(\gamma^{1}_{jk c'}\hat{\mathbf r}_{jk} + \gamma^{2}_{jk c'}\mathbf e_k + \gamma^{3}_{jk c'}\mathbf v_{kc'}\big), \]</div>
+    <p>where vector channel <span class="math notranslate nohighlight">\(c'\)</span> uses the weights of head <span class="math notranslate nohighlight">\(m(c')\)</span>, followed by a feed-forward block that mixes scalars with vector norms. The filters <span class="math notranslate nohighlight">\(\mathbf g\)</span> and gates <span class="math notranslate nohighlight">\(\gamma\)</span> come out of the same MLP as <span class="math notranslate nohighlight">\(b_{jk}\)</span>, so they are invariant. <b>The two symmetry rules:</b> every MLP sees only invariants, and vectors are only scaled by invariants, summed, or mixed across channels without a bias, always starting from vectors that turn with the input. That makes the layer exactly O(3)-equivariant.</p>
+    <p class="dm-note">The envelope <span class="math notranslate nohighlight">\(\mathrm{env}\)</span> (step 6) makes a neighbour enter the softmax with weight → 0 at the cutoff, so the graph can change from snapshot to snapshot without jumps. In Case 13 each particle has 40–73 neighbours.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-4" role="tabpanel" aria-labelledby="c2s-tab-4" data-step="4" data-blocks="cj">
+    <h4>5 · The particle context</h4>
+    <p>After three layers (and a final normalisation) each particle carries</p>
+    <div class="math notranslate nohighlight">\[ c_j = (\mathbf h_j,\ \mathbf v_j), \qquad \mathbf h_j \in \mathbb R^{64}\ \text{(invariant)}, \quad \mathbf v_j \in \mathbb R^{16\times 3}\ \text{(vectors)}. \]</div>
+    <p>It summarises how particle <span class="math notranslate nohighlight">\(j\)</span>'s neighbourhood looks: crowding, alignment of the neighbours' slip, where they sit. It does <b>not</b> depend on the query point, so it is computed once per snapshot and reused for every one of the tens of thousands of query points. Together with the probe (step 7), it supplies the neighbour information that the self-consistent state update supplies for A0: in tests, refinement gave C2 nothing, while it helps A0 a lot.</p>
+    <p class="dm-note">The vectors in the picture are schematic, to show that each particle now carries its own set; they are not model output.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-5" role="tabpanel" aria-labelledby="c2s-tab-5" data-step="5" data-blocks="tokens">
+    <h4>6 · Tokens: a variable number of particles per query point</h4>
+    <p>For a query point <span class="math notranslate nohighlight">\(\mathbf x\)</span>, every particle with <span class="math notranslate nohighlight">\(|\mathbf x-\mathbf r_j| &lt; r_c = 4\,d\lambda\)</span> is a token, weighted by a smooth envelope of <span class="math notranslate nohighlight">\(u = |\mathbf x-\mathbf r_j|/r_c\)</span>:</p>
+    <div class="math notranslate nohighlight">\[ \mathrm{env}(u) = 1 - 28u^6 + 48u^7 - 21u^8 \quad (u&lt;1), \qquad \mathrm{env}(1)=\mathrm{env}'(1)=\mathrm{env}''(1)=0 . \]</div>
+    <p>The count varies with the configuration (try dragging the query point). Because value, slope and curvature all vanish at the cutoff, a particle crossing it changes the prediction smoothly, and particles beyond it contribute exactly zero, however many there are.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-6" role="tabpanel" aria-labelledby="c2s-tab-6" data-step="6" data-blocks="probe">
+    <h4>7 · The probe: particle j's neighbourhood, seen from the query point</h4>
+    <p>Token <span class="math notranslate nohighlight">\((\mathbf x, j)\)</span> attends over <span class="math notranslate nohighlight">\(j\)</span>'s own neighbours <span class="math notranslate nohighlight">\(k\)</span> within <span class="math notranslate nohighlight">\(2.5\,d\lambda\)</span> (2.0 in the faster variant). It uses the triangle</p>
+    <div class="math notranslate nohighlight">\[ \mathbf a = \mathbf x-\mathbf r_j,\quad \mathbf b = \mathbf r_k-\mathbf r_j,\quad \mathbf c = \mathbf x-\mathbf r_k, \qquad t = \frac{\mathbf a\!\cdot\!\mathbf b}{|\mathbf a|^2}, \quad \rho_\perp = \sqrt{|\mathbf b|^2 - (\mathbf b\!\cdot\!\hat{\mathbf a})^2}. \]</div>
+    <p><span class="math notranslate nohighlight">\(t\)</span> says where <span class="math notranslate nohighlight">\(k\)</span> projects onto the segment from <span class="math notranslate nohighlight">\(j\)</span> (0) to <span class="math notranslate nohighlight">\(\mathbf x\)</span> (1), and <span class="math notranslate nohighlight">\(\rho_\perp\)</span> how far it sits from that line. These, the angles between <span class="math notranslate nohighlight">\(\hat{\mathbf a}, \hat{\mathbf b}, \hat{\mathbf c}\)</span>, radial basis functions of <span class="math notranslate nohighlight">\(|\mathbf b|\)</span> and <span class="math notranslate nohighlight">\(|\mathbf c|\)</span>, the dot products with <span class="math notranslate nohighlight">\(\mathbf e_j, \mathbf e_k\)</span> and a 16-number projection of each particle's scalar context <span class="math notranslate nohighlight">\(\mathbf h\)</span> (not its vectors) go into an MLP that gives, for each of 2 heads, a weight <span class="math notranslate nohighlight">\(\alpha_{jk}\)</span>. The weight is multiplied by the envelope of <span class="math notranslate nohighlight">\(|\mathbf b|\)</span>, so neighbours enter smoothly; it is a softmax with a "nobody" slot in the original C2 and a plain sigmoid gate in the faster variant. The outputs are</p>
+    <div class="math notranslate nohighlight">\[ \mathbf s_j(\mathbf x) = \sum_k \alpha_{jk}\,\mathbf f_{jk} \in \mathbb R^{32}, \qquad \mathbf w_{jc}(\mathbf x) = \sum_k \alpha_{jk}\big(g^{1}_{jkc}\hat{\mathbf b} + g^{2}_{jkc}\mathbf e_k + g^{3}_{jkc}\hat{\mathbf c}\big),\ c=1..8 . \]</div>
+    <p><b>Why it matters:</b> removing every probe input that depends on <span class="math notranslate nohighlight">\(\mathbf x\)</span> removed about 95 % of the probe's gain (Case 13 ablation, 3 seeds). A summary of the neighbourhood that is the same for every query point adds almost nothing; seeing it from the query point does.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-7" role="tabpanel" aria-labelledby="c2s-tab-7" data-step="7" data-blocks="dec">
+    <h4>8 · Decoder: invariant coefficients times vectors</h4>
+    <p>An MLP (two hidden layers of 128) maps invariants of token <span class="math notranslate nohighlight">\(j\)</span> at <span class="math notranslate nohighlight">\(\mathbf x\)</span> to coefficients. Its inputs are the particle's scalars, <span class="math notranslate nohighlight">\(|\mathbf a|\)</span> and radial basis functions of it, <span class="math notranslate nohighlight">\(\hat{\mathbf a}\!\cdot\!\mathbf e_j\)</span>, <span class="math notranslate nohighlight">\(\mathbf h_j\)</span>, the projections and norms of <span class="math notranslate nohighlight">\(\mathbf v_{jc}\)</span> and <span class="math notranslate nohighlight">\(\mathbf w_{jc}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf s_j\)</span>. The field of particle <span class="math notranslate nohighlight">\(j\)</span> is</p>
+    <div class="math notranslate nohighlight">\[ \mathbf F_j(\mathbf x) = \alpha_j\,\mathbf a + \beta_j\,\mathbf e_j + \sum_{c=1}^{16}\gamma_{jc}\,\mathbf v_{jc} + \sum_{c=1}^{8}\delta_{jc}\,\mathbf w_{jc}(\mathbf x). \]</div>
+    <p>A0 has only the first two terms, so its field lies in the plane of <span class="math notranslate nohighlight">\(\mathbf a\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>. C2's neighbour-built vectors <span class="math notranslate nohighlight">\(\mathbf v, \mathbf w\)</span> let it tilt out of that plane. Rotate the whole snapshot and every coefficient stays the same while every vector turns, so <span class="math notranslate nohighlight">\(\mathbf F_j\)</span> turns with it: exact equivariance, reflections included.</p>
+    <p class="dm-note">The arrows in the picture are illustrative (made-up coefficients), to show how the four kinds of term add up; they turn with the geometry as the real terms do. A flat picture cannot show the out-of-plane tilt.</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-8" role="tabpanel" aria-labelledby="c2s-tab-8" data-step="8" data-blocks="sum out">
+    <h4>9 · Sum over tokens</h4>
+    <div class="math notranslate nohighlight">\[ \mathbf u(\mathbf x) = \sum_{j:\ |\mathbf x-\mathbf r_j|&lt;4d\lambda} \mathrm{env}\!\Big(\frac{|\mathbf x-\mathbf r_j|}{4d\lambda}\Big)\,\mathbf F_j(\mathbf x)\ \big(+\,\mathbf u_{\mathrm{far}}(\mathbf x)\big). \]</div>
+    <p>The cut-off part is still a sum of one-particle fields, as in A0, so each particle's contribution can be plotted on its own (step 10 does exactly that). The interactions are <i>inside</i> each field, through the context and the probe, never between the tokens of one query point (unlike model B). The current reference model adds a periodic far-field term <span class="math notranslate nohighlight">\(\mathbf u_{\mathrm{far}}\)</span>, the one exception to that picture: each particle emits learned sources from its context, their structure factors over all particles are filtered by a learned multiplier and projected to be divergence-free on 760 low-wavenumber modes of the box (15,458 parameters). It raised the 48-case score from 0.938 to 0.941.</p>
+    <p class="dm-note">Arrows are illustrative. Size: 221,110 parameters (about 237,000 with the far-field head). On all 48 DNS cases held out from training (development snapshots, exploratory): C2 0.936 vs B 0.898 vs A0 0.711 in R².</p>
+  </section>
+
+  <section class="dm-step" id="c2s-panel-9" role="tabpanel" aria-labelledby="c2s-tab-9" data-step="9" data-blocks="probe dec">
+    <h4>10 · What the trained probe does: a shadow</h4>
+    <p>Because each field can be computed on its own, one can ask what the probe does with a single neighbour: compute <span class="math notranslate nohighlight">\(\mathbf F_j\)</span> with and without <span class="math notranslate nohighlight">\(k\)</span> in <span class="math notranslate nohighlight">\(j\)</span>'s probe list. In the trained model, <span class="math notranslate nohighlight">\(j\)</span>'s field is weaker <b>behind</b> <span class="math notranslate nohighlight">\(k\)</span> as seen from <span class="math notranslate nohighlight">\(j\)</span> (the shaded region): at Re 60 by about 57–67 % in energy 0.7–1.2 d behind a close neighbour (pairs less than 1.5 d apart), less at lower Re. Close to <span class="math notranslate nohighlight">\(k\)</span>'s surface <span class="math notranslate nohighlight">\(j\)</span>'s field is also corrected on every side. This is the occlusion geometry of the shielding toy in Lesson 05a, learned from DNS.</p>
+    <p class="dm-note">Drag the query point in and out of the shadow. The shaded wedge is a schematic of the measured effect, not a model output. This describes the trained model, not proof that the real flow is shielded the same way. Details: "What the probe learns" below.</p>
+  </section>
+
 </div>
 <p><strong>Symmetry.</strong> C2 obeys the two rules of model B. Learned maps see only invariants, and vectors come out only as
 invariant coefficients times vectors that turn with the input. It is therefore exactly O(3)-equivariant,

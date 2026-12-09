@@ -416,8 +416,259 @@
     show(btns[0].getAttribute("data-show"));
   }
 
+
+  /* ------------------------------------------------------------------------------------------------
+     C2 step-through (Lesson 05h): highlight one block of the architecture, show its maths (static,
+     MathJax-typeset sections in the fragment) and a physical picture of that step. Toy 2D slice in
+     world units of pixels with particle diameter D = 14, drawn at lambda = 1.3 (context 3 d lambda,
+     tokens 4 d lambda, probe 2.5 d lambda). Besides the fixed particles j, k, the slice is filled with a
+     seeded random packing whose nearest-neighbour spacing (about 2 d) matches a slice of a suspension
+     at that lambda. Steps 7, 8 and 10 zoom in (positions magnified; text and line widths are not). The
+     context vectors in step 5, the arrows in steps 8-9 and the shadow wedge in step 10 are schematic. */
+  function c2stepsDemo(root) {
+    var svg = root.querySelector("svg[data-role=scene]"), mk = markers(svg, 4.5);
+    var scene = el("g", {}, svg), read = root.querySelector("[data-role=readout]"), live = root.querySelector("[data-role=live]");
+    var steps = [].slice.call(root.querySelectorAll(".dm-step"));
+    var tabs = [].slice.call(root.querySelectorAll("[data-go]"));
+    var blocks = [].slice.call(root.querySelectorAll(".dm-steps-diag [data-b]"));
+    var D = 14, R = D / 2, LAM = 1.3, RCTX = 3 * D * LAM, RDEC = 4 * D * LAM, RSH = 2.5 * D * LAM;
+    var J = 0, K = 1, X0 = [30, -13], X = X0.slice();
+    var P = [[-20, 6], [5, 2]];
+    (function pack() {                    /* seeded packing, kept clear of x and of the line of sight j -> x */
+      var seed = 12345, tries = 0;
+      function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+      function segDist(p, a, b) {
+        var ab = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / (ab[0] * ab[0] + ab[1] * ab[1])));
+        return Math.hypot(p[0] - a[0] - t * ab[0], p[1] - a[1] - t * ab[1]);
+      }
+      while (P.length < 46 && tries++ < 6000) {
+        var c = [-152 + 304 * rnd(), -97 + 194 * rnd()], ok = true;
+        for (var i = 0; i < P.length && ok; i++) if (Math.hypot(c[0] - P[i][0], c[1] - P[i][1]) < 22) ok = false;
+        if (ok && Math.hypot(c[0] - X0[0], c[1] - X0[1]) < 16) ok = false;
+        if (ok && segDist(c, P[J], X0) < 15) ok = false;
+        if (ok) P.push(c);
+      }
+    })();
+    var E = P.map(function (p, i) { var a = Math.PI / 2 + 0.45 * Math.sin(1.7 * i + 0.3); return [Math.cos(a), Math.sin(a)]; });
+    var cur = 0, n = steps.length, C = [0, 0], Z = 1;
+    function env(u) { if (u >= 1) return 0; var u6 = Math.pow(u, 6); return 1 - 28 * u6 + 48 * u6 * u - 21 * u6 * u * u; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+    function mul(a, s) { return [a[0] * s, a[1] * s]; }
+    function unit(a) { var l = nrm(a) || 1; return [a[0] / l, a[1] / l]; }
+    function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    function M(p) { return [(p[0] - C[0]) * Z, (p[1] - C[1]) * Z]; }
+    function arrowS(s, v, cls, w) {
+      return el("line", { x1: s[0], y1: s[1], x2: s[0] + v[0], y2: s[1] + v[1], "class": cls, style: "stroke-width:" + (w || 2),
+        "marker-end": mk[cls.replace("l", "f")] }, scene);
+    }
+    function line(p, q, cls, w, op) { var a = M(p), b = M(q); return el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "class": cls, style: "stroke-width:" + (w || 1.5), opacity: op === undefined ? 1 : op }, scene); }
+    function circle(c, r, cls, extra) { var s = M(c), a = { cx: s[0], cy: s[1], r: r * Z, "class": cls }; for (var k in extra || {}) a[k] = extra[k]; return el("circle", a, scene); }
+    function label(p, s, cls, dx, dy, fs) { var m = M(p); return txt(scene, m[0] + (dx || 0), m[1] + (dy || 0), s, { "font-size": fs || 9, "class": cls || "t-mono" }); }
+    function particles(opts) {
+      opts = opts || {};
+      P.forEach(function (p, i) {
+        var op = opts.op ? opts.op(i) : 1;
+        circle(p, R, "fp", { opacity: op });
+        if (opts.slip !== false) arrowS(add(M(p), mul(E[i], R * Z)), mul(E[i], 10), "lv", 1.4).setAttribute("opacity", op);
+      });
+    }
+    /* the query point is one persistent element on its own layer: a drag survives the redraws */
+    var qg = el("g", { "class": "drag dm-q", tabindex: 0, role: "button", "aria-label": "query point x: drag it, or use the arrow keys" }, svg);
+    el("circle", { r: 13, "class": "dm-hit" }, qg);
+    el("circle", { r: 4.5, fill: "none", "class": "lo", style: "stroke-width:2.2" }, qg);
+    var qlab = txt(qg, 7, -7, "x", { "font-size": 10, "class": "t-o t-bold" });
+    function tryMove(w) {
+      var s = M(w); if (Math.abs(s[0]) > 152 || Math.abs(s[1]) > 98) return;
+      for (var i = 0; i < P.length; i++) if (dist(w, P[i]) < R + 2) return;
+      X = w; draw();
+    }
+    draggable(svg, qg, function (pt) { tryMove([pt.x / Z + C[0], pt.y / Z + C[1]]); });
+    qg.addEventListener("keydown", function (e) {
+      var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); e.stopPropagation(); tryMove(add(X, mul(d, 4 / Z)));
+    });
+    var qShown = false;
+    function query(lab) { qShown = true; qlab.style.display = lab === false ? "none" : ""; }
+    function placeQuery() {
+      var s = M(X); qg.setAttribute("transform", "translate(" + s[0] + "," + s[1] + ")");
+      qg.style.display = qShown ? "" : "none"; qg.setAttribute("tabindex", qShown ? 0 : -1);
+    }
+    function geom() {
+      var a = sub(X, P[J]), b = sub(P[K], P[J]), na = nrm(a), t = dot(a, b) / (na * na);
+      var rp = Math.sqrt(Math.max(dot(b, b) - Math.pow(dot(b, a) / na, 2), 0));
+      return { a: a, b: b, c: sub(X, P[K]), t: t, rp: rp, na: na };
+    }
+    /* per-step view, fixed when the step is entered (so dragging never moves the view) */
+    var VIEW = { 6: function () { return [[-5, 2], 1.9]; }, 7: function () { var mid = mul(add(P[J], X), 0.5), span = dist(P[J], X) + 90; return [add(mid, [45, 22]), Math.min(1.9, 250 / span)]; }, 9: function () { return [[-5, 2], 1.9]; } };
+    function within(p) { var s = M(p); return Math.abs(s[0]) <= 152 && Math.abs(s[1]) <= 98; }
+    var DRAW = [
+      function () {             /* 1 inputs */
+        particles(); query();
+        read.textContent = "N = " + P.length + " particles in this slice · output: u(x) at the teal query point";
+      },
+      function () {             /* 2 lambda */
+        var i, j, p;
+        for (i = -2; i <= 2; i++) for (j = -2; j <= 2; j++) {
+          p = [-80 + i * 17 + (j % 2) * 4, j * 17]; circle(p, 5, "fp");
+          p = [80 + i * 34 + (j % 2) * 8, j * 34]; if (Math.abs(p[1]) < 70) circle(p, 5, "fp");
+        }
+        circle([-80, 0], 38, "la dash", { fill: "none" }); circle([80, 0], 76, "la dash", { fill: "none" });
+        txt(scene, -80, 84, "dense: λ = 1", { "font-size": 10, "text-anchor": "middle", "class": "t-mono" });
+        txt(scene, 80, 96, "dilute: λ = 2 (radius × 2)", { "font-size": 10, "text-anchor": "middle", "class": "t-mono" });
+        read.textContent = "the cutoff r0·λ grows with the spacing, so both circles hold about the same number of particles";
+      },
+      function () {             /* 3 embed */
+        particles({ op: function (i) { return i === J ? 1 : 0.25; } });
+        var s = M(P[J]);
+        [1.0, 0.7, -0.5, 0.35].forEach(function (f, c) { arrowS(add(s, [-9 + 6 * c, 0]), mul(E[J], 34 * f), "lv", 1.8); });
+        el("rect", { x: s[0] - 50, y: s[1] - 40, width: 30, height: 18, rx: 4, "class": "bs" }, scene);
+        txt(scene, s[0] - 35, s[1] - 27, "h⁰", { "font-size": 10, "text-anchor": "middle", "class": "t-s t-bold" });
+        txt(scene, s[0] + 8, s[1] + 50, "v⁰_c = ℓ_c e_j (all along e_j)", { "font-size": 9, "class": "t-v" });
+        read.textContent = "particle j: 64 invariant scalars h⁰ (blue) · 16 vectors v⁰ = ℓ_c e_j, all parallel to its slip (orange)";
+      },
+      function () {             /* 4 context */
+        var nb = 0;
+        particles({ op: function (i) { return i === J || dist(P[i], P[J]) < RCTX ? 1 : 0.22; } });
+        circle(P[J], RCTX, "ls dash", { fill: "none" });
+        P.forEach(function (p, i) {
+          var d = dist(p, P[J]);
+          if (i !== J && d < RCTX) { nb++; var w = env(d / RCTX); line(p, P[J], "ls", 1 + 3 * w, 0.25 + 0.75 * w); }
+        });
+        label(P[J], "j", "t-bold", -4, -10, 10);
+        label([P[J][0], P[J][1] + RCTX], "3 d·λ", "t-s t-mono", -12, 11);
+        read.textContent = "in this 2D slice j attends to " + nb + " neighbours inside 3 d·λ (and itself; in 3D, 40–73 in Case 13); line width = envelope weight · every particle, 3 layers";
+      },
+      function () {             /* 5 context per particle (schematic) */
+        P.forEach(function (p, i) {
+          circle(p, R, "fp");
+          for (var c = 0; c < 3; c++) {
+            var a = Math.atan2(E[i][1], E[i][0]) + 0.9 * Math.sin(2.3 * i + 1.9 * c), L = 8 + 4 * Math.abs(Math.cos(i + c));
+            arrowS(M(p), [L * Math.cos(a), L * Math.sin(a)], "lv", 1.2);
+          }
+        });
+        read.textContent = "after 3 layers every particle carries its own context c_j (schematic vectors): no longer all along e_j";
+      },
+      function () {             /* 6 tokens */
+        var ws = [];
+        particles({ op: function (i) { return dist(P[i], X) < RDEC ? 1 : 0.22; }, slip: false });
+        circle(X, RDEC, "lo dash", { fill: "none" });
+        P.forEach(function (p) { var d = dist(p, X); if (d < RDEC) { var w = env(d / RDEC); ws.push(w); line(p, X, "lo", 0.8 + 2.6 * w, 0.2 + 0.8 * w); } });
+        query();
+        ws.sort(function (a, b) { return b - a; });
+        read.textContent = "tokens in this slice: " + ws.length + " (a 3D sphere holds many more) · largest envelope weights " + ws.slice(0, 5).map(function (w) { return w.toFixed(2); }).join(", ") +
+          (ws.length > 5 ? ", …" : "") + " · drag x";
+      },
+      function () {             /* 7 probe (zoomed) */
+        var g = geom(), foot = add(P[J], mul(g.a, g.t)), on = g.t > 0 && g.t < 1.5 && g.rp / (D * LAM) < 0.5;
+        particles({ op: function (i) { return i === J || i === K || dist(P[i], P[J]) < RSH ? 1 : 0.18; }, slip: false });
+        circle(P[J], RSH, "la dash", { fill: "none" });
+        line(P[J], X, "lo", 2); line(P[J], P[K], "la", 2);
+        line(P[K], X, "lm dash", 1.4); line(P[K], foot, "lm", 1);
+        circle(foot, 1.2, "fm");
+        label(P[J], "j", "t-bold", -4, -17, 11); label(P[K], "k", "t-bold t-a", -3, -17, 11);
+        label(add(P[J], mul(g.a, 0.72)), "a", "t-o t-bold", 0, 15, 11); label(add(P[J], mul(g.b, 0.45)), "b", "t-a t-bold", -2, -8, 11);
+        label(add(P[K], mul(g.c, 0.5)), "c", "t-mute t-bold", 2, -6, 11);
+        label([P[J][0] - RSH * 0.72, P[J][1] + RSH * 0.72], "2.5 d·λ", "t-a t-mono", -24, 12);
+        query();
+        read.textContent = "t = " + g.t.toFixed(2) + " (0 at j, 1 at x) · ρ⊥ = " + (g.rp / D).toFixed(2) + " d = " + (g.rp / (D * LAM)).toFixed(2) +
+          " in λ units · " + (on ? "k is on the line of sight (0 < t < 1.5, ρ⊥ < 0.5 λ-units)" : "k is off the line of sight") + " · in 3D j has about 17 probe neighbours · drag x";
+      },
+      function () {             /* 8 decoder (zoomed on x, schematic coefficients that turn with the geometry) */
+        var g = geom(), ah = unit(g.a), pa = [-ah[1], ah[0]], ch = unit(g.c), bh = unit(g.b), o = M(X);
+        particles({ op: function (i) { return i === J ? 1 : 0.18; } });
+        line(P[J], X, "lm dash", 1.2);
+        label(P[J], "j", "t-bold", -4, -17, 11);
+        var terms = [[mul(ah, 50), "lo", "α a"], [mul(E[J], 42), "lv", "β e_j"],
+          [mul([Math.cos(-0.9) * E[J][0] - Math.sin(-0.9) * E[J][1], Math.sin(-0.9) * E[J][0] + Math.cos(-0.9) * E[J][1]], 40), "lv", "Σ γ v_jc"], [mul(unit(add(mul(ch, 0.8), mul(bh, 0.3))), 40), "la", "Σ δ w_jc"]];
+        var s0 = o.slice();
+        terms.forEach(function (tm, ti) {
+          var nv = nrm(tm[0]) || 1, sd = ti === 3 ? -1 : 1, pn = [sd * tm[0][1] / nv, -sd * tm[0][0] / nv];
+          arrowS(o, tm[0], tm[1], 2.2);
+          txt(scene, o[0] + tm[0][0] * 0.5 + pn[0] * 12, o[1] + tm[0][1] * 0.5 + pn[1] * 12 + 3, tm[2],
+            { "font-size": 10, "text-anchor": "middle", "class": tm[1].replace("l", "t-") + " t-bold" });
+          o = add(o, tm[0]);
+        });
+        arrowS(s0, sub(o, s0), "lo", 3.2);
+        txt(scene, o[0] + 6, o[1] + 6, "F_j(x)", { "font-size": 11, "class": "t-o t-bold" });
+        query(false);
+        read.textContent = "F_j(x) = α a + β e_j + Σ γ_c v_jc + Σ δ_c w_jc · invariant coefficients times vectors that turn with the input (schematic values) · drag x";
+      },
+      function () {             /* 9 sum (schematic fields) */
+        var tot = [0, 0];
+        particles({ op: function (i) { return dist(P[i], X) < RDEC ? 1 : 0.2; }, slip: false });
+        P.forEach(function (p, i) {
+          var a = sub(X, p), d = nrm(a);
+          if (d < RDEC) {
+            var w = env(d / RDEC), f = add(mul(E[i], 14 * w), mul(a, -0.07 * w * dot(a, E[i]) / d));
+            line(p, X, "lm", 0.5, 0.45);
+            arrowS(M(p), f, "lo", 1.3).setAttribute("opacity", 0.75); tot = add(tot, f);
+          }
+        });
+        var ut = mul(tot, 0.35);
+        arrowS(M(X), ut, "lo", 3.2);
+        label(add(X, ut), "u(x)", "t-o t-bold", 4, 6, 10);
+        query(false);
+        read.textContent = "u(x) = Σ_j env · F_j(x): each token's field (small arrows, drawn at the particle) adds at x · schematic values · drag x";
+      },
+      function () {             /* 10 shadow (zoomed, schematic) */
+        var g = geom(), dir = unit(g.b), perp = [-dir[1], dir[0]], L = 60, hw = 0.42;
+        var s0 = add(P[K], mul(perp, R)), s1 = add(P[K], mul(perp, -R));
+        var e0 = add(add(P[K], mul(dir, L)), mul(perp, R + L * hw)), e1 = add(add(P[K], mul(dir, L)), mul(perp, -R - L * hw));
+        el("polygon", { points: [s0, e0, e1, s1].map(function (p) { return M(p).join(","); }).join(" "), "class": "bb", opacity: 0.55 }, scene);
+        particles({ op: function (i) { return i === J || i === K ? 1 : 0.22; }, slip: false });
+        label(P[J], "j", "t-bold", -4, -17, 11); label(P[K], "k", "t-bold t-a", -3, -17, 11);
+        label(add(P[K], mul(dir, 34)), "j's field weaker here", "t-b", -44, 40, 10);
+        var q = sub(X, P[K]), along = dot(q, dir), across = Math.abs(dot(q, perp)), inside = along > 0 && along < L && across < R + along * hw;
+        query();
+        read.textContent = (inside ? "x is in k's shadow (as seen from j): the probe weakens j's field here" : "x is outside k's shadow: j's field is barely changed by k here (except right at k's surface)") + " · drag x";
+      }
+    ];
+    function draw() { clear(scene); qShown = false; DRAW[cur](); placeQuery(); }
+    function show(i, focusTab, silent) {
+      cur = Math.max(0, Math.min(n - 1, i));
+      var v = VIEW[cur] ? VIEW[cur]() : [[0, 0], 1]; C = v[0]; Z = v[1];
+      if (!within(X)) { X = X0.slice(); if (VIEW[cur]) { v = VIEW[cur](); C = v[0]; Z = v[1]; } }
+      steps.forEach(function (s, k) { s.hidden = k !== cur; });
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === cur ? "true" : "false"); b.tabIndex = k === cur ? 0 : -1; });
+      if (focusTab) tabs[cur].focus();
+      var hl = (steps[cur].getAttribute("data-blocks") || "").split(" ");
+      blocks.forEach(function (b) { var on = hl.indexOf(b.getAttribute("data-b")) >= 0; b.classList.toggle("dm-hl", on); b.classList.toggle("dm-dim", !on); });
+      root.querySelector("[data-role=count]").textContent = (cur + 1) + " / " + n;
+      var h = steps[cur].querySelector("h4"); if (live && h && !silent && !focusTab) live.textContent = "Step " + h.textContent;
+      draw();
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () { show(+b.getAttribute("data-go")); });
+      b.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[e.key];
+        if (k !== undefined) { e.preventDefault(); e.stopPropagation(); show(k, true); }
+      });
+    });
+    var BLOCK_STEP = { inputs: 0, lambda: 1, embed: 2, ctx: 3, cj: 4, tokens: 5, probe: 6, dec: 7, sum: 8, out: 8 };
+    blocks.forEach(function (b) {
+      var go = BLOCK_STEP[b.getAttribute("data-b")];
+      if (go === undefined) return;
+      b.style.cursor = "pointer"; b.setAttribute("tabindex", 0); b.setAttribute("role", "button");
+      b.setAttribute("aria-label", "go to step " + (go + 1));
+      b.addEventListener("click", function () { show(go); });
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(go); } });
+    });
+    root.querySelector("[data-role=prev]").addEventListener("click", function () { show(cur - 1); });
+    root.querySelector("[data-role=next]").addEventListener("click", function () { show(cur + 1); });
+    root.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      var t = e.target; if (t.closest && (t.closest("mjx-container") || t.closest("input, textarea, select"))) return;
+      if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
+    });
+    show(0, false, true);
+  }
+
   var KINDS = { rotate: rotateDemo, superposition: superDemo, damping: dampDemo, qkv: qkvDemo, permutation: permDemo,
-    tables: tablesDemo, toggle: toggleDemo, tokens: tokensDemo };
+    tables: tablesDemo, toggle: toggleDemo, tokens: tokensDemo, c2steps: c2stepsDemo };
   /* wide diagrams scroll sideways on phones: say so when they overflow */
 
   /* ------------------------------------------------------------------------------------------------

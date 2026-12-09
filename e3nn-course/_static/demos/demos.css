@@ -141,3 +141,22 @@ html[data-theme="dark"] {
 .dm-bar.dm-neg { background: var(--dm-bad); }
 
 @media (prefers-reduced-motion: reduce) { .dm-figure * { transition: none !important; animation: none !important; } }
+
+/* C2 step-through (Lesson 05h) */
+.dm-stepnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.dm-stepnav .dm-btn { font-size: .76rem; padding: 3px 8px; }
+.dm-steps-grid { display: grid; grid-template-columns: minmax(170px, 0.62fr) minmax(0, 1.38fr); gap: 14px; align-items: start; }
+@media (max-width: 720px) { .dm-steps-grid { grid-template-columns: minmax(0, 1fr); } .dm-steps-diag { max-width: 200px; margin: 0 auto; } }
+.dm-figure svg .dm-blk { transition: opacity .2s; }
+.dm-figure svg .dm-blk rect { transition: stroke-width .2s; }
+.dm-figure svg .dm-blk.dm-dim { opacity: .38; }
+.dm-figure svg .dm-blk.dm-hl rect { stroke: var(--dm-accent); stroke-width: 3; }
+.dm-steps .dm-step { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--dm-surface); }
+.dm-steps .dm-step[hidden] { display: none; }
+.dm-steps .dm-step h4 { font-size: 1rem; margin: 0 0 .4rem; }
+.dm-steps .dm-step div.math { overflow-x: auto; overflow-y: hidden; font-size: .95em; }
+.dm-steps:focus { outline: none; } .dm-steps:focus-visible { outline: 2px solid var(--dm-accent); outline-offset: 3px; }
+.dm-stepnav .dm-btn[aria-selected="true"] { background: var(--dm-accent); color: var(--dm-bg); border-color: var(--dm-accent); }
+.dm-figure svg .dm-blk:focus { outline: none; } .dm-figure svg .dm-blk:focus-visible rect { stroke: var(--dm-accent); stroke-width: 3; stroke-dasharray: 4 2; }
+.dm-figure svg .dm-q:focus { outline: none; } .dm-figure svg .dm-q:focus-visible circle.dm-hit { fill: var(--dm-out-soft); }
+.dm-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

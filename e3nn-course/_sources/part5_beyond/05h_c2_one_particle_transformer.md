@@ -161,6 +161,13 @@ where $\mathbf v_{jc}$ are $j$'s context vectors and $\mathbf w_{jc}$ the probe'
 :file: ../demos/c2_layers.html
 ```
 
+The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.
+
+```{raw} html
+:file: ../demos/c2_steps.html
+```
+
 **Symmetry.** C2 obeys the two rules of model B. Learned maps see only invariants, and vectors come out only as
 invariant coefficients times vectors that turn with the input. It is therefore exactly O(3)-equivariant,
 reflections included, as well as invariant to translations and to relabelling the particles. The research code
