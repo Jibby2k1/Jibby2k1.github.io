@@ -141,6 +141,13 @@ Put together, the three steps give the research model. Here it is layer by layer
 :file: ../demos/b_layers.html
 ```
 
+The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.
+
+```{raw} html
+:file: ../demos/b_steps.html
+```
+
 Let us generate six toy suspensions and gather one batch of inputs. As in Lesson 05a, the shielding rule
 will be applied later, to the $M$ neighbours a model sees, so the suspensions themselves are generated
 without it.

@@ -59,8 +59,8 @@
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part2_a0/02b_two_branches';</script>
-    <script defer="defer" src="../_static/demos/demos.js?v=f9b964f2"></script>
-    <script src="../_static/demos/demos.js?v=f9b964f2"></script>
+    <script defer="defer" src="../_static/demos/demos.js?v=a3110e8a"></script>
+    <script src="../_static/demos/demos.js?v=a3110e8a"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Every message lies in span(x, e)" href="02c_span_property.html" />
@@ -649,6 +649,138 @@ research model <span class="math notranslate nohighlight">\(\rho\)</span> is an 
       <p class="dm-note">This lesson's <code>MiniA0(width=C, depth)</code> has the same layout with C = 16 channels and 2 layers per branch (the trained model of Section 5 is <code>MiniA0(64, 3)</code>). Sizes and counts here are the paper's Table S3: scalar 800 + 2 × 40,200, vector 600 + 2 × 40,200, head 200.</p>
     </div>
   </div>
+</div>
+<p>The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.</p>
+<div class="dm-figure dm-steps" data-dm="archsteps" data-model="a0">
+  <div class="dm-kicker">Interactive · step through A0 block by block · arrow keys or the buttons; drag the teal query point wherever it is shown (or focus it and use the arrow keys)</div>
+  <div class="dm-title">A0, one block at a time: where you are in the architecture, the maths at that block, and what it means physically</div>
+  <div class="dm-stepnav" role="tablist" aria-label="A0 steps">
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-0" aria-controls="a0s-panel-0" data-go="0">1 · inputs</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-1" aria-controls="a0s-panel-1" data-go="1">2 · neighbours</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-2" aria-controls="a0s-panel-2" data-go="2">3 · scalar branch</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-3" aria-controls="a0s-panel-3" data-go="3">4 · vector branch</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-4" aria-controls="a0s-panel-4" data-go="4">5 · product &amp; head</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-5" aria-controls="a0s-panel-5" data-go="5">6 · sum</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-6" aria-controls="a0s-panel-6" data-go="6">7 · no shielding</button>
+    <button class="dm-btn" type="button" role="tab" id="a0s-tab-7" aria-controls="a0s-panel-7" data-go="7">8 · states</button>
+  </div>
+  <div class="dm-steps-grid">
+    <div class="dm-steps-diag">
+      <svg class="dm-svg" viewBox="0 0 240 560" role="group" aria-label="A0 block diagram. Particle states feed the inputs; the M nearest particles of the query point are the neighbours; each neighbour goes through a scalar branch and a vector branch, their channel-wise product and a linear head give its message; the velocity is the sum of the messages. The block for the current step is highlighted.">
+        <defs><marker id="a0s-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fm"/></marker></defs>
+        <g data-b="state" class="dm-blk"><rect x="20" y="6" width="200" height="38" rx="9" class="box"/>
+          <text x="120" y="23" text-anchor="middle" font-size="11" class="t-bold">Particle states q_j</text>
+          <text x="120" y="37" text-anchor="middle" font-size="10" class="t-mono t-mute">base or refined (Part III)</text></g>
+        <path d="M120 44 v10" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="inputs" class="dm-blk"><rect x="20" y="56" width="200" height="38" rx="9" class="bv"/>
+          <text x="120" y="73" text-anchor="middle" font-size="11" class="t-bold">Inputs</text>
+          <text x="120" y="87" text-anchor="middle" font-size="10" class="t-mono t-mute">r_j, q_j, ρ, φ_j · query x_f</text></g>
+        <path d="M120 94 v10" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="nbr" class="dm-blk"><rect x="20" y="106" width="200" height="38" rx="9" class="box"/>
+          <text x="120" y="123" text-anchor="middle" font-size="11" class="t-bold">M nearest neighbours</text>
+          <text x="120" y="137" text-anchor="middle" font-size="10" class="t-mono t-mute">M = 64 (paper), fixed count</text></g>
+        <path d="M120 144 v10" class="lm" marker-end="url(#a0s-a)"/>
+        <rect x="8" y="158" width="224" height="250" rx="12" class="grp"/>
+        <text x="16" y="174" font-size="10" class="t-mono t-mute">per neighbour j, same weights</text>
+        <g data-b="sb" class="dm-blk"><rect x="18" y="184" width="98" height="96" rx="8" class="bs"/>
+          <text x="67" y="203" text-anchor="middle" font-size="11" class="t-bold t-s">Scalar</text>
+          <text x="67" y="218" text-anchor="middle" font-size="9.5" class="t-mono t-mute" textLength="88" lengthAdjust="spacingAndGlyphs">s_j = (|q_j|,ρ,φ_j)</text>
+          <text x="67" y="234" text-anchor="middle" font-size="9.5" class="t-mono t-mute">3 × (Linear</text>
+          <text x="67" y="248" text-anchor="middle" font-size="9.5" class="t-mono t-mute">+ ReLU)</text>
+          <text x="67" y="268" text-anchor="middle" font-size="9.5" class="t-mono t-s">gates y_u ≥ 0</text></g>
+        <g data-b="vb" class="dm-blk"><rect x="124" y="184" width="98" height="96" rx="8" class="bv"/>
+          <text x="173" y="203" text-anchor="middle" font-size="11" class="t-bold t-v">Vector</text>
+          <text x="173" y="218" text-anchor="middle" font-size="9.5" class="t-mono t-mute">x_fj, e_j</text>
+          <text x="173" y="234" text-anchor="middle" font-size="9.5" class="t-mono t-mute">3 × (o3.Linear</text>
+          <text x="173" y="248" text-anchor="middle" font-size="9.5" class="t-mono t-mute">+ norm act.)</text>
+          <text x="173" y="268" text-anchor="middle" font-size="9.5" class="t-mono t-v">v_u, |v_u| &lt; 1</text></g>
+        <path d="M67 280 v14 h40" class="lm"/><path d="M173 280 v14 h-40" class="lm"/><path d="M120 294 v8" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="prod" class="dm-blk"><rect x="40" y="304" width="160" height="34" rx="8" class="box"/>
+          <text x="120" y="325" text-anchor="middle" font-size="11" class="t-mono">p_u = y_u · v_u</text></g>
+        <path d="M120 338 v10" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="head" class="dm-blk"><rect x="40" y="350" width="160" height="46" rx="8" class="bv"/>
+          <text x="120" y="368" text-anchor="middle" font-size="11" class="t-bold">Head (no bias)</text>
+          <text x="120" y="384" text-anchor="middle" font-size="10" class="t-mono t-mute">message m_j (one vector)</text></g>
+        <path d="M120 396 v26" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="sum" class="dm-blk"><rect x="24" y="424" width="192" height="34" rx="8" class="bo"/>
+          <text x="120" y="445" text-anchor="middle" font-size="11" class="t-mono">Σ over the M neighbours</text></g>
+        <path d="M120 458 v14" class="lm" marker-end="url(#a0s-a)"/>
+        <g data-b="out" class="dm-blk"><rect x="20" y="474" width="200" height="38" rx="9" class="bo"/>
+          <text x="120" y="497" text-anchor="middle" font-size="12" class="t-bold t-o">u(x_f)</text></g>
+        <text x="120" y="534" text-anchor="middle" font-size="10" class="t-mono t-mute">paper size: C = 200 channels,</text>
+        <text x="120" y="548" text-anchor="middle" font-size="10" class="t-mono t-mute">3 layers per branch, 162,400 params</text>
+      </svg>
+    </div>
+    <div class="dm-steps-main">
+      <svg class="dm-svg dm-stage" data-role="scene" viewBox="-160 -105 320 210" role="group" aria-label="Physical picture for the current step: a two-dimensional slice of particles and a query point."></svg>
+      <div data-role="readout" class="dm-readout"></div>
+    </div>
+  </div>
+  <div class="dm-controls">
+    <button class="dm-btn" type="button" data-role="prev">← previous</button>
+    <span class="dm-mono" data-role="count"></span>
+    <button class="dm-btn" type="button" data-role="next">next →</button>
+  </div>
+  <div class="dm-sr" data-role="live" aria-live="polite"></div>
+
+  <section class="dm-step" id="a0s-panel-0" role="tabpanel" aria-labelledby="a0s-tab-0" data-step="0" data-blocks="inputs out">
+    <h4>1 · Inputs and output</h4>
+    <p>For each particle <span class="math notranslate nohighlight">\(j\)</span>: its position <span class="math notranslate nohighlight">\(\mathbf r_j\)</span>, its slip <span class="math notranslate nohighlight">\(\mathbf q_j\)</span> (magnitude and direction <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>), the density ratio <span class="math notranslate nohighlight">\(\rho\)</span> and the local volume fraction <span class="math notranslate nohighlight">\(\phi_j\)</span>. The output is the fluid velocity <span class="math notranslate nohighlight">\(\mathbf u(\mathbf x_f)\)</span> at a query point <span class="math notranslate nohighlight">\(\mathbf x_f\)</span>.</p>
+    <p class="dm-note">In the picture: grey discs are particles (diameter d), orange arrows their slip directions, the teal ring the query point. The picture is a thin 2D slice, so it shows far fewer particles than the 3D neighbourhood it stands for.</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-1" role="tabpanel" aria-labelledby="a0s-tab-1" data-step="1" data-blocks="nbr">
+    <h4>2 · The M nearest neighbours</h4>
+    <p>A0 uses the <span class="math notranslate nohighlight">\(M\)</span> particles nearest to the query point (<span class="math notranslate nohighlight">\(M = 64\)</span> in the paper), with the offsets</p>
+    <div class="math notranslate nohighlight">\[ \mathbf x_{fj} = \mathbf x_f - \mathbf r_j, \qquad j = 1,\dots,M . \]</div>
+    <p>The count is fixed, so the reach is not: in a dilute suspension the <span class="math notranslate nohighlight">\(M\)</span>-th neighbour is far away, in a dense one close by. Each neighbour is handled on its own by the same network.</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-2" role="tabpanel" aria-labelledby="a0s-tab-2" data-step="2" data-blocks="sb">
+    <h4>3 · Scalar branch: numbers only</h4>
+    <p>Neighbour <span class="math notranslate nohighlight">\(j\)</span>'s three scalars <span class="math notranslate nohighlight">\(\mathbf s_j = (|\mathbf q_j|, \rho, \phi_j)\)</span> go through three linear layers with ReLU:</p>
+    <div class="math notranslate nohighlight">\[ \mathbf y_j = \mathrm{ReLU}\big(W_3\,\mathrm{ReLU}(W_2\,\mathrm{ReLU}(W_1 \mathbf s_j + \mathbf c_1) + \mathbf c_2) + \mathbf c_3\big) \in \mathbb R^{200}, \qquad y_{ju} \ge 0 . \]</div>
+    <p>This branch never sees the geometry: no offset, no direction. Its 200 outputs are <b>gates</b> that will scale the vector channels. They are non-negative because of the final ReLU, a design choice rather than a symmetry requirement.</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-3" role="tabpanel" aria-labelledby="a0s-tab-3" data-step="3" data-blocks="vb">
+    <h4>4 · Vector branch: arrows only</h4>
+    <p>The two arrows <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> (two <code>1o</code> inputs) go through three equivariant layers. Each mixes whole arrows with ordinary weights, then squashes their lengths:</p>
+    <div class="math notranslate nohighlight">\[ \mathbf h_w = \frac{1}{\sqrt{C_{\mathrm{in}}}}\sum_u W_{uw}\,\mathbf v_u, \qquad \mathbf v_w \leftarrow \tanh\big(|\mathbf h_w| + b_w\big)\,\frac{\mathbf h_w}{|\mathbf h_w|} . \]</div>
+    <p>The linear step never mixes <i>x</i>, <i>y</i> and <i>z</i> components and has no bias vector, so it commutes with every rotation and reflection. The norm activation keeps each arrow on its line and squashes its length below 1. It depends only on the length, an invariant; this is where distance and angle enter A0. The branch never sees <span class="math notranslate nohighlight">\(\mathbf s_j\)</span>, and every output arrow is a combination of the two input arrows.</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-4" role="tabpanel" aria-labelledby="a0s-tab-4" data-step="4" data-blocks="prod head">
+    <h4>5 · Channel-wise product and head: one message per neighbour</h4>
+    <div class="math notranslate nohighlight">\[ \mathbf p_{ju} = y_{ju}\,\mathbf v_{ju}, \qquad \mathbf m_j = \sum_{u=1}^{200} w_u\,\mathbf p_{ju} \quad \text{(no bias, no activation).} \]</div>
+    <p>Here <span class="math notranslate nohighlight">\(w_u = W^{\mathrm{head}}_u/\sqrt{200}\)</span> is the effective head weight: it includes e3nn's <span class="math notranslate nohighlight">\(1/\sqrt{C_{\mathrm{in}}}\)</span> factor, as in step 4 (Lesson 02b, Section 4.1).</p>
+    <p>The product has no weights; the head is a single linear map from 200 vector channels to one vector. Because every vector in the branch was built from <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> with invariant coefficients, so is the message:</p>
+    <div class="math notranslate nohighlight">\[ \mathbf m_j = a_j\,\mathbf x_{fj} + b_j\,\mathbf e_j , \]</div>
+    <p>the <b>span property</b> of Lesson 02c: each message lies in the plane of its own two arrows.</p>
+    <p class="dm-note">The arrows in the picture are illustrative (made-up coefficients).</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-5" role="tabpanel" aria-labelledby="a0s-tab-5" data-step="5" data-blocks="sum out">
+    <h4>6 · Sum over neighbours</h4>
+    <div class="math notranslate nohighlight">\[ \mathbf u(\mathbf x_f) = \sum_{j=1}^{M} \mathbf m_j \]</div>
+    <p>The same weights act on every neighbour and the sum ignores their order, so the model is permutation-invariant; and since every message is equivariant, so is the sum. Each plane differs, so the sum can point in any 3D direction even though each message lies in its own plane.</p>
+    <p class="dm-note">Arrows are illustrative. Size: 81,200 (scalar) + 81,000 (vector) + 200 (head) = 162,400 parameters.</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-6" role="tabpanel" aria-labelledby="a0s-tab-6" data-step="6" data-blocks="sb vb head">
+    <h4>7 · What A0 cannot do: shielding</h4>
+    <p>Every block depends on neighbour <span class="math notranslate nohighlight">\(j\)</span> alone. Neighbour <span class="math notranslate nohighlight">\(j\)</span>'s message is a function of <span class="math notranslate nohighlight">\((\mathbf x_{fj}, \mathbf e_j, \mathbf s_j)\)</span> only, so moving another particle <span class="math notranslate nohighlight">\(k\)</span> changes no other message, except through <span class="math notranslate nohighlight">\(\phi_j\)</span>, the local volume fraction built from <span class="math notranslate nohighlight">\(j\)</span>'s own neighbours (Lesson 05f moves <span class="math notranslate nohighlight">\(k\)</span> with every <span class="math notranslate nohighlight">\(\phi_j\)</span> held fixed and measures a change of exactly 0). <span class="math notranslate nohighlight">\(\phi_j\)</span> says how crowded <span class="math notranslate nohighlight">\(j\)</span>'s neighbourhood is, not where the neighbours sit, so a particle between <span class="math notranslate nohighlight">\(j\)</span> and the query point cannot weaken <span class="math notranslate nohighlight">\(j\)</span>'s contribution: A0 cannot represent shielding (Lesson 05a).</p>
+    <p class="dm-note">Drag the query point: j's message stays the same whether or not k is on the line of sight. On 48 held-out DNS cases (research comparison, fixed states), A0 reaches R² = 0.711 against 0.898 for model B, whose tokens interact (paper-size A0, 162,400 parameters, but given the 96 nearest particles like B; macro R² over 4 held-out folds, mean of 2 seeds, development snapshots; training recipe tuned for B and C. A0 with 256 neighbours also scored 0.711, so the gap is not a neighbourhood-size effect).</p>
+  </section>
+
+  <section class="dm-step" id="a0s-panel-7" role="tabpanel" aria-labelledby="a0s-tab-7" data-step="7" data-blocks="state">
+    <h4>8 · Refined particle states (Part III)</h4>
+    <p>A0 makes up for part of its limit through the particle states. The slip of particle <span class="math notranslate nohighlight">\(i\)</span> should be measured against the fluid next to it, which the other particles drag along:</p>
+    <div class="math notranslate nohighlight">\[ \mathbf q_i = \mathbf q_i^{\mathrm{base}} - W_i(\mathbf q), \qquad W_i(\mathbf q) = \sum_{l=1}^{L} w_l \sum_{j\in N_M(i)} \mathbf m_j(\mathbf r_i + a\,\mathbf n_l;\, \mathbf q_j), \]</div>
+    <p>where <span class="math notranslate nohighlight">\(W_i\)</span> is A0's predicted flow from the other particles (its <span class="math notranslate nohighlight">\(M\)</span> nearest, <span class="math notranslate nohighlight">\(N_M(i)\)</span>, with <span class="math notranslate nohighlight">\(i\)</span> excluded, as in the research code; the course's version picks them afresh at each surface point), averaged over particle <span class="math notranslate nohighlight">\(i\)</span>'s surface with a Lebedev rule: <span class="math notranslate nohighlight">\(\mathbf m_j\)</span> is the message of step 5 evaluated at the surface point, <span class="math notranslate nohighlight">\(a = d/2\)</span> the particle radius, <span class="math notranslate nohighlight">\(L = 50\)</span> points with weights <span class="math notranslate nohighlight">\(w_l\)</span>. The states are updated by damped Picard steps, <span class="math notranslate nohighlight">\(\mathbf q_{k+1} = (1-\alpha)\,\mathbf q_k + \alpha\,T(\mathbf q_k)\)</span> (the research uses <span class="math notranslate nohighlight">\(\alpha = 0.125\)</span>). The research does not iterate to the fixed point: it makes one update per training cycle and a few updates (a budget chosen on development data) at inference, because iterating a learned map much longer makes the field worse (Lesson 03a). Through the refined states, a neighbour's message does carry information about the other particles, though only through each particle's own state.</p>
+    <p class="dm-note">The picture is schematic: faint arrows are base states, solid arrows refined ones. In the research harness, training A0 with refined states lifted Case 13 from 0.752 to 0.845.</p>
+  </section>
 </div>
 <p>We work with a seeded, untrained <code class="docutils literal notranslate"><span class="pre">MiniA0</span></code> in float64 for the identities and checks, and with real toy inputs: 200
 query points in one snapshot, <span class="math notranslate nohighlight">\(M = 16\)</span> neighbours each, and the toy’s exact slip as the state.</p>

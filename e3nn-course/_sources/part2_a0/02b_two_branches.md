@@ -147,6 +147,13 @@ The sketch above is one neighbour's view. Below is the full network of the paper
 :file: ../demos/a0_layers.html
 ```
 
+The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.
+
+```{raw} html
+:file: ../demos/a0_steps.html
+```
+
 We work with a seeded, untrained `MiniA0` in float64 for the identities and checks, and with real toy inputs: 200
 query points in one snapshot, $M = 16$ neighbours each, and the toy's exact slip as the state.
 

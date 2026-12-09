@@ -572,8 +572,8 @@
         label(add(P[K], mul(g.c, 0.5)), "c", "t-mute t-bold", 2, -6, 11);
         label([P[J][0] - RSH * 0.72, P[J][1] + RSH * 0.72], "2.5 d·λ", "t-a t-mono", -24, 12);
         query();
-        read.textContent = "t = " + g.t.toFixed(2) + " (0 at j, 1 at x) · ρ⊥ = " + (g.rp / D).toFixed(2) + " d = " + (g.rp / (D * LAM)).toFixed(2) +
-          " in λ units · " + (on ? "k is on the line of sight (0 < t < 1.5, ρ⊥ < 0.5 λ-units)" : "k is off the line of sight") + " · in 3D j has about 17 probe neighbours · drag x";
+        read.textContent = "t = " + g.t.toFixed(2) + " (position of k along j→x, 0 at j, 1 at x) · d⊥ (distance of k from that line) = " + (g.rp / D).toFixed(2) + " d = " + (g.rp / (D * LAM)).toFixed(2) +
+          " in λ units · " + (on ? "k is on the line of sight (0 < t < 1.5, d⊥ < 0.5 λ-units)" : "k is off the line of sight") + " · in 3D j has about 17 probe neighbours · drag x";
       },
       function () {             /* 8 decoder (zoomed on x, schematic coefficients that turn with the geometry) */
         var g = geom(), ah = unit(g.a), pa = [-ah[1], ah[0]], ch = unit(g.c), bh = unit(g.b), o = M(X);
@@ -667,8 +667,314 @@
     show(0, false, true);
   }
 
+
+  /* ------------------------------------------------------------------------------------------------
+     A0 / B step-through (Lessons 02b and 05f): same engine as the C2 step-through, with data-model="a0"
+     or "b". Toy 2D slice in world units of pixels (particle diameter D = 14) with the same seeded packing.
+     The slice shows the nearest 12 (A0) or 14 (B) particles; in 3D the models use 64 and 96. Arrows,
+     attention weights and refined states are schematic; step 7 of B shades with the toy shielding rule of
+     Lesson 05a (sigma 0.95, width 1 d, tau 0.1), not with B's learned behaviour. Steps that single out
+     particle j (and k) refuse drags that would take them out of the nearest set.                         */
+  function archStepsDemo(root) {
+    var model = root.getAttribute("data-model") === "b" ? "b" : "a0";
+    var svg = root.querySelector("svg[data-role=scene]"), mk = markers(svg, 4.5);
+    var scene = el("g", {}, svg), read = root.querySelector("[data-role=readout]"), live = root.querySelector("[data-role=live]");
+    var steps = [].slice.call(root.querySelectorAll(".dm-step"));
+    var tabs = [].slice.call(root.querySelectorAll("[data-go]"));
+    var blocks = [].slice.call(root.querySelectorAll(".dm-steps-diag [data-b]"));
+    var D = 14, R = D / 2, J = 0, K = 1, X0 = [30, -13], X = X0.slice(), MS = model === "b" ? 14 : 12, M3 = model === "b" ? 96 : 64;
+    var P = [[-20, 6], [5, 2]];
+    (function pack() {
+      var seed = 12345, tries = 0;
+      function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+      function segDist(p, a, b) {
+        var ab = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / (ab[0] * ab[0] + ab[1] * ab[1])));
+        return Math.hypot(p[0] - a[0] - t * ab[0], p[1] - a[1] - t * ab[1]);
+      }
+      while (P.length < 46 && tries++ < 6000) {
+        var c = [-152 + 304 * rnd(), -97 + 194 * rnd()], ok = true;
+        for (var i = 0; i < P.length && ok; i++) if (Math.hypot(c[0] - P[i][0], c[1] - P[i][1]) < 22) ok = false;
+        if (ok && Math.hypot(c[0] - X0[0], c[1] - X0[1]) < 16) ok = false;
+        if (ok && segDist(c, P[J], X0) < 15) ok = false;
+        if (ok) P.push(c);
+      }
+    })();
+    var E = P.map(function (p, i) { var a = Math.PI / 2 + 0.45 * Math.sin(1.7 * i + 0.3); return [Math.cos(a), Math.sin(a)]; });
+    var cur = 0, n = steps.length, C = [0, 0], Z = 1;
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+    function mul(a, s) { return [a[0] * s, a[1] * s]; }
+    function unit(a) { var l = nrm(a) || 1; return [a[0] / l, a[1] / l]; }
+    function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    function sig(z) { return 1 / (1 + Math.exp(-z)); }
+    function M(p) { return [(p[0] - C[0]) * Z, (p[1] - C[1]) * Z]; }
+    function arrowS(s, v, cls, w) {
+      return el("line", { x1: s[0], y1: s[1], x2: s[0] + v[0], y2: s[1] + v[1], "class": cls, style: "stroke-width:" + (w || 2),
+        "marker-end": mk[cls.split(" ")[0].replace(/^l/, "f")] }, scene);
+    }
+    function line(p, q, cls, w, op) { var a = M(p), b = M(q); return el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "class": cls, style: "stroke-width:" + (w || 1.5), opacity: op === undefined ? 1 : op }, scene); }
+    function circle(c, r, cls, extra) { var s = M(c), a = { cx: s[0], cy: s[1], r: r * Z, "class": cls }; for (var k in extra || {}) a[k] = extra[k]; return el("circle", a, scene); }
+    function label(p, s, cls, dx, dy, fs) { var m = M(p); return txt(scene, m[0] + (dx || 0), m[1] + (dy || 0), s, { "font-size": fs || 9, "class": cls || "t-mono" }); }
+    function chip(p, s, cls, dx, dy) {
+      var m = M(p), w = 7 + 5.6 * s.length;
+      el("rect", { x: m[0] + dx, y: m[1] + dy, width: w, height: 16, rx: 4, "class": cls }, scene);
+      txt(scene, m[0] + dx + w / 2, m[1] + dy + 11.5, s, { "font-size": 9, "text-anchor": "middle", "class": "t-mono" });
+    }
+    function particles(opts) {
+      opts = opts || {};
+      P.forEach(function (p, i) {
+        var op = opts.op ? opts.op(i) : 1;
+        circle(p, R, "fp", { opacity: op });
+        if (opts.slip !== false) arrowS(add(M(p), mul(E[i], R * Z)), mul(E[i], 10), "lv", 1.4).setAttribute("opacity", op);
+      });
+    }
+    function nearest(x) {
+      x = x || X;
+      return P.map(function (p, i) { return [dist(p, x), i]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, MS).map(function (a) { return a[1]; });
+    }
+    var qg = el("g", { "class": "drag dm-q", tabindex: 0, role: "button", "aria-roledescription": "draggable point", "aria-label": "query point x_f: drag it, or use the arrow keys" }, svg);
+    el("circle", { r: 13, "class": "dm-hit" }, qg);
+    el("circle", { r: 4.5, fill: "none", "class": "lo", style: "stroke-width:2.2" }, qg);
+    var qlab = txt(qg, 7, -7, "x_f", { "font-size": 10, "class": "t-o t-bold" });
+    /* steps that single out j (and k) need them among the nearest; margins keep arrows and labels on the canvas */
+    var NEED = model === "b" ? { 1: [J], 2: [J], 3: [J], 4: [J], 6: [J, K] } : { 2: [J], 3: [J], 4: [J], 6: [J, K] };
+    var PAD = { 4: [100, 45], 5: [112, 62], 6: [112, 52] };
+    function okAt(w) {
+      var s = M(w), pad = PAD[cur] || [152, 98];
+      if (Math.abs(s[0]) > pad[0] || Math.abs(s[1]) > pad[1]) return false;
+      for (var i = 0; i < P.length; i++) if (dist(w, P[i]) < R + 2) return false;
+      var nb = nearest(w);
+      return (NEED[cur] || []).every(function (i) { return nb.indexOf(i) >= 0; });
+    }
+    function tryMove(w) { if (!okAt(w)) return; X = w; draw(); }
+    draggable(svg, qg, function (pt) { tryMove([pt.x / Z + C[0], pt.y / Z + C[1]]); });
+    qg.addEventListener("keydown", function (e) {
+      var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); e.stopPropagation(); tryMove(add(X, mul(d, 4 / Z)));
+      clearTimeout(qg._t); qg._t = setTimeout(function () { if (live) live.textContent = read.textContent; }, 400);
+    });
+    var qShown = false;
+    function query(lab) { qShown = true; qlab.style.display = lab === false ? "none" : ""; }
+    function placeQuery() {
+      var s = M(X); qg.setAttribute("transform", "translate(" + s[0] + "," + s[1] + ")");
+      qg.style.display = qShown ? "" : "none"; qg.setAttribute("tabindex", qShown ? 0 : -1);
+    }
+    function toyW(xf, k) {      /* Lesson 05a: weight of k on the line of sight from j to xf */
+      var a = sub(xf, P[J]), b = sub(P[k], P[J]), na2 = dot(a, a) || 1, t = dot(a, b) / na2;
+      var rp = Math.sqrt(Math.max(dot(b, b) - dot(b, a) * dot(b, a) / na2, 0));
+      return { w: Math.exp(-Math.pow(rp / D, 2)) * sig(t / 0.1) * sig((1 - t) / 0.1), t: t, rp: rp };
+    }
+    function toyMsg(i) {        /* schematic per-neighbour contribution (not a trained model) */
+      var a = sub(X, P[i]), d = nrm(a) || 1, w = 1 / (1 + Math.pow(d / 30, 2));
+      return add(mul(E[i], 15 * w), mul(a, -0.06 * w * dot(a, E[i]) / d));
+    }
+    function sumStep(note) {
+      var nb = nearest(), tot = [0, 0];
+      particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.2; }, slip: false });
+      nb.forEach(function (i) { var f = toyMsg(i); line(P[i], X, "lm", 0.5, 0.45); arrowS(M(P[i]), f, "lo", 1.3).setAttribute("opacity", 0.75); tot = add(tot, f); });
+      var ut = mul(tot, 0.35);
+      arrowS(M(X), ut, "lo", 3.2); label(add(X, ut), "u(x_f)", "t-o t-bold", 4, 6, 10);
+      query(false);
+      read.textContent = note + " · small arrows: each neighbour's term at x_f, drawn at its particle; thick arrow: their sum · schematic values · drag x_f";
+    }
+    var shadeKey = null, shadeD = "";
+    function shieldScene(isB) {
+      var g = toyW(X, K), on = g.t > 0 && g.t < 1 && g.rp < D;
+      var nb = nearest(), Sk = 1 - 0.95 * g.w, S = 1;
+      nb.forEach(function (i) { if (i !== J) S *= 1 - 0.95 * toyW(X, i).w; });
+      if (!isB) S = 1;
+      if (isB) {               /* shade the x_f positions where k alone shadows j (weight above 1/e); fixed per view, so cached */
+        var key = C.join() + "," + Z;
+        if (shadeKey !== key) {
+          var d = [];
+          for (var sy = -105; sy < 105; sy += 1.5) {
+            var x0 = null;
+            for (var sx = -160; sx <= 161.5; sx += 1.5) {
+              var inside = sx <= 160 && toyW([sx / Z + C[0], sy / Z + C[1]], K).w > Math.exp(-1);
+              if (inside && x0 === null) x0 = sx;
+              if (!inside && x0 !== null) { d.push("M" + x0 + " " + sy + "h" + (sx - x0) + "v1.5h" + (x0 - sx) + "z"); x0 = null; }
+            }
+          }
+          shadeKey = key; shadeD = d.join("");
+        }
+        el("path", { d: shadeD, "class": "fb", opacity: 0.28, "shape-rendering": "crispEdges" }, scene);
+      }
+      particles({ op: function (i) { return i === J || i === K ? 1 : 0.18; }, slip: false });
+      line(P[J], X, "lm dash", 1.2);
+      label(P[J], "j", "t-bold", -4, -17, 11); label(P[K], "k", "t-bold t-a", -3, -17, 11);
+      var m = toyMsg(J), s = M(X), base = mul(unit(m), 40);
+      arrowS(s, base, "lm dash", 1.6);
+      if (S * 40 > 3) arrowS(s, mul(base, S), "lo", 2.8);
+      txt(scene, -152, -90, isB ? "at x_f: solid = j's term with the toy factors, dashed = without" : "at x_f: j's message with k (solid) and without k (dashed) coincide", { "font-size": 9.5, "class": "t-mute" });
+      if (isB) {
+        txt(scene, -152, -78, "shaded: where k alone shadows j", { "font-size": 9.5, "class": "t-b" });
+        txt(scene, -152, -66, "solid = " + S.toFixed(2) + " × dashed", { "font-size": 9.5, "class": "t-o t-bold" });
+      }
+      query();
+      read.textContent = "t (position of k along j→x_f, 0 at j, 1 at x_f) = " + g.t.toFixed(2) + " · d⊥ (distance of k from that line) = " + (g.rp / D).toFixed(2) + " d · " +
+        (on ? "k is on the line of sight" : "k is off the line of sight") + " · " +
+        (isB ? "toy factor from k alone, 1 − σw: " + Sk.toFixed(2) + " · from all tokens: " + S.toFixed(2) + " (Lesson 05a's rule, σ = 0.95; B can learn effects like this)"
+             : "j's message is unchanged: it depends on (x_fj, e_j, s_j) only") + " · drag x_f";
+    }
+    var DRAWS = {
+      a0: [
+        function () { particles(); query(); read.textContent = "N = " + P.length + " particles in this slice · output: u(x_f) at the teal query point"; },
+        function () {
+          var nb = nearest(), rM = dist(P[nb[nb.length - 1]], X);
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.22; }, slip: false });
+          circle(X, rM, "lm dash", { fill: "none" });
+          nb.forEach(function (i) { line(P[i], X, "lo", 1.2, 0.7); });
+          query();
+          read.textContent = "the " + MS + " nearest in this slice stand for M = " + M3 + " in 3D · reach to the farthest: " + (rM / D).toFixed(1) + " d · drag x_f to see the reach change";
+        },
+        function () {
+          particles({ op: function (i) { return i === J ? 1 : 0.22; } });
+          chip(P[J], "s_j = (|q_j|, ρ, φ_j)", "box2", -60, -44); chip(P[J], "→ y_j: 200 gates ≥ 0", "bs", -60, -24);
+          label(P[J], "j", "t-bold", -4, 20, 10);
+          read.textContent = "scalar branch: neighbour j's three numbers only; it never sees where j is or which way it moves";
+        },
+        function () {
+          var a = sub(X, P[J]), s0 = M(P[J]);
+          particles({ op: function (i) { return i === J ? 1 : 0.22; }, slip: false });
+          arrowS(s0, sub(M(X), s0), "lv", 2.2); arrowS(s0, mul(E[J], 30), "lv", 2.2);
+          label(add(P[J], mul(a, 0.5)), "x_fj", "t-v t-bold", 0, -6, 10); label(P[J], "e_j", "t-v t-bold", 6, 30, 10);
+          label(P[J], "j", "t-bold", -12, -8, 10);
+          query();
+          read.textContent = "vector branch input: x_fj and e_j · invariants it can use through the norm activation: |x_fj| = " + (nrm(a) / D).toFixed(2) +
+            " d, x̂_fj·e_j = " + (dot(unit(a), E[J])).toFixed(2) + " · drag x_f";
+        },
+        function () {
+          var a = unit(sub(X, P[J])), s = M(X), t1 = mul(a, 26), t2 = mul(E[J], 30);
+          particles({ op: function (i) { return i === J ? 1 : 0.22; } });
+          line(P[J], X, "lm dash", 1);
+          arrowS(s, t1, "lv", 2.2); arrowS(add(s, t1), t2, "lv", 2.2); arrowS(s, add(t1, t2), "lo", 3);
+          txt(scene, s[0] + t1[0] * 0.5, s[1] + t1[1] * 0.5 - 6, "a_j x_fj", { "font-size": 10, "text-anchor": "middle", "class": "t-v t-bold" });
+          txt(scene, s[0] + t1[0] + 8, s[1] + t1[1] + t2[1] * 0.5, "b_j e_j", { "font-size": 10, "class": "t-v t-bold" });
+          txt(scene, s[0] + t1[0] + t2[0] + 6, s[1] + t1[1] + t2[1] + 12, "m_j", { "font-size": 11, "class": "t-o t-bold" });
+          label(P[J], "j", "t-bold", -4, -12, 10);
+          query(false);
+          read.textContent = "m_j = a_j x_fj + b_j e_j: always in the plane of j's own two arrows (the span property) · schematic values · drag x_f";
+        },
+        function () { sumStep("u(x_f) = Σ_j m_j over the " + MS + " nearest in this slice (M = " + M3 + " in 3D); same weights for every neighbour"); },
+        function () { shieldScene(false); },
+        function () {
+          particles({ slip: false });
+          P.forEach(function (p, i) {
+            var w = [0, 0];
+            P.forEach(function (o, k) { var d = dist(o, p); if (k !== i && d < 34) w = add(w, mul(E[k], 0.35 * (34 - d) / 34)); });
+            var base = mul(E[i], 12), ref = mul(sub(E[i], w), 12);
+            arrowS(add(M(p), mul(E[i], R)), base, "lm", 1.2).setAttribute("opacity", 0.55);
+            arrowS(add(M(p), mul(E[i], R)), ref, "lv", 1.5);
+          });
+          read.textContent = "base states (grey) vs refined states (orange): each slip is corrected by the flow its neighbours drag along · schematic";
+        }
+      ],
+      b: [
+        function () {
+          var nb = nearest();
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.25; } });
+          nb.forEach(function (i) { line(P[i], X, "lo", 1, 0.55); });
+          query();
+          read.textContent = "the " + MS + " nearest in this slice stand for B's 96 tokens · drag x_f";
+        },
+        function () {
+          var a = sub(X, P[J]), s0 = M(P[J]), nb = nearest();
+          particles({ op: function (i) { return i === J ? 1 : nb.indexOf(i) >= 0 ? 0.45 : 0.18; }, slip: false });
+          arrowS(s0, sub(M(X), s0), "lm", 1.4); arrowS(s0, mul(E[J], 28), "lv", 2);
+          chip(P[J], "h_j ∈ ℝ⁴⁸", "bs", -70, -30);
+          label(P[J], "j", "t-bold", 8, -8, 10);
+          query();
+          read.textContent = "token j from invariants only: r_j = " + (nrm(a) / D).toFixed(2) + " d, x̂_fj·e_j = " + dot(unit(a), E[J]).toFixed(2) +
+            ", |q_j|, ρ, φ_j, |e_j| and RBF(r_j) · drag x_f";
+        },
+        function () {
+          var nb = nearest();
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.18; }, slip: false });
+          nb.forEach(function (k) { if (k !== J) { var d = dist(P[k], P[J]); line(P[J], P[k], "la", 1.2, Math.max(0.15, 1 - d / 120)); } });
+          label(P[J], "j", "t-bold", -4, -12, 10);
+          query();
+          read.textContent = "pair invariants P_jk for j and every other token (all " + MS + "×" + MS + " pairs are used; 96×96 in B) → bias b_jk added to the attention logits";
+        },
+        function () {
+          var nb = nearest(), ws = nb.map(function (k) { return [k, Math.exp(-dist(P[k], P[J]) / (2 * D))]; }), z = 0;
+          ws.forEach(function (w) { z += w[1]; });
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.18; }, slip: false });
+          ws.forEach(function (w) {
+            if (w[0] === J) circle(P[J], R + 3, "ls", { fill: "none", style: "stroke-width:" + (0.6 + 7 * w[1] / z) });
+            else line(P[J], P[w[0]], "ls", 0.6 + 7 * w[1] / z, 0.35 + 0.65 * Math.min(1, 3 * w[1] / z));
+          });
+          label(P[J], "j", "t-bold", -4, -12, 10);
+          query();
+          read.textContent = "token j attends to every token, itself included (ring) (line width = schematic weight a_jk) · 3 blocks, 4 heads · only attention mixes tokens";
+        },
+        function () {
+          var nb = nearest();
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.18; }, slip: false });
+          nb.forEach(function (i) { circle(P[i], R + 3, "ls", { fill: "none" }); });
+          chip(P[J], "(α_j, β_j)", "bs", -64, -26);
+          query();
+          read.textContent = "each token ends with two invariant numbers (α_j, β_j), which now depend on all the tokens";
+        },
+        function () { sumStep("u(x_f) = Σ_j α_j x_fj + β_j e_j over the " + MS + " tokens of this slice (96 in B)"); },
+        function () { shieldScene(true); },
+        function () {
+          var nb = nearest(), rM = dist(P[nb[nb.length - 1]], X);
+          particles({ op: function (i) { return nb.indexOf(i) >= 0 ? 1 : 0.22; }, slip: false });
+          circle(X, rM, "lm dash", { fill: "none" });
+          nb.forEach(function (j) { nb.forEach(function (k) { if (j < k) line(P[j], P[k], "la", 0.5, 0.25); }); });
+          query();
+          read.textContent = "attention pairs here: " + MS + "² = " + (MS * MS) + " for this one query point (96² = 9,216 in B, for every query point) · reach " + (rM / D).toFixed(1) + " d · drag x_f";
+        }
+      ]
+    };
+    var DRAW = DRAWS[model];
+    var VIEW = { 6: function () { return [[-5, 2], 1.9]; } };
+    var BLOCK_STEP = model === "b" ? { inputs: 0, tok: 1, pair: 2, blk: 3, head: 4, sum: 5, out: 5 }
+      : { state: 7, inputs: 0, nbr: 1, sb: 2, vb: 3, prod: 4, head: 4, sum: 5, out: 5 };
+    function draw() { clear(scene); qShown = false; DRAW[cur](); placeQuery(); }
+    function show(i, focusTab, silent) {
+      cur = Math.max(0, Math.min(n - 1, i));
+      var v = VIEW[cur] ? VIEW[cur]() : [[0, 0], 1]; C = v[0]; Z = v[1];
+      if (!okAt(X)) X = X0.slice();
+      steps.forEach(function (s, k) { s.hidden = k !== cur; });
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === cur ? "true" : "false"); b.tabIndex = k === cur ? 0 : -1; });
+      if (focusTab) tabs[cur].focus();
+      var hl = (steps[cur].getAttribute("data-blocks") || "").split(" ");
+      blocks.forEach(function (b) { var on = hl.indexOf(b.getAttribute("data-b")) >= 0; b.classList.toggle("dm-hl", on); b.classList.toggle("dm-dim", !on); });
+      root.querySelector("[data-role=count]").textContent = (cur + 1) + " / " + n;
+      var h = steps[cur].querySelector("h4"); if (live && h && !silent && !focusTab) live.textContent = "Step " + h.textContent;
+      draw();
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () { show(+b.getAttribute("data-go")); });
+      b.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[e.key];
+        if (k !== undefined) { e.preventDefault(); e.stopPropagation(); show(k, true); }
+      });
+    });
+    blocks.forEach(function (b) {
+      var go = BLOCK_STEP[b.getAttribute("data-b")];
+      if (go === undefined) return;
+      b.style.cursor = "pointer"; b.setAttribute("tabindex", 0); b.setAttribute("role", "button");
+      b.setAttribute("aria-label", b.querySelector("text").textContent + ": go to step " + tabs[go].textContent);
+      b.addEventListener("click", function () { show(go); });
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(go); } });
+    });
+    root.querySelector("[data-role=prev]").addEventListener("click", function () { show(cur - 1); });
+    root.querySelector("[data-role=next]").addEventListener("click", function () { show(cur + 1); });
+    root.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      var t = e.target; if (t.closest && (t.closest("mjx-container") || t.closest("input, textarea, select"))) return;
+      if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
+    });
+    show(0, false, true);
+  }
+
   var KINDS = { rotate: rotateDemo, superposition: superDemo, damping: dampDemo, qkv: qkvDemo, permutation: permDemo,
-    tables: tablesDemo, toggle: toggleDemo, tokens: tokensDemo, c2steps: c2stepsDemo };
+    tables: tablesDemo, toggle: toggleDemo, tokens: tokensDemo, c2steps: c2stepsDemo, archsteps: archStepsDemo };
   /* wide diagrams scroll sideways on phones: say so when they overflow */
 
   /* ------------------------------------------------------------------------------------------------

@@ -59,8 +59,8 @@
     <script>window.MathJax = {"tex": {"macros": {"vec": ["\\mathbf{#1}", 1], "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'part5_beyond/05f_invariant_attention';</script>
-    <script defer="defer" src="../_static/demos/demos.js?v=f9b964f2"></script>
-    <script src="../_static/demos/demos.js?v=f9b964f2"></script>
+    <script defer="defer" src="../_static/demos/demos.js?v=a3110e8a"></script>
+    <script src="../_static/demos/demos.js?v=a3110e8a"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="C2: an equivariant one-particle transformer with a variable number of tokens" href="05h_c2_one_particle_transformer.html" />
@@ -656,6 +656,128 @@ B they depend on all <span class="math notranslate nohighlight">\(M\)</span> nei
   <div class="dm-callout">"Invariant features inside" means exactly this picture. Everything above the × is a function of lengths and dot products only, plus each particle's |q<sub>j</sub>|, ρ and φ<sub>j</sub>. The orange arrows never enter the network: they come back in the last line, multiplied by the network's two numbers per neighbour. LayerNorm acts only on invariant tokens, never on x, y, z components.</div>
   <p class="dm-note">Parameter check: embed 4,224 + 3 blocks × 28,272 + final LayerNorm and head 194 + pair MLP 1,164 = 90,398, which matches the config file. RBF centres μ<sub>k</sub> = 4k/31 for k = 0..31, width σ = 4/31. The pair bias is passed to PyTorch's <code>scaled_dot_product_attention</code> as an additive float <code>attn_mask</code>; there is no positional encoding and no dropout. The attention scale is 1/√d<sub>h</sub> with the head size d<sub>h</sub> = 48/4 = 12 (the d of the formulas above).</p>
   <p class="dm-note"><code>MiniB</code> in this lesson has the same layout, smaller (width 32, depth 2) and without the RBF expansion. In the research data |e<sub>j</sub>| is always 1 (or 0 when q<sub>j</sub> = 0) and ρ is constant within one case (2.56 in Case 13), so the informative token inputs there are |q<sub>j</sub>|, φ<sub>j</sub>, r<sub>j</sub>, x̂<sub>fj</sub>·e<sub>j</sub> and the RBF of r<sub>j</sub>. The scalars are fed raw, without normalisation.</p>
+</div>
+<p>The step-through below walks the same pipeline one block at a time. For each block it shows where you are in
+the architecture, the maths at that block, and a picture of what it means physically.</p>
+<div class="dm-figure dm-steps" data-dm="archsteps" data-model="b">
+  <div class="dm-kicker">Interactive · step through model B block by block · arrow keys or the buttons; drag the teal query point wherever it is shown (or focus it and use the arrow keys)</div>
+  <div class="dm-title">Model B, one block at a time: where you are in the architecture, the maths at that block, and what it means physically</div>
+  <div class="dm-stepnav" role="tablist" aria-label="Model B steps">
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-0" aria-controls="bs-panel-0" data-go="0">1 · inputs</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-1" aria-controls="bs-panel-1" data-go="1">2 · tokens</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-2" aria-controls="bs-panel-2" data-go="2">3 · pair bias</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-3" aria-controls="bs-panel-3" data-go="3">4 · attention × 3</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-4" aria-controls="bs-panel-4" data-go="4">5 · head</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-5" aria-controls="bs-panel-5" data-go="5">6 · output</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-6" aria-controls="bs-panel-6" data-go="6">7 · shielding</button>
+    <button class="dm-btn" type="button" role="tab" id="bs-tab-7" aria-controls="bs-panel-7" data-go="7">8 · limits</button>
+  </div>
+  <div class="dm-steps-grid">
+    <div class="dm-steps-diag">
+      <svg class="dm-svg" viewBox="0 0 240 540" role="group" aria-label="Model B block diagram. The 96 nearest particles of the query point become tokens built from invariants; pair invariants give an attention bias; three pre-norm transformer blocks let the tokens attend to each other; a head gives two invariant coefficients per token; the velocity is the sum of the coefficients times each token's two vectors. The block for the current step is highlighted.">
+        <defs><marker id="bs-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="fm"/></marker></defs>
+        <g data-b="inputs" class="dm-blk"><rect x="20" y="6" width="200" height="40" rx="9" class="bv"/>
+          <text x="120" y="23" text-anchor="middle" font-size="11" class="t-bold">96 nearest neighbours of x_f</text>
+          <text x="120" y="38" text-anchor="middle" font-size="10" class="t-mono t-mute">x_fj, e_j (+ |q_j|, ρ, φ_j)</text></g>
+        <path d="M68 46 v12" class="lm" marker-end="url(#bs-a)"/><path d="M172 46 v12" class="lm" marker-end="url(#bs-a)"/>
+        <g data-b="tok" class="dm-blk"><rect x="14" y="60" width="104" height="70" rx="8" class="bs"/>
+          <text x="66" y="77" text-anchor="middle" font-size="10.5" class="t-bold t-s">Token invariants</text>
+          <text x="66" y="92" text-anchor="middle" font-size="9.5" class="t-mono t-mute">6 + RBF(r_j) 32</text>
+          <text x="66" y="107" text-anchor="middle" font-size="9.5" class="t-mono t-mute">embed 38→48→48</text>
+          <text x="66" y="122" text-anchor="middle" font-size="9.5" class="t-mono t-s">h_j ∈ ℝ⁴⁸</text></g>
+        <g data-b="pair" class="dm-blk"><rect x="124" y="60" width="104" height="70" rx="8" class="ba"/>
+          <text x="176" y="77" text-anchor="middle" font-size="10.5" class="t-bold t-a">Pair invariants</text>
+          <text x="176" y="92" text-anchor="middle" font-size="9.5" class="t-mono t-mute">P_jk: 5 per pair</text>
+          <text x="176" y="107" text-anchor="middle" font-size="9.5" class="t-mono t-mute">MLP 5→64→12</text>
+          <text x="176" y="122" text-anchor="middle" font-size="9.5" class="t-mono t-a">bias b_jk^(l,h)</text></g>
+        <path d="M66 130 v18" class="lm" marker-end="url(#bs-a)"/><path d="M176 130 v8 h-40 v10" class="lm" marker-end="url(#bs-a)"/>
+        <g data-b="blk" class="dm-blk"><rect x="20" y="150" width="200" height="150" rx="9" class="bs"/>
+          <text x="120" y="170" text-anchor="middle" font-size="11" class="t-bold t-s">Transformer block × 3</text>
+          <text x="120" y="190" text-anchor="middle" font-size="9.5" class="t-mono t-mute">LayerNorm → Q, K, V (4 heads × 12)</text>
+          <text x="120" y="208" text-anchor="middle" font-size="9.5" class="t-mono t-mute">softmax_k(Q_j·K_k/√12 + b_jk)</text>
+          <text x="120" y="226" text-anchor="middle" font-size="9.5" class="t-mono t-mute">Σ_k a_jk V_k → Linear, + h</text>
+          <text x="120" y="244" text-anchor="middle" font-size="9.5" class="t-mono t-mute">LayerNorm → FFN 48→192→48, + h</text>
+          <text x="120" y="268" text-anchor="middle" font-size="9.5" class="t-mono t-s">only attention mixes tokens</text>
+          <text x="120" y="286" text-anchor="middle" font-size="9.5" class="t-mono t-mute">no positional encoding</text></g>
+        <path d="M120 300 v12" class="lm" marker-end="url(#bs-a)"/>
+        <g data-b="head" class="dm-blk"><rect x="40" y="314" width="160" height="40" rx="8" class="bs"/>
+          <text x="120" y="331" text-anchor="middle" font-size="11" class="t-bold t-s">Head</text>
+          <text x="120" y="346" text-anchor="middle" font-size="9.5" class="t-mono t-mute">LayerNorm + Linear 48→2</text></g>
+        <path d="M120 354 v12" class="lm" marker-end="url(#bs-a)"/>
+        <path d="M220 26 h12 v364 h-10" class="lm dash" marker-end="url(#bs-a)"/>
+        <g data-b="sum" class="dm-blk"><rect x="20" y="368" width="200" height="44" rx="8" class="bo"/>
+          <text x="120" y="386" text-anchor="middle" font-size="11" class="t-mono">Σ_j α_j x_fj + β_j e_j</text>
+          <text x="120" y="402" text-anchor="middle" font-size="9.5" class="t-mono t-mute">vectors bypass every learned layer</text></g>
+        <path d="M120 412 v12" class="lm" marker-end="url(#bs-a)"/>
+        <g data-b="out" class="dm-blk"><rect x="20" y="426" width="200" height="38" rx="9" class="bo"/>
+          <text x="120" y="449" text-anchor="middle" font-size="12" class="t-bold t-o">u(x_f)</text></g>
+        <text x="120" y="490" text-anchor="middle" font-size="10" class="t-mono t-mute">M = 96 · width 48 · depth 3 · 4 heads</text>
+        <text x="120" y="504" text-anchor="middle" font-size="10" class="t-mono t-mute">90,398 parameters (config B_p01)</text>
+      </svg>
+    </div>
+    <div class="dm-steps-main">
+      <svg class="dm-svg dm-stage" data-role="scene" viewBox="-160 -105 320 210" role="group" aria-label="Physical picture for the current step: a two-dimensional slice of particles and a query point."></svg>
+      <div data-role="readout" class="dm-readout"></div>
+    </div>
+  </div>
+  <div class="dm-controls">
+    <button class="dm-btn" type="button" data-role="prev">← previous</button>
+    <span class="dm-mono" data-role="count"></span>
+    <button class="dm-btn" type="button" data-role="next">next →</button>
+  </div>
+  <div class="dm-sr" data-role="live" aria-live="polite"></div>
+
+  <section class="dm-step" id="bs-panel-0" role="tabpanel" aria-labelledby="bs-tab-0" data-step="0" data-blocks="inputs out">
+    <h4>1 · Inputs: the 96 nearest neighbours</h4>
+    <p>As in A0, the inputs are the particles nearest to the query point <span class="math notranslate nohighlight">\(\mathbf x_f\)</span>, here <span class="math notranslate nohighlight">\(M = 96\)</span> of them. For each: the offset <span class="math notranslate nohighlight">\(\mathbf x_{fj} = \mathbf x_f - \mathbf r_j\)</span>, the slip direction <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> and three scalars <span class="math notranslate nohighlight">\(|\mathbf q_j|, \rho, \phi_j\)</span>. The output is <span class="math notranslate nohighlight">\(\mathbf u(\mathbf x_f)\)</span>.</p>
+    <p class="dm-note">In the picture: grey discs are particles, orange arrows their slip directions, the teal ring the query point. The picture is a thin 2D slice, so it shows far fewer than 96 neighbours.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-1" role="tabpanel" aria-labelledby="bs-tab-1" data-step="1" data-blocks="tok">
+    <h4>2 · Tokens built only from invariants</h4>
+    <p>Each neighbour becomes a token from six invariant numbers and a radial expansion of its distance:</p>
+    <div class="math notranslate nohighlight">\[ I_j = \big(|\mathbf q_j|,\ \rho,\ \phi_j,\ r_j,\ \hat{\mathbf x}_{fj}\!\cdot\!\mathbf e_j,\ |\mathbf e_j|\big), \quad r_j = |\mathbf x_{fj}|, \qquad \mathrm{RBF}_k(r_j) = e^{-((r_j-\mu_k)/\sigma)^2},\ k = 0..31, \]</div>
+    <p>38 numbers in all, embedded by a small MLP (Linear 38→48, GELU, Linear 48→48) into <span class="math notranslate nohighlight">\(\mathbf h_j \in \mathbb R^{48}\)</span>. No vector enters a token: rotating the whole configuration leaves every token unchanged.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-2" role="tabpanel" aria-labelledby="bs-tab-2" data-step="2" data-blocks="pair">
+    <h4>3 · Pair geometry as an attention bias</h4>
+    <p>For every pair of tokens <span class="math notranslate nohighlight">\(j, k\)</span>, five invariants describe how the two neighbours sit relative to each other and to the query point:</p>
+    <div class="math notranslate nohighlight">\[ P_{jk} = \big(|\mathbf x_{fj}-\mathbf x_{fk}|,\ \mathbf e_j\!\cdot\!\mathbf e_k,\ \hat{\mathbf x}_{fj}\!\cdot\!\mathbf e_k,\ \hat{\mathbf x}_{fk}\!\cdot\!\mathbf e_j,\ \hat{\mathbf x}_{fj}\!\cdot\!\hat{\mathbf x}_{fk}\big). \]</div>
+    <p>A small MLP (5→64→12) turns them, once per forward pass, into a bias <span class="math notranslate nohighlight">\(b^{(l,h)}_{jk}\)</span> for each of 3 layers × 4 heads. This is the only "mask": it is added to the attention logits.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-3" role="tabpanel" aria-labelledby="bs-tab-3" data-step="3" data-blocks="blk">
+    <h4>4 · Three transformer blocks: tokens talk to each other</h4>
+    <p>Each pre-norm block computes, for each of 4 heads of size 12,</p>
+    <div class="math notranslate nohighlight">\[ a^{(h)}_{jk} = \mathrm{softmax}_k\!\Big(\frac{Q^{(h)}_j\!\cdot\!K^{(h)}_k}{\sqrt{12}} + b^{(l,h)}_{jk}\Big), \qquad \mathbf h_j \leftarrow \mathbf h_j + W_o\Big[\textstyle\sum_k a^{(h)}_{jk} V^{(h)}_k\Big]_h , \]</div>
+    <p>with <span class="math notranslate nohighlight">\(Q, K, V\)</span> linear maps of the layer-normed tokens, followed by a feed-forward block (48→192→48, GELU) on each token separately, also with a residual. Only attention moves information between neighbours. Tokens carry no index or positional encoding, so their order cannot matter.</p>
+    <p class="dm-note">The weights drawn in the picture are schematic (they fall off with distance between tokens), not B's learned attention.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-4" role="tabpanel" aria-labelledby="bs-tab-4" data-step="4" data-blocks="head">
+    <h4>5 · Head: two numbers per token</h4>
+    <div class="math notranslate nohighlight">\[ (\alpha_j, \beta_j) = \mathrm{Linear}_{48\to 2}\big(\mathrm{LayerNorm}(\mathbf h_j)\big) . \]</div>
+    <p>Both are invariant, because every token was. But after three rounds of attention, <span class="math notranslate nohighlight">\(\alpha_j\)</span> and <span class="math notranslate nohighlight">\(\beta_j\)</span> depend on <b>all</b> the neighbours, not only on <span class="math notranslate nohighlight">\(j\)</span>.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-5" role="tabpanel" aria-labelledby="bs-tab-5" data-step="5" data-blocks="sum out">
+    <h4>6 · Output: coefficients times the two arrows</h4>
+    <div class="math notranslate nohighlight">\[ \mathbf u(\mathbf x_f) = \sum_{j=1}^{96} \big(\alpha_j\,\mathbf x_{fj} + \beta_j\,\mathbf e_j\big) . \]</div>
+    <p>The arrows <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> never enter the network; they come back only here, multiplied by its two invariant numbers per neighbour. That is why B is exactly equivariant even though everything inside it is "just" invariant features (the two symmetry rules of Lesson 05f).</p>
+    <p class="dm-note">Arrows are illustrative.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-6" role="tabpanel" aria-labelledby="bs-tab-6" data-step="6" data-blocks="pair blk">
+    <h4>7 · What attention adds: shielding becomes possible</h4>
+    <p>Because <span class="math notranslate nohighlight">\(\alpha_j, \beta_j\)</span> depend on the other tokens through the pair bias and attention, moving particle <span class="math notranslate nohighlight">\(k\)</span> can change <span class="math notranslate nohighlight">\(j\)</span>'s contribution. A neighbour sitting between <span class="math notranslate nohighlight">\(j\)</span> and the query point can weaken it, the three-body effect that A0 cannot represent (Lesson 05a). On 48 held-out DNS cases (research comparison, one shared harness, fixed states, both models given the 96 nearest particles), B reaches R² = 0.898 against 0.711 for A0 and wins every case. Giving A0 256 neighbours or a 2.4× larger network did not help (single-seed controls; recipe tuned for B, not A0), which is consistent with the structural limit of a pairwise sum. The real flow has no toy shadows: the gain is attributed to neighbour interactions in general (wakes and other many-body effects), of which shielding is the teaching example.</p>
+    <p class="dm-note">Drag the query point. The shading marks where particle k alone would shadow j under the toy shielding rule of Lesson 05a (its weight above 1/e); the readout multiplies the toy factors of all tokens. It illustrates the geometry, not B's learned behaviour.</p>
+  </section>
+
+  <section class="dm-step" id="bs-panel-7" role="tabpanel" aria-labelledby="bs-tab-7" data-step="7" data-blocks="inputs blk">
+    <h4>8 · B's limits, and the step to C2</h4>
+    <p>B's interactions are all-to-all among the <span class="math notranslate nohighlight">\(M\)</span> neighbours of <i>each query point</i>: attention costs grow like <span class="math notranslate nohighlight">\(M^2\)</span> per query point and are recomputed for every point. <span class="math notranslate nohighlight">\(M\)</span> is fixed, so the reach shrinks in dense suspensions and grows in dilute ones (the circle in the picture passes through the farthest of the slice's neighbours). And each term <span class="math notranslate nohighlight">\(\alpha_j\mathbf x_{fj} + \beta_j\mathbf e_j\)</span> depends on every token, so there is no field of particle <span class="math notranslate nohighlight">\(j\)</span> alone to plot. C2 (Lesson 05h) keeps the gain of interactions and addresses these: a context per particle computed once per snapshot plus a small probe per query point (so its cost per query point grows like A0's, with the number of nearby particles, although the current C2 trains about ten times slower than B), a cutoff that follows the spacing, and one-particle fields.</p>
+  </section>
 </div>
 <p>Let us generate six toy suspensions and gather one batch of inputs. As in Lesson 05a, the shielding rule
 will be applied later, to the <span class="math notranslate nohighlight">\(M\)</span> neighbours a model sees, so the suspensions themselves are generated
