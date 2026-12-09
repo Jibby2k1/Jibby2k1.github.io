@@ -380,7 +380,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-variable-number-of-tokens">2. A variable number of tokens</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture">3. The architecture</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-compares">4. How it compares</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">5. Why C2, and what is still open</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-probe-learns">5. What the probe learns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">6. Why C2, and what is still open</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
@@ -407,6 +408,8 @@ scales with the mean particle spacing of the suspension (one value per case).</p
 <li><p>How C2 is built: a context transformer among particles, computed once per snapshot, and a one-particle
 field per token that can look at that particle’s own neighbours. You will also see how it compares with
 A0 and B on DNS cases it never saw.</p></li>
+<li><p>What the trained probe does with a neighbour: it weakens a particle’s field in the “shadow” behind that
+neighbour, the shielding geometry of Lesson 05a, learned from DNS.</p></li>
 </ol>
 </div>
 <div class="important admonition">
@@ -441,7 +444,7 @@ thirds removed, from 0.967 to 0.929 and 0.810. The one-particle model C (C2 with
 dropped tokens is an untested alternative.</p>
 <p><strong>Cost and interpretability.</strong> Attention compares every pair of tokens, so B’s cost per query point grows like
 <span class="math notranslate nohighlight">\(M^2\)</span>. (C2’s cost per query point grows like A0’s, with the number of nearby particles, but in practice the
-current C2 trains about ten times slower than B; see Section 5.) B’s output is still
+current C2 trains about ten times slower than B; see Section 6.) B’s output is still
 <span class="math notranslate nohighlight">\(\sum_j \alpha_j\mathbf x_{fj}+\beta_j\mathbf e_j\)</span>, but each <span class="math notranslate nohighlight">\(\alpha_j\)</span> depends on all 96 neighbours of the
 query point, so the clean A0 picture of one field per particle is gone.</p>
 </section>
@@ -734,16 +737,72 @@ cases, where neighbours interact most.</p></li>
 that depends on <span class="math notranslate nohighlight">\(\mathbf x\)</span> removed about 95 % of the probe’s gain (+0.021 fell to +0.001): a summary of a
 particle’s neighbourhood that is the same for every query point adds almost nothing. Removing only the explicit
 geometry (<span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> and two angles) cost just 0.002, because the network recovers it from the other
-query-dependent inputs. Seeing the neighbourhood <em>from the query point</em> is consistent with shielding-like
-effects, but that mechanism has not been shown.</p></li>
+query-dependent inputs. Section 5 shows what the trained probe does with a neighbour.</p></li>
 </ul>
 <p>Tables 5 and 6 above record what came next. A cheaper probe and a longer schedule bring C2 to 0.938. A periodic
 far-field head, aimed at the hardest dilute Re 60 cases, adds a little more: 0.941. In the tests that were run
 (frozen on Case 13 and one held-out split, trained on Case 13 only), self-consistent refinement, which helps A0 a
 lot, gave C2 nothing.</p>
 </section>
+<section id="what-the-probe-learns">
+<h2>5. What the probe learns<a class="headerlink" href="#what-the-probe-learns" title="Link to this heading">#</a></h2>
+<p>Because C2’s output is a sum of one-particle fields, the probe can be studied one particle at a time. Take a
+particle <span class="math notranslate nohighlight">\(j\)</span> and one of its probe neighbours <span class="math notranslate nohighlight">\(k\)</span>, and compute <span class="math notranslate nohighlight">\(\mathbf F_j(\mathbf x)\)</span> twice: as the model does,
+and with <span class="math notranslate nohighlight">\(k\)</span> deleted from <span class="math notranslate nohighlight">\(j\)</span>’s probe list only. Every particle’s context and every other neighbour stay the
+same, so the difference is what the probe does with <span class="math notranslate nohighlight">\(k\)</span>. For a neighbour near the edge of the probe radius,
+this is what happens when <span class="math notranslate nohighlight">\(k\)</span> sits just outside it, a state the model sees in training. For close pairs it never
+happens in training, so those numbers probe the model rather than a realistic configuration. The research study
+made this comparison for every probe pair in three held-out snapshots of each of seven DNS cases. The model
+studied is C2-fast with the far-field head (Table 5): its probe radius is <span class="math notranslate nohighlight">\(2.0\,\text{d}\cdot\lambda\)</span> rather than
+the <span class="math notranslate nohighlight">\(2.5\,\text{d}\cdot\lambda\)</span> of Section 3, and it sums the probe’s messages with a plain gate.</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="../_images/C2_probe_shadow.png"><img alt="Three panels. a, a yellow particle j with a red wake trailing below it and a teal neighbour k inside the wake. b, the change in j's field due to k, a blue band of weaker flow running past k, with contour lines of the probe weight concentrated just beyond k. c, curves of how much weaker j's field is behind k against distance from k's surface; Re 60 highest, falling from about 75 to 40 percent; Re 20 between about 40 and 57 percent; Re 10 close to the others right at k's surface but lowest, about 17 to 25 percent, beyond half a diameter; and a dotted near-side curve that falls from about 45 percent to near zero by one diameter." src="../_images/C2_probe_shadow.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text"><strong>a</strong>, one particle’s field in a dilute Re 60 case, along its slip direction, with its wake trailing behind it
+and a neighbour <span class="math notranslate nohighlight">\(k\)</span> inside the wake. <strong>b</strong>, what <span class="math notranslate nohighlight">\(k\)</span> changes: with <span class="math notranslate nohighlight">\(k\)</span> in the probe list, <span class="math notranslate nohighlight">\(j\)</span>’s wake is weaker
+in a band running past <span class="math notranslate nohighlight">\(k\)</span>; the contour lines show where the probe’s weight on <span class="math notranslate nohighlight">\(k\)</span> is large. <strong>c</strong>, all probe
+pairs whose centres are less than 1.5 d apart: how much weaker <span class="math notranslate nohighlight">\(j\)</span>’s field is on the far side of <span class="math notranslate nohighlight">\(k\)</span>, as
+<span class="math notranslate nohighlight">\(1 - \sum|\mathbf F_j|^2 / \sum|\mathbf F_j \text{ without } k|^2\)</span> over the query points at each distance from
+<span class="math notranslate nohighlight">\(k\)</span>’s surface. Re 60 is the mean of four concentrations, with a band over those cases and a second training seed
+for two of them; Re 10 is the mean of two concentrations with their range; Re 20 is one case. The dotted curve is
+the Re 60 mean on <span class="math notranslate nohighlight">\(k\)</span>’s near side, facing <span class="math notranslate nohighlight">\(j\)</span>.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Four readings:</p>
+<ul class="simple">
+<li><p><strong>A shadow.</strong> On the far side of <span class="math notranslate nohighlight">\(k\)</span> as seen from <span class="math notranslate nohighlight">\(j\)</span>, <span class="math notranslate nohighlight">\(j\)</span>’s field is weaker. Here “behind <span class="math notranslate nohighlight">\(k\)</span>” means beyond
+<span class="math notranslate nohighlight">\(k\)</span> on the line from <span class="math notranslate nohighlight">\(j\)</span> through <span class="math notranslate nohighlight">\(k\)</span>, whatever the slip direction: the effect changes little with <span class="math notranslate nohighlight">\(j\)</span>’s own slip
+direction, so it is not a wake effect, even though panel a happens to show <span class="math notranslate nohighlight">\(k\)</span> in <span class="math notranslate nohighlight">\(j\)</span>’s wake. At Re 60 the field
+is about 60 to 70 % weaker in energy (roughly 40 % in amplitude) half to one diameter from <span class="math notranslate nohighlight">\(k\)</span>’s surface, and
+still about 40 % weaker (30 to 50 %) at 2.5 d, the furthest distance tested. On <span class="math notranslate nohighlight">\(k\)</span>’s near side, beyond one
+diameter, it is barely changed. This is the geometry of the shielding rule in <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>: a particle
+between <span class="math notranslate nohighlight">\(j\)</span> and the query point weakens <span class="math notranslate nohighlight">\(j\)</span>’s contribution there. C2 was given the inputs to express such a
+rule (<span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> and the angles of Section 3), but not the rule itself.</p></li>
+<li><p><strong>A surface correction.</strong> Within about 0.3 d of <span class="math notranslate nohighlight">\(k\)</span>’s surface, <span class="math notranslate nohighlight">\(j\)</span>’s field is weaker on every side of <span class="math notranslate nohighlight">\(k\)</span>,
+including the near side (dotted curve), as if <span class="math notranslate nohighlight">\(j\)</span>’s flow were being stopped at <span class="math notranslate nohighlight">\(k\)</span>’s surface. (For more distant
+pairs in the dilute Re 10 and 20 cases, the field right on <span class="math notranslate nohighlight">\(k\)</span>’s near face is stronger instead.)</p></li>
+<li><p><strong>It depends on Re, not on concentration.</strong> For neighbours at the same separation, more than about half a
+diameter behind <span class="math notranslate nohighlight">\(k\)</span>, the shadow is about the same from <span class="math notranslate nohighlight">\(\phi = 1.7\,\%\)</span> to <span class="math notranslate nohighlight">\(26\,\%\)</span> at Re 60 (about 60 to 67 %
+at 0.7 to 1.2 d), and weaker at Re 20 (about 42 %) and Re 10 (about 25 %). Closer to <span class="math notranslate nohighlight">\(k\)</span>’s surface, where the
+surface correction also acts, this ordering does not hold. Pooled over all pairs, dense cases look stronger only
+because their neighbours are closer.</p></li>
+<li><p><strong>Mostly collective in dilute suspensions.</strong> Every particle has about 17 probe neighbours. Over a particle’s
+whole field (not just the local shadow behind one neighbour), removing them one at a time adds up, in the dilute
+cases, to less than a tenth of the effect of removing all of them at once. That last test is artificial, since
+no particle ever has an empty list, but it suggests the neighbours act together.</p></li>
+</ul>
+<div class="warning admonition">
+<p class="admonition-title">A statement about the model, not the flow</p>
+<p>These maps show what the trained network computes. They do not show that real flow is shielded the same way,
+and the study did not test that. They were measured on C2-fast with the far-field head (probe radius
+<span class="math notranslate nohighlight">\(2.0\,\text{d}\cdot\lambda\)</span> and a plain gated sum, Table 5), on one held-out split, three snapshots per case, with a
+second training seed for two cases. Deleting a very close neighbour is the least natural version of the test,
+and close neighbours carry the largest effects.</p>
+</div>
+</section>
 <section id="why-c2-and-what-is-still-open">
-<h2>5. Why C2, and what is still open<a class="headerlink" href="#why-c2-and-what-is-still-open" title="Link to this heading">#</a></h2>
+<h2>6. Why C2, and what is still open<a class="headerlink" href="#why-c2-and-what-is-still-open" title="Link to this heading">#</a></h2>
 <p>C2 is the architecture the project pursues because it:</p>
 <ul class="simple">
 <li><p><strong>meets the variable-token requirement</strong>, with the number of inputs set by a physical, density-adaptive
@@ -751,7 +810,7 @@ radius;</p></li>
 <li><p><strong>should degrade gracefully</strong> when given fewer tokens than it was trained with (shown for its probe-free
 version C; not yet tested on C2);</p></li>
 <li><p><strong>keeps the one-particle picture</strong> of A0 while representing interactions, so a single particle’s field can be
-plotted on its own (interpreting those fields is still to be done);</p></li>
+plotted on its own, and read (Section 5);</p></li>
 <li><p><strong>is the most accurate model so far</strong> at fixed particle states, better than B on all 48 unseen cases.</p></li>
 </ul>
 <p>Still open:</p>
@@ -760,9 +819,11 @@ plotted on its own (interpreting those fields is still to be done);</p></li>
 per run), mostly in the probe.</p></li>
 <li><p><strong>Long wakes.</strong> Dilute suspensions at Re 60 remain the hardest regime for B and C2 (A0’s hardest cells are
 the dense ones). C2’s remaining error there is mostly a smooth field on the scale of the whole periodic box.
-The far-field head removed only about a tenth of it. That suggests, but does not show, that the missing
-information is the flow’s history rather than something visible in a single snapshot. Testing that would
-need inputs from earlier times.</p></li>
+The far-field head removed only about a tenth of it. A follow-up test with earlier snapshots found that
+this leftover error forgets within one to three time units, and that the particles’ recent slip does not
+predict it. Even the true past flow, fitted linearly, would add only about 0.001 to the 48-case mean, so this
+line of work is closed for now. (That gain comes from a linear fit, so it is a lower bound: a model that
+remembers the past flow nonlinearly might get more, but with a gain this small it is not a priority.)</p></li>
 <li><p><strong>Inputs.</strong> Like A0 and B, C2 takes each particle’s slip direction <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> as an input.</p></li>
 <li><p><strong>Evidence.</strong> All results are on development snapshots; the sealed test snapshots have not been used.</p></li>
 </ul>
@@ -782,6 +843,9 @@ particle’s context and, through the probe, that particle’s neighbours as see
 <span class="math notranslate nohighlight">\(R^2 = 0.936\)</span>, against 0.898 for B and 0.711 for A0 without refinement, and beats B on every case. A
 longer schedule and a periodic far-field head bring it to 0.941. In limited tests, self-consistent refinement
 did not help it.</p></li>
+<li><p>Removing one neighbour from a particle’s probe list shows what the trained probe does: it weakens that
+particle’s field in the shadow behind the neighbour, more at higher Re, and corrects it near the neighbour’s
+surface. This describes the model, not proof of how real flow behaves.</p></li>
 </ul>
 </section>
 <section id="exercises">
@@ -797,6 +861,10 @@ dilute cases with only 64 particles?</p></li>
 the same summary of particle <span class="math notranslate nohighlight">\(j\)</span>’s neighbourhood. Using the shielding toy of
 <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>, explain why such a summary cannot say whether neighbour <span class="math notranslate nohighlight">\(k\)</span> blocks <span class="math notranslate nohighlight">\(j\)</span>’s
 effect at a particular query point, and which of the probe’s inputs can.</p></li>
+<li><p><strong>Reading the probe.</strong> Section 5 deletes neighbour <span class="math notranslate nohighlight">\(k\)</span> from particle <span class="math notranslate nohighlight">\(j\)</span>’s probe list instead of deleting
+particle <span class="math notranslate nohighlight">\(k\)</span> from the snapshot. What else would change if <span class="math notranslate nohighlight">\(k\)</span> were removed from the snapshot, and why would
+that comparison no longer isolate what the probe does? For which neighbours is deleting <span class="math notranslate nohighlight">\(k\)</span> from the probe list
+alone closest to something the model has seen in training?</p></li>
 </ol>
 <div class="dropdown admonition">
 <p class="admonition-title">Solution 1</p>
@@ -826,6 +894,18 @@ same limitation B has when <span class="math notranslate nohighlight">\(M \ge N\
 written in <a class="reference internal" href="05f_invariant_attention.html"><span class="std std-doc">Lesson 05f</span></a>, Solution 2. In the research ablation, removing only these
 explicit coordinates (with two angles) cost little, because the network recovers them from the other
 query-dependent inputs; removing every <span class="math notranslate nohighlight">\(\mathbf x\)</span>-dependent input removed almost all of the probe’s gain.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solution 4</p>
+<p>Removing <span class="math notranslate nohighlight">\(k\)</span> from the snapshot also deletes <span class="math notranslate nohighlight">\(k\)</span>’s own field <span class="math notranslate nohighlight">\(\mathbf F_k\)</span>. It changes the contexts of the
+particles near <span class="math notranslate nohighlight">\(k\)</span>, because <span class="math notranslate nohighlight">\(k\)</span> is one of the particles each context layer attends to within
+<span class="math notranslate nohighlight">\(3\,\text{d}\cdot\lambda\)</span> (and over three layers the change spreads further), and <span class="math notranslate nohighlight">\(k\)</span> drops out of the probe list
+of every particle near it, not just <span class="math notranslate nohighlight">\(j\)</span>’s. The predicted flow near <span class="math notranslate nohighlight">\(k\)</span> would then change for many reasons at once.
+Deleting <span class="math notranslate nohighlight">\(k\)</span> only from <span class="math notranslate nohighlight">\(j\)</span>’s probe list keeps all of that fixed, so the difference in <span class="math notranslate nohighlight">\(\mathbf F_j\)</span> is due to
+<span class="math notranslate nohighlight">\(j\)</span>’s probe alone. For a neighbour near the edge of the probe radius, this is close to a state seen in training,
+because the probe’s weight on <span class="math notranslate nohighlight">\(k\)</span> fades smoothly to zero at that radius. For a close neighbour it is not: in
+training, such a neighbour is never missing from the list while it is present everywhere else. That is why
+Section 5 warns that deleting close neighbours is the least natural version of the test.</p>
 </div>
 </section>
 <section id="references">
@@ -914,7 +994,8 @@ vectors.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-variable-number-of-tokens">2. A variable number of tokens</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture">3. The architecture</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-compares">4. How it compares</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">5. Why C2, and what is still open</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-probe-learns">5. What the probe learns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-c2-and-what-is-still-open">6. Why C2, and what is still open</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
