@@ -27,19 +27,26 @@ beginning; this lesson only *uses* the idea.
 
 ## 1. Install the environment
 
-The course runs on a laptop CPU. From the repository root:
+The course runs on a laptop CPU. Start with the [public course folder](https://github.com/Jibby2k1/Jibby2k1.github.io/tree/main/course)
+or [download just that folder](https://www.raulv.dev/e3nn-course/downloads/course-source.zip). Inside the extracted `course/` folder, with Python 3.11 or 3.12:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-pip install -r course/requirements.txt
-jupyter-book build course/          # executes every lesson and writes course/_build/html
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/Windows x86 CPU only (on macOS skip the next line)
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python verify_helpers.py
+python make_notebooks.py
+jupyter lab
 ```
 
-To work on a single lesson interactively, open its `.md` file in JupyterLab: thanks to
-[jupytext](https://jupytext.readthedocs.io) the MyST-Markdown file *is* the notebook.
+Open `part0_setup/00_setup.ipynb` first. The converter makes local notebooks from the MyST-Markdown lessons;
+the complete interactive diagrams and citation rendering remain in the online book. The public folder contains
+reconstructed teaching helpers, not the original research repository or the original book-building files.
+The saved outputs below come from the original book build and need not match a new toy run.
 
-Let us check the versions this book was built with.
+Let us check the versions installed in this environment.
 
 ```{code-cell} ipython3
 import sys, platform
@@ -53,8 +60,8 @@ print("CUDA available:", torch.cuda.is_available(), "(not needed for this course
 
 ## 2. Finding `course_utils`
 
-Every lesson imports one shared package, `course_utils`, which lives in the `course/` folder. Jupyter Book
-executes each notebook inside its own folder (for example `course/part0_setup/`), so the first cell of
+Each runnable lesson imports one shared package, `course_utils`, which lives in the `course/` folder.
+The notebooks live inside their own folders (for example `course/part0_setup/`), so the first cell of
 every lesson walks up the directory tree until it finds the package. In later lessons this cell is hidden;
 here it is shown once.
 
@@ -77,7 +84,7 @@ The package contains:
 |---|---|
 | `toy_data` | the toy suspension: exact one-sphere Stokes disturbances, self-consistent slip, network inputs |
 | `equivariance` | random rotations and reflections, numerical symmetry checks |
-| `models` | `MiniA0` (plain PyTorch), `MiniA0E3nn`, `PairMLP`, `MiniB` (transformer), `PlainTransformer` |
+| `models` | `MiniA0` (plain PyTorch), `MiniA0E3nn`, `PairMLP`, `MiniB` (transformer) |
 | `attention` | attention from scratch: softmax, multi-head, masks, the transformer block |
 | `fixed_point`, `refinement` | Picard and Anderson solvers; the state update with a trained model |
 | `training`, `metrics`, `plotting` | a small training loop, R² and NRMSE, light/dark-friendly figures |
@@ -166,7 +173,7 @@ The same failure, in a picture you can turn. The model below is built the way ev
 
 ## Summary
 
-- The course runs on CPU; `jupyter-book build course/` executes every lesson.
+- The public course runs on CPU; `python make_notebooks.py` creates the notebooks and `jupyter lab` opens them.
 - Each lesson starts by locating `course_utils` and calling `cu.set_style()`.
 - `check_equivariance(f, args, kinds)` tests $f(g\cdot x) = g\,f(x)$ for random $g\in O(3)$, reflections
   included, in float64; it prints the largest error and raises if it exceeds the tolerance.

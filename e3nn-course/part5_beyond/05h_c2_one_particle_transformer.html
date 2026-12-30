@@ -464,8 +464,7 @@ query point, so the clean A0 picture of one field per particle is gone.</p>
 with <span class="math notranslate nohighlight">\(p = 6\)</span>. It equals 1 at <span class="math notranslate nohighlight">\(r = 0\)</span>, and its value, slope and curvature are all zero at <span class="math notranslate nohighlight">\(r_c\)</span>. Three things
 follow.</p>
 <ul class="simple">
-<li><p>Particles beyond the cutoff contribute <em>exactly</em> zero, however many there are, so the answer does not depend
-on how the candidate list is padded or truncated.</p></li>
+<li><p>Particles beyond the cutoff contribute <em>exactly</em> zero, however many there are, so the answer is invariant to correctly masked padding or removing candidates beyond the cutoff. Removing valid in-range particles (including context/probe neighbours) need not preserve the answer.</p></li>
 <li><p>A particle that crosses the cutoff fades in or out. In the tests the jump in <span class="math notranslate nohighlight">\(\mathbf u\)</span> shrinks like
 <span class="math notranslate nohighlight">\(\varepsilon^3\)</span> as the particle moves within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(r_c\)</span>.</p></li>
 <li><p>The number of tokens is whatever the physics puts inside the radius: 105 to 164 per query point in Case 13.</p></li>
@@ -479,8 +478,8 @@ the radius follow the mean particle spacing <span class="math notranslate nohigh
 \qquad s = \left(\frac{V}{N}\right)^{1/3},
 \]</div>
 <p>with <span class="math notranslate nohighlight">\(s_{\text{ref}}\)</span> the spacing of the densest cases. That gives <span class="math notranslate nohighlight">\(\lambda = 1,\,1.25,\,1.67,\,2.5\)</span> for
-<span class="math notranslate nohighlight">\(\phi = 26.2,\,13.4,\,5.65,\,1.68\,\%\)</span>. The radius always reaches a fixed number of mean spacings, so the
-expected number of tokens stays roughly constant across cases, except in the most dilute cases, where the radius
+<span class="math notranslate nohighlight">\(\phi = 26.2,\,13.4,\,5.65,\,1.68\,\%\)</span>. Where the clip is inactive the radius reaches a fixed number of mean spacings, so the
+expected number of tokens stays roughly constant. In the most dilute cases the clip saturates and the radius
 already reaches past half of the 64-particle periodic box and the token set is nearly all particles (see
 Exercise 2). <span class="math notranslate nohighlight">\(\lambda\)</span> is constant within a case, so the model
 stays smooth there. The radial basis functions of particle-to-particle distances stretch with <span class="math notranslate nohighlight">\(\lambda\)</span> too,
@@ -508,9 +507,7 @@ which means the model reads neighbour distances in units of the case’s mean sp
   <p class="dm-cap">With M nearest, the count is fixed but the reach is not: in the dilute suspension the 24th neighbour sits far away, and in the dense one close by. With a fixed radius the reach is fixed but the count collapses when the suspension is dilute. The adaptive radius keeps both under control. It reaches a fixed number of mean spacings, so the expected number of tokens stays roughly constant, and particles fade in and out at the edge instead of switching on and off.</p>
 </div>
 <p>Deep Sets <span id="id2">[<a class="reference internal" href="../appendix/references.html#id21" title="Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan R. Salakhutdinov, and Alexander J. Smola. Deep sets. In Advances in Neural Information Processing Systems, volume 30. 2017.">Zaheer <em>et al.</em>, 2017</a>]</span> explains why a sum over tokens works for any number of them: <span class="math notranslate nohighlight">\(f(X) =
-\rho\left(\sum_{x\in X}\phi(x)\right)\)</span> is the general permutation-invariant form for sets. A0 and C2’s output
-are Deep Sets with <span class="math notranslate nohighlight">\(\rho\)</span> the identity. With <span class="math notranslate nohighlight">\(\rho\)</span> the identity, as in A0, the sum cannot represent any term that
-depends on two particles at once: that is the structural limit of <a class="reference internal" href="05a_shielding.html"><span class="std std-doc">Lesson 05a</span></a>. Wagstaff et al.
+\rho\left(\sum_{x\in X}\phi(x)\right)\)</span> is a permutation-invariant form with representation conditions discussed in <a class="reference internal" href="05d_permutation.html">Lesson 05d</a>. A0 has independent per-token terms and an identity decoder, so it cannot represent cross-token terms at fixed input attributes (see <a class="reference internal" href="05a_shielding.html">Lesson 05a</a>). C2 also sums its output terms, but those contextual terms depend on the set, so it is not a strict independent-element Deep Sets encoder. Wagstaff et al.
 <span id="id3">[<a class="reference internal" href="../appendix/references.html#id23" title="Edward Wagstaff, Fabian B. Fuchs, Martin Engelcke, Ingmar Posner, and Michael A. Osborne. On the limitations of representing functions on sets. In Proceedings of the 36th International Conference on Machine Learning (ICML). 2019.">Wagstaff <em>et al.</em>, 2019</a>]</span> show that even with a learned <span class="math notranslate nohighlight">\(\rho\)</span>, a sum can need a very wide latent space.
 C2 sidesteps both by letting each term see its particle’s neighbourhood.</p>
 </section>
@@ -890,8 +887,8 @@ cases, where neighbours interact most.</p></li>
 <li><p><strong>The probe’s gain needs the query point.</strong> In an ablation on Case 13 (3 seeds), removing every probe input
 that depends on <span class="math notranslate nohighlight">\(\mathbf x\)</span> removed about 95 % of the probe’s gain (+0.021 fell to +0.001): a summary of a
 particle’s neighbourhood that is the same for every query point adds almost nothing. Removing only the explicit
-geometry (<span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> and two angles) cost just 0.002, because the network recovers it from the other
-query-dependent inputs. Section 5 shows what the trained probe does with a neighbour.</p></li>
+geometry (<span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\rho_\perp\)</span> and two angles) cost just 0.002, consistent with other query-dependent inputs retaining that information; the ablation alone does not
+establish how the network uses it. Section 5 shows what the trained probe does with a neighbour.</p></li>
 </ul>
 <p>Tables 5 and 6 above record what came next. A cheaper probe and a longer schedule bring C2 to 0.938. A periodic
 far-field head, aimed at the hardest dilute Re 60 cases, adds a little more: 0.941. In the tests that were run
@@ -976,8 +973,7 @@ the dense ones). C2’s remaining error there is mostly a smooth field on the sc
 The far-field head removed only about a tenth of it. A follow-up test with earlier snapshots found that
 this leftover error forgets within one to three time units, and that the particles’ recent slip does not
 predict it. Even the true past flow, fitted linearly, would add only about 0.001 to the 48-case mean, so this
-line of work is closed for now. (That gain comes from a linear fit, so it is a lower bound: a model that
-remembers the past flow nonlinearly might get more, but with a gain this small it is not a priority.)</p></li>
+line of work is closed for now. (That is the gain of the tested linear fit, not an upper bound on what nonlinear history models could achieve or a guarantee of their test performance. Given the small observed gain, it is not a priority.)</p></li>
 <li><p><strong>Inputs.</strong> Like A0 and B, C2 takes each particle’s slip direction <span class="math notranslate nohighlight">\(\mathbf e_j\)</span> as an input.</p></li>
 <li><p><strong>Evidence.</strong> All results are on development snapshots; the sealed test snapshots have not been used.</p></li>
 </ul>

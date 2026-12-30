@@ -376,6 +376,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-will-learn">What you will learn</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outline">Outline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metric-convention">Metric convention used in these notebooks</a></li>
 </ul>
             </nav>
         </div>
@@ -405,6 +406,7 @@ The learning goals and outline below are fixed; the notebook will follow the cou
 <h2>Outline<a class="headerlink" href="#outline" title="Link to this heading">#</a></h2>
 <p>Compares metrics on toy snapshots with different flow intensity, explaining when R² flatters or punishes a model and why a fixed normalisation is needed to compare cases.</p>
 </section>
+<section id="metric-convention"><h2>Metric convention used in these notebooks<a class="headerlink" href="#metric-convention" title="Link to this heading">#</a></h2><p>For prediction vectors <code class="docutils literal notranslate">p_i</code> and targets <code class="docutils literal notranslate">y_i</code>, let SSE be the sum of squared prediction errors and SST the sum of squared target deviations from their per-component mean. The helpers use <code class="docutils literal notranslate">R² = 1 − SSE/SST</code> and <code class="docutils literal notranslate">NRMSE_std = sqrt(SSE/SST)</code> over the same rows and components. This uses pooled target standard deviation, not range or mean magnitude. Thus <code class="docutils literal notranslate">NRMSE_std² = 1 − R²</code>. Both normalised scores are undefined for a constant target (SST = 0); the public helpers return NaN. Ordinary RMSE remains defined. Use the same target and split in comparisons.</p></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -473,6 +475,7 @@ The learning goals and outline below are fixed; the notebook will follow the cou
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-will-learn">What you will learn</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outline">Outline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metric-convention">Metric convention used in these notebooks</a></li>
 </ul>
   </nav></div>
 

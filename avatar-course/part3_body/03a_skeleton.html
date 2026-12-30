@@ -449,7 +449,7 @@ camera of <a class="reference internal" href="../part2_splatting/02b_projection_
 <li><p><code class="docutils literal notranslate"><span class="pre">cu.PARENTS</span></code>: for every joint, the index of the joint it hangs from. The root (the pelvis) has parent <span class="math notranslate nohighlight">\(-1\)</span>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cu.REST_JOINTS</span></code>: where every joint is in the <strong>rest pose</strong>, a T-pose with the arms straight out.</p></li>
 </ul>
-<p>Each joint has exactly one parent, so the joints form a tree, the <strong>kinematic tree</strong>. A <em>bone</em> is the segment
+<p>Every joint except the root has exactly one parent, so the joints form a rooted tree, the <strong>kinematic tree</strong>. A <em>bone</em> is the segment
 from a joint to its parent.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

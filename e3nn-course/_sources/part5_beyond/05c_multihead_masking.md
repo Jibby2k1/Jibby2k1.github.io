@@ -263,7 +263,7 @@ check_permutation(lambda x: mha_inline(x, Wq, Wk, Wv, Wo, H_)[0], (h,), axis=1, 
                   name="multi-head self-attention");
 ```
 
-## 3. A task that one head cannot do
+## 3. A task that challenges a single head
 
 We build a toy task in which the neighbourhood of a query point naturally splits in two. The suspensions come
 from `course_utils.toy_data`. The particles settle along a fixed lab direction $\hat{\mathbf g}$ (the toy's

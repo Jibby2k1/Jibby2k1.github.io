@@ -122,8 +122,11 @@ $$
 with an encoder $\varphi$ applied to each element, a sum, and a decoder $\rho$ after the sum. For
 continuous inputs the story is subtler. Wagstaff et al. showed that for sets of $M$ real *numbers* a latent
 (the output size of $\varphi$) of exactly $M$ is necessary and sufficient for a continuous decomposition.
-Our elements are 3-vectors, and for those no such size is proved: just encoding a set of $M$ vectors without
-loss needs at least $3M$ numbers, and nothing guarantees that a given latent size is enough. A0 is the
+Our elements are vectors, not single real numbers. Encoding a set of $M$ three-dimensional vectors
+continuously without loss needs at least $3M$ numbers by dimension, but this does not by itself prove
+that dimension is sufficient for a sum encoder. [Recent work on vector multisets](https://proceedings.mlr.press/v237/tabaghi24a.html)
+gives sufficient universal-representation bounds under stated assumptions; it does not imply an arbitrary
+chosen latent size will work. A0 is the
 special case where $\rho$ is the identity: no processing after the sum. Keep both forms in mind. Section 4
 shows that they behave very differently on a target where neighbours affect each other.
 
@@ -734,7 +737,7 @@ Read the figure from the top.
   sight, so no training recipe closes this gap.
 - **Deep Sets** does better. The decoder $\rho$ acts after the sum, so it is free of the pair sum's
   structural limit: it can, in principle, combine information about several neighbours. Section 1 noted
-  that for sets of vectors no latent size is proved to make the representation exact, and in any case the
+  that the scalar latent-size theorem does not fix a sufficient size for our vector task; in any case the
   model must compress every pair relation into a single pooled vector before any comparison can happen, then
   decode those relations from the sum. That is hard at this size and budget. Exercise 1 asks how much of the
   gap more width and epochs close.
@@ -913,7 +916,8 @@ print(f"notebook runtime: {time.time() - T0:.0f} s")
   the model guarantees this.
 - **Positional encodings** and causal masks break the symmetry. Even with neighbours sorted by distance, a
   rank encoding makes predictions jump whenever two neighbours swap rank, so sets of neighbours get none.
-- A **sum of per-neighbour terms** cannot let one neighbour change another's contribution. Deep Sets
+- A **sum of independent per-neighbour terms** cannot let one neighbour change another's contribution
+  when the remaining input attributes are fixed. Deep Sets
   removes that structural limit with a decoder after the sum, but must squeeze every pair relation through
   one pooled vector and learns slowly. Attention compares neighbours pair by pair and fits such targets much
   better.

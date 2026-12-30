@@ -18,12 +18,15 @@ def apply(g,x,kind='vector'):
 def _err(a,b):
     if isinstance(a,(list,tuple)):return max(_err(x,y) for x,y in zip(a,b))
     a=torch.as_tensor(a);b=torch.as_tensor(b)
+    if a.shape!=b.shape or not torch.isfinite(a).all() or not torch.isfinite(b).all():
+        return float('inf')
+    if a.numel()==0:return 0.
     return float((a-b).abs().max()/max(1.,float(a.abs().max()),float(b.abs().max())))
 def report(name,error,tol,details=''):
     return f"{'PASS' if float(error)<=tol else 'FAIL'} {name}: {float(error):.3e} (tol {tol:.1e}) {details}".strip()
 def _finish(name,error,tol):
     print(report(name,error,tol))
-    if error>tol:raise AssertionError(f"{name}: error {error:.3e} >= {tol:.3e}")
+    if not np.isfinite(error) or error>tol:raise AssertionError(f"{name}: error {error:.3e} >= {tol:.3e}")
     return error
 @torch.no_grad()
 def check_equivariance(f,args,kinds,out_kind='vector',n_trials=8,tol=1e-10,proper=False,name='equivariance',seed=0,**kwargs):

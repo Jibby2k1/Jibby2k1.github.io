@@ -105,7 +105,10 @@ class ToySnapshot:
         g=np.asarray(g); c=self.config.box/2
         pos=(self.positions-c)@g.T+c
         grid=g if self.grid is None else g@self.grid
-        return ToySnapshot(pos,self.velocity@g.T,self.slip@g.T,self.backflow@g.T,self.phi_local.copy(),self.config,grid)
+        v=self.velocity@g.T; ub=self.backflow@g.T
+        slip=solve_slip(pos,v,ub,self.config,grid)
+        phi=local_volume_fraction(pos,self.config.radius,self.config.phi_radius)
+        return ToySnapshot(pos,v,slip,ub,phi,self.config,grid)
 
 def make_snapshot(cfg=None,seed=0,**kwargs):
     cfg=replace(cfg or ToyConfig(),**kwargs); rng=np.random.default_rng(seed)
@@ -128,12 +131,12 @@ def frame_shift(snap,frame):
     if frame=='exterior':return snap.exterior_mean()
     raise ValueError(frame)
 
-def neighbour_inputs(points,positions,states,phi,density_ratio,M,exclude=None):
+def neighbour_inputs(points,positions,states,phi,density_ratio,M,exclude=None,dtype=torch.float64):
     p=np.asarray(points); r=np.asarray(positions); d=cdist(p,r)
     if exclude is not None:d[np.arange(len(p)),np.asarray(exclude)]=np.inf
     M=min(M,len(r)-(exclude is not None)); idx=np.argsort(d,axis=1)[:,:M]; state=np.asarray(states)[idx]; norm=np.linalg.norm(state,axis=-1)
     s=np.stack([norm,np.broadcast_to(density_ratio,norm.shape),np.asarray(phi)[idx]],-1)
-    return {k:torch.as_tensor(v) for k,v in dict(scalars=s,e_j=state/np.maximum(norm[...,None],1e-30),x_fj=p[:,None,:]-r[idx],idx=idx).items()}
+    return {k:torch.as_tensor(v) if k=='idx' else torch.as_tensor(v,dtype=dtype) for k,v in dict(scalars=s,e_j=state/np.maximum(norm[...,None],1e-30),x_fj=p[:,None,:]-r[idx],idx=idx).items()}
 
 def make_dataset(snaps,n_points=1000,M=16,frame='exterior',state='base',seed=0,dtype=torch.float64):
     out={k:[] for k in ['scalars','e_j','x_fj','y','snapshot','idx','points']}; rng=np.random.default_rng(seed)

@@ -465,8 +465,7 @@ That data is not part of the course, and apart from the short research notes at 
 the lessons quote no numbers from it. Instead, every lesson with a notebook generates its
 own <strong>toy suspension</strong> (<code class="docutils literal notranslate"><span class="pre">course_utils.toy_data</span></code>). It uses the exact Stokes field of a translating sphere, a
 self-consistent slip velocity for every particle, a uniform backflow, and optional screening and three-body
-shielding. The toy keeps the structure the models must learn and states its simplifications honestly. Every
-notebook runs on a CPU in a few minutes.</p>
+shielding. The toy keeps the structure the models must learn and states its simplifications honestly. The notebooks run on a CPU; longer training and timing sections can take several minutes or more.</p>
 </section>
 <section id="outline">
 <h2>Outline<a class="headerlink" href="#outline" title="Link to this heading">#</a></h2>
@@ -505,9 +504,8 @@ notebook runs on a CPU in a few minutes.</p>
 </section>
 <section id="running-the-course">
 <h2>Running the course<a class="headerlink" href="#running-the-course" title="Link to this heading">#</a></h2>
-<p>See the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in the <code class="docutils literal notranslate"><span class="pre">course/</span></code> folder. In short: install <code class="docutils literal notranslate"><span class="pre">course/requirements.txt</span></code> (a CPU build of PyTorch
-is enough) and run <code class="docutils literal notranslate"><span class="pre">jupyter-book</span> <span class="pre">build</span> <span class="pre">course/</span></code>. Each lesson is a MyST-Markdown notebook that you can also open
-directly in JupyterLab.</p>
+<p>The <a class="reference external" href="https://github.com/Jibby2k1/Jibby2k1.github.io/tree/main/course">public course folder on GitHub</a> contains the lesson sources, reconstructed teaching helpers, and <a class="reference external" href="https://github.com/Jibby2k1/Jibby2k1.github.io/blob/main/course/README.md">installation instructions</a>. You can also <a class="reference internal" href="downloads/course-source.zip">download just the course folder</a>. Follow the README, run <code class="docutils literal notranslate">python make_notebooks.py</code>, and open <code class="docutils literal notranslate">part0_setup/00_setup.ipynb</code> in JupyterLab. No GPU or private repository is needed.</p>
+<div class="note admonition"><p class="admonition-title">A note about the public files</p><p>The figures and saved outputs on this website are from the original course build. The available helpers are reconstructed teaching code, not the research implementation. Newly generated samples, trained scores and timings can differ. The interactive diagrams and full bibliography remain available here.</p></div>
 </section>
 <div class="toctree-wrapper compound">
 </div>

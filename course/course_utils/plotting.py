@@ -7,7 +7,8 @@ PALETTE=['#286c88','#ce744e','#489c83','#8c72b1','#b6974c','#b25978','#577c97','
 INK='#233342';GRID='#dfe5e9';SOLID='#e0e4e7';SOLID_EDGE='#788895'
 CMAP_SEQUENTIAL=mpl.colormaps['viridis'];CMAP_DIVERGING=mpl.colormaps['RdBu_r']
 def set_style():
-    mpl.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':INK,'text.color':INK,'axes.prop_cycle':mpl.cycler(color=PALETTE)})
+    mpl.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':INK,'text.color':INK,
+                         'axes.prop_cycle':mpl.cycler(color=PALETTE),'savefig.transparent':True})
 def _np(x):return x.detach().cpu().numpy() if torch.is_tensor(x) else np.asarray(x)
 def _ax(ax):return plt.subplots() if ax is None else (ax.figure,ax)
 def particles_3d(positions,velocity=None,ax=None,scale=1.,box=None,title='',**kwargs):

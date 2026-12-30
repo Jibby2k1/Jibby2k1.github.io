@@ -3,7 +3,11 @@ import torch
 from torch import nn
 
 def softmax(x,dim=-1):
-    return torch.nan_to_num(torch.softmax(x,dim=dim),nan=0.)
+    # With every key masked, softmax(-inf, ..., -inf) is undefined.
+    # Avoid it before evaluation, so both the output and backward pass are zero.
+    empty=torch.isneginf(x).all(dim=dim,keepdim=True)
+    safe=torch.where(empty,torch.zeros_like(x),x)
+    return torch.where(empty,torch.zeros_like(safe),torch.softmax(safe,dim=dim))
 
 def attention(q,k,v,mask=None,bias=None,return_weights=False):
     logits=q@k.transpose(-1,-2)/math.sqrt(q.shape[-1])

@@ -68,12 +68,11 @@ We keep the MolSSI course's teaching philosophy and adapt it to this application
 
 The research behind this course used particle-resolved DNS of settling suspensions, provided by collaborators.
 That data is not part of the course, and apart from the short research notes at the end of
-[Lesson 05f](part5_beyond/05f_invariant_attention.ipynb) and in [Lesson 05h](part5_beyond/05h_c2_one_particle_transformer.md),
+[Lesson 05f](part5_beyond/05f_invariant_attention.md) and in [Lesson 05h](part5_beyond/05h_c2_one_particle_transformer.md),
 the lessons quote no numbers from it. Instead, every lesson with a notebook generates its
 own **toy suspension** (`course_utils.toy_data`). It uses the exact Stokes field of a translating sphere, a
 self-consistent slip velocity for every particle, a uniform backflow, and optional screening and three-body
-shielding. The toy keeps the structure the models must learn and states its simplifications honestly. Every
-notebook runs on a CPU in a few minutes.
+shielding. The toy keeps the structure the models must learn and states its simplifications honestly. The notebooks run on a CPU; longer training and timing sections can take several minutes or more.
 
 ## Outline
 
@@ -91,6 +90,11 @@ The first lessons are being written in batches. Pages marked *coming soon* alrea
 
 ## Running the course
 
-See the `README.md` in the `course/` folder. In short: install `course/requirements.txt` (a CPU build of PyTorch
-is enough) and run `jupyter-book build course/`. Each lesson is a MyST-Markdown notebook that you can also open
-directly in JupyterLab.
+The [public course folder](https://github.com/Jibby2k1/Jibby2k1.github.io/tree/main/course) has the lesson sources, reconstructed teaching helpers and
+installation instructions. You can also [download just the course folder](https://www.raulv.dev/e3nn-course/downloads/course-source.zip).
+From that folder, follow [README.md](https://github.com/Jibby2k1/Jibby2k1.github.io/blob/main/course/README.md), run `python make_notebooks.py` and open
+`part0_setup/00_setup.ipynb` in JupyterLab. No GPU or private research repository is needed.
+
+The figures and numerical outputs on this website are from the original course build. The public helpers
+are reconstructed teaching code, not the original research implementation; newly generated toy samples,
+trained scores and timings can differ. Interactive diagrams and the full bibliography remain on this website.

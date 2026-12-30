@@ -505,8 +505,7 @@ f(\mathbf X) = \rho\Big(\sum_{j=1}^{M} \varphi(\mathbf x_j)\Big),
 <p>with an encoder <span class="math notranslate nohighlight">\(\varphi\)</span> applied to each element, a sum, and a decoder <span class="math notranslate nohighlight">\(\rho\)</span> after the sum. For
 continuous inputs the story is subtler. Wagstaff et al. showed that for sets of <span class="math notranslate nohighlight">\(M\)</span> real <em>numbers</em> a latent
 (the output size of <span class="math notranslate nohighlight">\(\varphi\)</span>) of exactly <span class="math notranslate nohighlight">\(M\)</span> is necessary and sufficient for a continuous decomposition.
-Our elements are 3-vectors, and for those no such size is proved: just encoding a set of <span class="math notranslate nohighlight">\(M\)</span> vectors without
-loss needs at least <span class="math notranslate nohighlight">\(3M\)</span> numbers, and nothing guarantees that a given latent size is enough. A0 is the
+Our elements are vectors, not single real numbers. Encoding a set of <span class="math notranslate nohighlight">\(M\)</span> three-dimensional vectors continuously without loss needs at least <span class="math notranslate nohighlight">\(3M\)</span> numbers by dimension, but this does not by itself prove that dimension is sufficient for a sum encoder. <a class="reference external" href="https://proceedings.mlr.press/v237/tabaghi24a.html">Recent work on vector multisets</a> gives sufficient universal-representation bounds under stated assumptions; it does not imply an arbitrary chosen latent size will work. A0 is the
 special case where <span class="math notranslate nohighlight">\(\rho\)</span> is the identity: no processing after the sum. Keep both forms in mind. Section 4
 shows that they behave very differently on a target where neighbours affect each other.</p>
 <div class="cell tag_hide-input docutils container">
@@ -1331,7 +1330,7 @@ average trend. It cannot do more. Its contribution from <span class="math notran
 sight, so no training recipe closes this gap.</p></li>
 <li><p><strong>Deep Sets</strong> does better. The decoder <span class="math notranslate nohighlight">\(\rho\)</span> acts after the sum, so it is free of the pair sum’s
 structural limit: it can, in principle, combine information about several neighbours. Section 1 noted
-that for sets of vectors no latent size is proved to make the representation exact, and in any case the
+that the scalar latent-size theorem does not fix a sufficient size for our vector task; in any case the
 model must compress every pair relation into a single pooled vector before any comparison can happen, then
 decode those relations from the sum. That is hard at this size and budget. Exercise 1 asks how much of the
 gap more width and epochs close.</p></li>
@@ -1556,7 +1555,7 @@ and a final sum makes the output invariant. We verified each step to round-off.<
 the model guarantees this.</p></li>
 <li><p><strong>Positional encodings</strong> and causal masks break the symmetry. Even with neighbours sorted by distance, a
 rank encoding makes predictions jump whenever two neighbours swap rank, so sets of neighbours get none.</p></li>
-<li><p>A <strong>sum of per-neighbour terms</strong> cannot let one neighbour change another’s contribution. Deep Sets
+<li><p>A <strong>sum of independent per-neighbour terms</strong> cannot let one neighbour change another’s contribution when the remaining input attributes are fixed. Deep Sets
 removes that structural limit with a decoder after the sum, but must squeeze every pair relation through
 one pooled vector and learns slowly. Attention compares neighbours pair by pair and fits such targets much
 better.</p></li>

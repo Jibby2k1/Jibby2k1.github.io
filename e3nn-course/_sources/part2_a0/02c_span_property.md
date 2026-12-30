@@ -706,6 +706,11 @@ reflection, $\mathbf w \mapsto \det(R)\,R\,\mathbf w$. For a pseudovector the fi
 *along* $\hat{\mathbf n}$, and this is why $\mathbf x_{fj}\times\mathbf e_j$ survives the mirror as a pseudovector
 but not as a polar vector.
 
+The proof above assumes two independent vectors. If they are collinear and at least one is nonzero,
+every rotation about their line fixes the inputs, so an equivariant polar output must lie along that
+line. If both are zero, all rotations fix the inputs and only the zero output is possible. The span
+claim therefore holds in the degenerate cases too; the plane-normal formula itself does not apply there.
+
 The converse also holds. Any $a\,\mathbf x_{fj} + b\,\mathbf e_j$ whose coefficients are functions of invariants is
 equivariant, because both terms rotate and reflect like the inputs. So the set of possible pair messages is exactly
 "two invariant functions times two vectors". This is a special case of a general theorem: equivariant vector

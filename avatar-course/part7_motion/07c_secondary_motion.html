@@ -436,7 +436,7 @@
 <ol class="arabic simple">
 <li><p>What secondary motion is, and how a damped spring driven by the body’s acceleration produces lag, sway
 and settling.</p></li>
-<li><p>Why explicit Euler integration blows up on a springy system, and why semi-implicit Euler does not.</p></li>
+<li><p>Why explicit Euler can blow up on a springy system, and when semi-implicit Euler is stable.</p></li>
 <li><p>Why any model that maps the body’s <em>instantaneous</em> motion to a displacement is memoryless, and returns to
 exactly zero when the body stops.</p></li>
 <li><p>How to fit a model with state by gradient descent through its simulation, and how to test it: amplitude,
@@ -589,9 +589,7 @@ largest displacement: explicit 258 cm | semi-implicit 2.78 cm | reference (16 su
 </div>
 <p>With explicit Euler the hem swings a little wider on every frame and ends up metres from the body. Nothing is
 wrong with the physics or the parameters; the integrator feeds energy into the oscillation. For this equation
-one explicit step multiplies the amplitude by <span class="math notranslate nohighlight">\(\sqrt{1 - 2\zeta\omega_0 h + \omega_0^2 h^2}\)</span>, which exceeds one
-whenever <span class="math notranslate nohighlight">\(\omega_0 h &gt; 2\zeta\)</span>: a stiff or lightly damped spring at a video frame rate. The semi-implicit rule
-stays bounded as long as <span class="math notranslate nohighlight">\(\omega_0 h &lt; 2\)</span> and tracks the reference closely at one step per frame. A model that
+for an underdamped spring (<span class="math notranslate nohighlight">\(0 &lt; \zeta &lt; 1\)</span>), the explicit Euler amplification factor is <span class="math notranslate nohighlight">\(\sqrt{1 - 2\zeta\omega_0 h + \omega_0^2 h^2}\)</span>, which exceeds one whenever <span class="math notranslate nohighlight">\(\omega_0 h &gt; 2\zeta\)</span>. This can happen for a stiff or lightly damped spring at a video frame rate. The semi-implicit update used here evaluates damping at the old velocity. Writing <span class="math notranslate nohighlight">\(u=\omega_0h\)</span>, its transition matrix has trace <span class="math notranslate nohighlight">\(2-2\zeta u-u^2\)</span> and determinant <span class="math notranslate nohighlight">\(1-2\zeta u\)</span>. Its strictly stable region for positive damping is <span class="math notranslate nohighlight">\(u^2+4\zeta u &lt; 4\)</span>; the familiar <span class="math notranslate nohighlight">\(0&lt;u&lt;2\)</span> bound is the undamped, neutrally stable case. The tested parameters satisfy the damped condition and track the reference closely at one step per frame. A model that
 will be <em>trained</em> through its simulation needs this even more than a simulation does, because the optimiser
 will try stiffer springs than the true one on its way.</p>
 </section>
@@ -908,7 +906,7 @@ deformations</em>: an autoregressive model, which is one way of carrying state.<
 <ul class="simple">
 <li><p>Secondary motion is the lag, sway and settling of cloth and hair. A damped spring driven by the body’s
 acceleration is the smallest model that has all three.</p></li>
-<li><p>Integrate with semi-implicit Euler. Explicit Euler adds energy to a springy system at video frame rates.</p></li>
+<li><p>Use a stable step size (or substep) with semi-implicit Euler. At the tested video frame rate, explicit Euler adds energy to the spring.</p></li>
 <li><p>A function of instantaneous motion features is memoryless. When the body stops, its output is exactly zero,
 whatever its size or training data.</p></li>
 <li><p>A model with state can be fitted by differentiating through its simulation, and a handful of parameters is

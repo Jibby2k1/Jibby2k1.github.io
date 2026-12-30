@@ -28,7 +28,7 @@ kernelspec:
 
 :::{admonition} C2 is the architecture the project now pursues
 :class: important
-Model B ([Lesson 05f](05f_invariant_attention.ipynb)) showed that letting neighbours interact is what A0 is
+Model B ([Lesson 05f](05f_invariant_attention.md)) showed that letting neighbours interact is what A0 is
 missing. C2 keeps that lesson but puts the interactions in a different place: it keeps A0's picture of a sum of
 one-particle fields and takes a variable number of tokens. In an exploratory study at fixed particle states it
 was more accurate than B on all 48 DNS cases held out from training, at about ten times B's training cost. The rest of Part V still teaches
@@ -39,13 +39,13 @@ This lesson describes research in progress (December 2026). The numbers are expl
 snapshots, and not yet in a paper. This page is reading only: it has no notebook.
 :::
 
-**Prerequisites:** [Lesson 02c](../part2_a0/02c_span_property.ipynb) (invariant coefficients times
-$\mathbf x_{fj}$ and $\mathbf e_j$), [Lesson 05a](05a_shielding.ipynb) (shielding) and
-[Lesson 05f](05f_invariant_attention.ipynb) (model B and its two symmetry rules).
+**Prerequisites:** [Lesson 02c](../part2_a0/02c_span_property.md) (invariant coefficients times
+$\mathbf x_{fj}$ and $\mathbf e_j$), [Lesson 05a](05a_shielding.md) (shielding) and
+[Lesson 05f](05f_invariant_attention.md) (model B and its two symmetry rules).
 
 ## 1. Why move on from model B
 
-Model B beat A0 by a wide margin on the DNS, and [Lesson 05f](05f_invariant_attention.ipynb) explained why:
+Model B beat A0 by a wide margin on the DNS, and [Lesson 05f](05f_invariant_attention.md) explained why:
 B's attention lets the coefficients of neighbour $j$ depend on where the other neighbours sit, so B can
 represent shielding. Three properties of B still made it the wrong long-term design.
 
@@ -85,8 +85,8 @@ The envelope is the polynomial cutoff used by DimeNet and NequIP {cite}`gasteige
 with $p = 6$. It equals 1 at $r = 0$, and its value, slope and curvature are all zero at $r_c$. Three things
 follow.
 
-- Particles beyond the cutoff contribute *exactly* zero, however many there are, so the answer does not depend
-  on how the candidate list is padded or truncated.
+- Particles beyond the cutoff contribute *exactly* zero, however many there are, so the answer is invariant to correctly masked padding or removing candidates beyond the cutoff.
+  Removing valid in-range particles (including context/probe neighbours) need not preserve the answer.
 - A particle that crosses the cutoff fades in or out. In the tests the jump in $\mathbf u$ shrinks like
   $\varepsilon^3$ as the particle moves within $\varepsilon$ of $r_c$.
 - The number of tokens is whatever the physics puts inside the radius: 105 to 164 per query point in Case 13.
@@ -101,8 +101,8 @@ $$
 $$
 
 with $s_{\text{ref}}$ the spacing of the densest cases. That gives $\lambda = 1,\,1.25,\,1.67,\,2.5$ for
-$\phi = 26.2,\,13.4,\,5.65,\,1.68\,\%$. The radius always reaches a fixed number of mean spacings, so the
-expected number of tokens stays roughly constant across cases, except in the most dilute cases, where the radius
+$\phi = 26.2,\,13.4,\,5.65,\,1.68\,\%$. Where the clip is inactive the radius reaches a fixed number of mean spacings, so the
+expected number of tokens stays roughly constant. In the most dilute cases the clip saturates and the radius
 already reaches past half of the 64-particle periodic box and the token set is nearly all particles (see
 Exercise 2). $\lambda$ is constant within a case, so the model
 stays smooth there. The radial basis functions of particle-to-particle distances stretch with $\lambda$ too,
@@ -114,10 +114,12 @@ Try the three rules on a toy slice of a suspension:
 :file: ../demos/tokens.html
 ```
 
-Deep Sets {cite}`zaheer2017deepsets` explains why a sum over tokens works for any number of them: $f(X) =
-\rho\left(\sum_{x\in X}\phi(x)\right)$ is the general permutation-invariant form for sets. A0 and C2's output
-are Deep Sets with $\rho$ the identity. With $\rho$ the identity, as in A0, the sum cannot represent any term that
-depends on two particles at once: that is the structural limit of [Lesson 05a](05a_shielding.ipynb). Wagstaff et al.
+A sum over tokens is permutation-invariant for any token count when its terms shuffle with the tokens.
+Deep Sets {cite}`zaheer2017deepsets` studies the form $f(X) = \rho\left(\sum_{x\in X}\phi(x)\right)$,
+with representation conditions discussed in [Lesson 05d](05d_permutation.md). A0 has independent per-token
+terms and an identity decoder, so it cannot represent cross-token terms at fixed input attributes
+([Lesson 05a](05a_shielding.md)). C2 also sums its output terms, but those contextual terms depend on the
+set, so it is not a strict independent-element Deep Sets encoder. Wagstaff et al.
 {cite}`wagstaff2019limitations` show that even with a learned $\rho$, a sum can need a very wide latent space.
 C2 sidesteps both by letting each term see its particle's neighbourhood.
 
@@ -145,7 +147,7 @@ the geometry of the triangle $\mathbf x$, $\mathbf r_j$, $\mathbf r_k$:
 - the dot products of $\mathbf e_j$ and $\mathbf e_k$ with these directions.
 
 This is the information that would be needed to tell whether $k$ sits between particle $j$ and the query point,
-like the occlusion geometry of the toy in [Lesson 05a](05a_shielding.ipynb). A decoder MLP then turns invariants into coefficients,
+like the occlusion geometry of the toy in [Lesson 05a](05a_shielding.md). A decoder MLP then turns invariants into coefficients,
 and the field is
 
 $$
@@ -197,14 +199,14 @@ Three readings:
 - **A0 ≪ B < C2, on every unseen case.** Going beyond independent pairwise messages gives the big step,
   about +0.19 in $R^2$. C2's way of adding interactions gives a further +0.04, and it holds on all 48 cases.
 - **A0's gap did not close with more neighbours or more parameters** (one seed each; the recipe was tuned for B
-  and C, not for A0). That is consistent with the structural limit of [Lesson 05a](05a_shielding.ipynb): in a sum of
+  and C, not for A0). That is consistent with the structural limit of [Lesson 05a](05a_shielding.md): in a sum of
   independent pairwise terms, no particle's message can depend on the others. A0 also loses most in the dense
   cases, where neighbours interact most.
 - **The probe's gain needs the query point.** In an ablation on Case 13 (3 seeds), removing every probe input
   that depends on $\mathbf x$ removed about 95 % of the probe's gain (+0.021 fell to +0.001): a summary of a
   particle's neighbourhood that is the same for every query point adds almost nothing. Removing only the explicit
-  geometry ($t$, $\rho_\perp$ and two angles) cost just 0.002, because the network recovers it from the other
-  query-dependent inputs. Section 5 shows what the trained probe does with a neighbour.
+  geometry ($t$, $\rho_\perp$ and two angles) cost just 0.002, consistent with other query-dependent inputs retaining that information; the ablation alone does not
+  establish how the network uses it. Section 5 shows what the trained probe does with a neighbour.
 
 Tables 5 and 6 above record what came next. A cheaper probe and a longer schedule bring C2 to 0.938. A periodic
 far-field head, aimed at the hardest dilute Re 60 cases, adds a little more: 0.941. In the tests that were run
@@ -244,7 +246,7 @@ Four readings:
   direction, so it is not a wake effect, even though panel a happens to show $k$ in $j$'s wake. At Re 60 the field
   is about 60 to 70 % weaker in energy (roughly 40 % in amplitude) half to one diameter from $k$'s surface, and
   still about 40 % weaker (30 to 50 %) at 2.5 d, the furthest distance tested. On $k$'s near side, beyond one
-  diameter, it is barely changed. This is the geometry of the shielding rule in [Lesson 05a](05a_shielding.ipynb): a particle
+  diameter, it is barely changed. This is the geometry of the shielding rule in [Lesson 05a](05a_shielding.md): a particle
   between $j$ and the query point weakens $j$'s contribution there. C2 was given the inputs to express such a
   rule ($t$, $\rho_\perp$ and the angles of Section 3), but not the rule itself.
 - **A surface correction.** Within about 0.3 d of $k$'s surface, $j$'s field is weaker on every side of $k$,
@@ -290,8 +292,8 @@ Still open:
   The far-field head removed only about a tenth of it. A follow-up test with earlier snapshots found that
   this leftover error forgets within one to three time units, and that the particles' recent slip does not
   predict it. Even the true past flow, fitted linearly, would add only about 0.001 to the 48-case mean, so this
-  line of work is closed for now. (That gain comes from a linear fit, so it is a lower bound: a model that
-  remembers the past flow nonlinearly might get more, but with a gain this small it is not a priority.)
+  line of work is closed for now. (That is the gain of the tested linear fit, not an upper bound on what nonlinear history models could achieve
+  or a guarantee of their test performance. Given the small observed gain, it is not a priority.)
 - **Inputs.** Like A0 and B, C2 takes each particle's slip direction $\mathbf e_j$ as an input.
 - **Evidence.** All results are on development snapshots; the sealed test snapshots have not been used.
 
@@ -323,7 +325,7 @@ Still open:
    dilute cases with only 64 particles?
 3. **Why the query point matters.** A probe whose inputs do not depend on $\mathbf x$ gives every query point
    the same summary of particle $j$'s neighbourhood. Using the shielding toy of
-   [Lesson 05a](05a_shielding.ipynb), explain why such a summary cannot say whether neighbour $k$ blocks $j$'s
+   [Lesson 05a](05a_shielding.md), explain why such a summary cannot say whether neighbour $k$ blocks $j$'s
    effect at a particular query point, and which of the probe's inputs can.
 4. **Reading the probe.** Section 5 deletes neighbour $k$ from particle $j$'s probe list instead of deleting
    particle $k$ from the snapshot. What else would change if $k$ were removed from the snapshot, and why would
@@ -357,7 +359,7 @@ $\mathbf x$, and that segment changes with $\mathbf x$. A query-independent summ
 $j$'s neighbourhood, so it gives the same answer for a query point behind $k$ and for one on the far side of
 $j$. The probe's $t = \mathbf a\cdot\mathbf b/|\mathbf a|^2$ (where $k$ projects onto the segment) and $\rho_\perp$
 (how far it sits from it, the $d_\perp$ of Lesson 05a) are the two coordinates of the toy's occlusion weight
-written in [Lesson 05f](05f_invariant_attention.ipynb), Solution 2. In the research ablation, removing only these
+written in [Lesson 05f](05f_invariant_attention.md), Solution 2. In the research ablation, removing only these
 explicit coordinates (with two angles) cost little, because the network recovers them from the other
 query-dependent inputs; removing every $\mathbf x$-dependent input removed almost all of the probe's gain.
 :::

@@ -173,8 +173,9 @@ $$
 $$
 
 with $G$ the screened one-sphere Stokes matrix of Lesson 01b and $\mathbf s_j$ the slip of particle $j$.
-This target is a deterministic function of the model inputs, so any error that remains is a limit of the
-model's structure, not missing information. The helper `course_utils.shielding.shielded_target` computes it
+This target is a deterministic function of the model inputs, so there is no missing-input error. Any irreducible
+approximation error is structural; the error of a trained finite model can also reflect optimisation, data and
+generalisation. The helper `course_utils.shielding.shielded_target` computes it
 from `(scalars, e_j, x_fj)`. First we check that it is the toy's rule, by comparing it with the NumPy
 implementation in `toy_data` applied to the same $M$ particles:
 
@@ -221,10 +222,19 @@ $$
 $$
 
 So **deleting particle $k$ removes $\mathbf m_k$ from the sum and leaves every other message exactly as it
-was**. In the shielded target, deleting $k$ also *restores* the contributions $k$ was shadowing. A pairwise
+was**, provided the remaining input attributes stay fixed. This is a statement about the message map, not
+about physically removing a particle and recomputing the slip states or local volume fractions $\phi_j$,
+which can also change. In the shielded target, deleting $k$ also *restores* the contributions $k$ was shadowing. A pairwise
 model has no term that can do that. The best it can do is the closest sum of pair functions, which behaves
 roughly like an average attenuation for each pair geometry, averaged over all the places where other
 particles might be.
+
+We can test the total output as well as the individual messages. Any additive sum $F(A)=\sum_{j\in A}m_j$
+obeys $F(\{j,k\})-F(\{j\})-F(\{k\})+F(\varnothing)=0$ at fixed attributes. The shielding target instead
+gives $-\sigma(w_k(j)G_j\mathbf s_j+w_j(k)G_k\mathbf s_k)$, which is generally nonzero. For two
+particles collinear with the query point and slips in the same transverse direction, both terms have the
+same sign and cannot cancel. Thus no alternative additive message decomposition can reproduce the whole
+target on all such sets, not merely the particular contributions we chose.
 
 This holds for **any weights**, so we can check it on untrained models. We take one query point, pick the
 particle $k$ whose removal changes the other contributions the most, and delete it.

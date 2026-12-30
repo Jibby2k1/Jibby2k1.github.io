@@ -4,12 +4,13 @@ This is a standalone **educational reconstruction** of the files used by [Raul V
 
 ## Start here
 
-Use Python 3.11 or 3.12. From the extracted folder named `course`:
+Use Python 3.11 or 3.12 on a platform for which PyTorch 2.8 provides wheels. The clean installation and notebook tests reported here were run on Linux x86-64 CPU. [Browse the source on GitHub](https://github.com/Jibby2k1/Jibby2k1.github.io/tree/main/course) or [download only the course folder](https://www.raulv.dev/e3nn-course/downloads/course-source.zip).
+Unzip the latter, or clone this public website repository and enter its `course/` folder. From that folder:
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux CPU only (on macOS, skip the next line and use the normal requirements install)
+# Linux/Windows x86 CPU (on macOS, skip this line and use the normal requirements install)
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
 python verify_helpers.py
@@ -17,12 +18,12 @@ python make_notebooks.py
 jupyter lab
 ```
 
-Open `part0_setup/00_setup.ipynb` first. The corresponding published lesson in Markdown is preserved beside every generated notebook. Continue with Part I, II, III and V in the order shown on the live course site. Some chapters are explicitly unfinished in the original course; this package does not invent those lessons.
+Open `part0_setup/00_setup.ipynb` first. If working in an existing JupyterLab installation, choose the Python kernel from this virtual environment.  The corresponding published lesson in Markdown is preserved beside every generated notebook. Continue with Part I, II, III and V in the order shown on the live course site. Some chapters are explicitly unfinished in the original course; this package does not invent those lessons.
 
-The notebook converter preserves code cells, replaces external raw interactive-demo includes with links, and makes the moved-particle example in Lesson 05b choose a collision-free distance for the reconstructed random geometry. The online book remains the authoritative presentation, including interactive demos, references and published figures. The original book's `jupyter-book build course/` instructions are not supported by this reconstruction; its raw demo fragments and original bibliography were not recovered.
+The notebook converter keeps the lesson code, replaces unpublished raw interactive-demo includes with links, points figures/videos and references to the online book, fixes local lesson links, and makes the moved-particle example in Lesson 05b choose a collision-free distance for the reconstructed random geometry. The online book remains the authoritative presentation, including interactive demos, references and published figures. The original book's `jupyter-book build course/` instructions are not supported by this reconstruction; its raw demo fragments and original bibliography were not recovered.
 
 ## What was checked
 
-The quick CPU smoke test checks the surface-averaged field condition, exact fixed-point solution, O(3) equivariance and permutation invariance, PyTorch/e3nn parameter-copy parity, attention against PyTorch SDPA, fully masked rows, shielding against an independent NumPy calculation, and a short training run. Exact mathematical comparisons are expected to agree in float64; seeded particle layouts, learned weights, plots, speed timings and empirical R² values can differ from the published originals. Some empirical assertion thresholds in the longer notebooks describe the author's original experiments, and are not guaranteed to pass on newly reconstructed data. For now, use this as a runnable learning companion, not a reproduction artifact for the research paper.
+The quick CPU smoke test checks the surface-averaged field condition, exact fixed-point solution, O(3) equivariance and permutation invariance, PyTorch/e3nn parameter-copy parity, attention against PyTorch SDPA, fully masked rows, shielding against an independent NumPy calculation, and a short training run. Exact mathematical comparisons are expected to agree in float64; seeded particle layouts, learned weights, plots, speed timings and empirical R² values can differ from the published originals. Some empirical assertion thresholds in the longer notebooks describe the author's original experiments, and are not guaranteed to pass on newly reconstructed data. See [AUDIT.md](AUDIT.md) for the exact validation scope and limitations. For now, use this as a runnable learning companion, not a reproduction artifact for the research paper.
 
-The public Markdown snapshot comes from commit `9f71388c67084c9055896acc509a272ebadf451b` of the website repository; all helper code was reconstructed independently.
+The underlying published Markdown comes from commit `9f71388c67084c9055896acc509a272ebadf451b` of the website repository, with subsequent corrections documented in `AUDIT.md`. All helper code was reconstructed independently. The official [online bibliography](https://www.raulv.dev/e3nn-course/appendix/references.html) is authoritative.

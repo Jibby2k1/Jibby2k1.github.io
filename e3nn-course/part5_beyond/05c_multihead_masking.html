@@ -378,7 +378,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-head-is-one-weighted-average">1. One head is one weighted average</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-attention-split-attend-concatenate">2. Multi-head attention: split, attend, concatenate</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that one head cannot do</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that challenges a single head</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">3.1 The model</a></li>
 </ul>
 </li>
@@ -777,7 +777,7 @@ way (Lesson <a class="reference internal" href="05d_permutation.html"><span clas
 </div>
 </section>
 <section id="a-task-that-one-head-cannot-do">
-<h2>3. A task that one head cannot do<a class="headerlink" href="#a-task-that-one-head-cannot-do" title="Link to this heading">#</a></h2>
+<h2>3. A task that challenges a single head<a class="headerlink" href="#a-task-that-one-head-cannot-do" title="Link to this heading">#</a></h2>
 <p>We build a toy task in which the neighbourhood of a query point naturally splits in two. The suspensions come
 from <code class="docutils literal notranslate"><span class="pre">course_utils.toy_data</span></code>. The particles settle along a fixed lab direction <span class="math notranslate nohighlight">\(\hat{\mathbf g}\)</span> (the toy’s
 settling direction). For a query point <span class="math notranslate nohighlight">\(\mathbf x_f\)</span> we keep every particle whose centre lies within a
@@ -2030,7 +2030,7 @@ exactly. A feed-forward layer and more heads are complementary, which is why eve
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-head-is-one-weighted-average">1. One head is one weighted average</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-attention-split-attend-concatenate">2. Multi-head attention: split, attend, concatenate</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that one head cannot do</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-task-that-one-head-cannot-do">3. A task that challenges a single head</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">3.1 The model</a></li>
 </ul>
 </li>

@@ -396,8 +396,10 @@ whole neighbourhood. The next check makes this concrete.
 
 ### 3.2 The decisive difference: does neighbour $k$ change message $j$?
 
-We move one neighbour $k$ and recompute every message. In A0, message $j$ depends only on neighbour $j$'s
-inputs, so it must not change *at all*, not even at round-off level. In B it should change.
+We move one neighbour $k$ and recompute every message. In A0, message $j$ depends only on neighbour $j$'s supplied
+inputs, so it must not change *at all* when those inputs stay fixed. A physical move that recomputes the
+other particles' states or local volume fractions is different. In B, even with those inputs held fixed, the
+other messages can change.
 
 ```{code-cell} ipython3
 torch.manual_seed(0)
@@ -699,8 +701,8 @@ print(f"total notebook time so far: {time.time() - T0:.0f} s")
 
 The research model B is built on the same principles as `MiniB`: invariant tokens, a pair-geometry bias inside
 attention, and an output made of invariant coefficients times $\mathbf x_{fj}$ and $\mathbf e_j$. On held-out
-snapshots of the particle-resolved DNS from collaborators it was more accurate than A0. The analysis attributed
-the gain to what this lesson isolates: B can represent how neighbours *interact* with each other, for example
+snapshots of the particle-resolved DNS from collaborators it was more accurate than A0. One plausible contributor to
+the gain is what this lesson isolates: B can represent how neighbours *interact* with each other, for example
 how one particle shields another, while A0's sum of independent messages cannot. The toy's shielding rule is
 made up. The real flow has wakes and finite-Reynolds-number effects that the toy leaves out. The structural
 argument from Section 3.2 does not depend on those details.
@@ -735,9 +737,15 @@ For the record, here is how the research models compare on the DNS case behind t
 
 ```{code-cell} ipython3
 :tags: [remove-cell]
-import resource
-print(f"notebook runtime {time.time() - T0:.0f} s, "
-      f"peak kernel memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} MB")
+import sys
+try:
+    import resource
+except ImportError:                           # Windows has no resource module
+    print(f"notebook runtime {time.time() - T0:.0f} s")
+else:
+    divisor = 1024 ** 2 if sys.platform == "darwin" else 1024
+    peak_mib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / divisor
+    print(f"notebook runtime {time.time() - T0:.0f} s, peak kernel memory {peak_mib:.0f} MiB")
 ```
 
 ## Summary

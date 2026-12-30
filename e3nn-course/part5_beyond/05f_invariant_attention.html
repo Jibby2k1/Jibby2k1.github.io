@@ -1128,8 +1128,7 @@ whole neighbourhood. The next check makes this concrete.</p>
 </section>
 <section id="the-decisive-difference-does-neighbour-k-change-message-j">
 <h3>3.2 The decisive difference: does neighbour <span class="math notranslate nohighlight">\(k\)</span> change message <span class="math notranslate nohighlight">\(j\)</span>?<a class="headerlink" href="#the-decisive-difference-does-neighbour-k-change-message-j" title="Link to this heading">#</a></h3>
-<p>We move one neighbour <span class="math notranslate nohighlight">\(k\)</span> and recompute every message. In A0, message <span class="math notranslate nohighlight">\(j\)</span> depends only on neighbour <span class="math notranslate nohighlight">\(j\)</span>’s
-inputs, so it must not change <em>at all</em>, not even at round-off level. In B it should change.</p>
+<p>We move one neighbour <span class="math notranslate nohighlight">\(k\)</span> and recompute every message. In A0, message <span class="math notranslate nohighlight">\(j\)</span> depends only on neighbour <span class="math notranslate nohighlight">\(j\)</span>’s supplied inputs, so it must not change at all when those inputs stay fixed. A physical move that recomputes the other particles’ states or local volume fractions is different. In B, even with those inputs held fixed, the other messages can change.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -1553,8 +1552,8 @@ total notebook time so far: 85 s
 <h2>5. What this means for the research<a class="headerlink" href="#what-this-means-for-the-research" title="Link to this heading">#</a></h2>
 <p>The research model B is built on the same principles as <code class="docutils literal notranslate"><span class="pre">MiniB</span></code>: invariant tokens, a pair-geometry bias inside
 attention, and an output made of invariant coefficients times <span class="math notranslate nohighlight">\(\mathbf x_{fj}\)</span> and <span class="math notranslate nohighlight">\(\mathbf e_j\)</span>. On held-out
-snapshots of the particle-resolved DNS from collaborators it was more accurate than A0. The analysis attributed
-the gain to what this lesson isolates: B can represent how neighbours <em>interact</em> with each other, for example
+snapshots of the particle-resolved DNS from collaborators it was more accurate than A0. One plausible contributor to
+the gain is what this lesson isolates: B can represent how neighbours <em>interact</em> with each other, for example
 how one particle shields another, while A0’s sum of independent messages cannot. The toy’s shielding rule is
 made up. The real flow has wakes and finite-Reynolds-number effects that the toy leaves out. The structural
 argument from Section 3.2 does not depend on those details.</p>

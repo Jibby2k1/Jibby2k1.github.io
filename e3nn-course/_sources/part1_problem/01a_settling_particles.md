@@ -435,10 +435,10 @@ Part V changes each sphere's own term.
 | domain | periodic box | open box; exponential screening $e^{-(r-a)/L}$ (equal to 1 on each surface) keeps sums bounded |
 | particle velocities | come out of the dynamics | prescribed (random spread around settling) |
 | mean fluid velocity | zero net volume flux, enforced by the mean pressure gradient | uniform backflow term plus an unremoved net downward drift (Section 2.2, Lesson 01c) |
-| symmetries | E(3), permutation | the same, checked in Section 3 |
+| symmetries | particle relabelling; coordinate covariance when domain and forcing are transformed too | E(3) and relabelling for the toy map, checked in Section 3 |
 
 What carries over: the *structure* of the problem (a vector field that is a sum of disturbances from
-particles that each carry a vector state and interact), and all its symmetries. What does not: magnitudes,
+particles that each carry a vector state and interact), and the local Euclidean symmetry used by the surrogate. A fixed periodic cube and a fixed gravity direction restrict the configuration symmetries; an arbitrary rotation or reflection is a coordinate transformation only if the box lattice and forcing transform too. What does not carry over: magnitudes,
 wake shapes and anything quantitative. Numbers you see in this course describe the toy, not real suspensions.
 
 ### 4.1 Coming next
@@ -465,7 +465,7 @@ wake shapes and anything quantitative. Numbers you see in this course describe t
 - The toy satisfies no-slip only on average: exactly for the 50-point Lebedev average that defines the slip,
   and to quadrature-level error for the true surface average. That identity is the toy's version of the fixed
   point that self-consistent refinement solves for.
-- The toy keeps the structure and the symmetries of the real problem, but not its quantitative physics.
+- The toy keeps the structure and local coordinate symmetries of the real problem, but not its quantitative physics.
 
 ## Exercises
 

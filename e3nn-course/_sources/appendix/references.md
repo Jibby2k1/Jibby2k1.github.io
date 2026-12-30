@@ -1,7 +1,6 @@
 # References
 
-Works cited across the course. Each lesson also lists its own references at the end. The full bibliography lives
-in `course/references.bib`.
+Works cited across the course. Each lesson also lists its own references at the end. The [full rendered bibliography](https://www.raulv.dev/e3nn-course/appendix/references.html) is available online; the original BibTeX file is not included in the public teaching folder.
 
 The e3nn foundations come from the [MolSSI e3nn course](https://molssi-ai.github.io/e3nn-course/book/intro.html).
 The physics of suspensions and Stokes flow is covered by {cite}`happel1983low` and {cite}`guazzelli2011physical`.

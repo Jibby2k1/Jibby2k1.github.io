@@ -434,15 +434,14 @@
 No graphics background is needed.</p>
 <section id="install">
 <h2>1. Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
-<p>The course needs Python 3.10 or newer and a CPU. It does not need a GPU, a body-model licence or any download
-beyond the packages below.</p>
+<p>The original runnable course needs a supported Python version and a CPU. It does not need a GPU or a body-model licence. The commands below require a checkout of the private Avatar repository and its teaching helpers; those files are not distributed on this public website. You can follow the published code and recorded results here without setting up that checkout.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.8.0<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cpu
 pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>course/requirements.txt
 python<span class="w"> </span>course/tests/run_tests.py<span class="w">          </span><span class="c1"># about 5 seconds; every test should pass</span>
 </pre></div>
 </div>
-<p>Each lesson is a text notebook. Open the <code class="docutils literal notranslate"><span class="pre">.md</span></code> file in JupyterLab with jupytext installed, or convert it with
+<p>With access to that checkout, each lesson is a text notebook. Open the <code class="docutils literal notranslate"><span class="pre">.md</span></code> file in JupyterLab with jupytext installed, or convert it with
 <code class="docutils literal notranslate"><span class="pre">jupytext</span> <span class="pre">--to</span> <span class="pre">ipynb</span> <span class="pre">&lt;lesson&gt;.md</span></code>. To build the whole book, run <code class="docutils literal notranslate"><span class="pre">jupyter-book</span> <span class="pre">build</span> <span class="pre">course/</span></code>.</p>
 <p>Every lesson starts with the same hidden cell. It finds the <code class="docutils literal notranslate"><span class="pre">course_utils</span></code> package, imports it as <code class="docutils literal notranslate"><span class="pre">cu</span></code>, applies
 the figure style, limits PyTorch to four threads and seeds the random generator.</p>

@@ -561,8 +561,9 @@ receives:</p>
 \qquad S_j = \prod_{k \neq j,\ k \le M} \big(1 - \sigma w_k(j)\big),
 \]</div>
 <p>with <span class="math notranslate nohighlight">\(G\)</span> the screened one-sphere Stokes matrix of Lesson 01b and <span class="math notranslate nohighlight">\(\mathbf s_j\)</span> the slip of particle <span class="math notranslate nohighlight">\(j\)</span>.
-This target is a deterministic function of the model inputs, so any error that remains is a limit of the
-model’s structure, not missing information. The helper <code class="docutils literal notranslate"><span class="pre">course_utils.shielding.shielded_target</span></code> computes it
+This target is a deterministic function of the model inputs, so there is no missing-input error. Any irreducible
+approximation error is structural; error of a trained finite model can also reflect optimisation, data and
+generalisation. The helper <code class="docutils literal notranslate"><span class="pre">course_utils.shielding.shielded_target</span></code> computes it
 from <code class="docutils literal notranslate"><span class="pre">(scalars,</span> <span class="pre">e_j,</span> <span class="pre">x_fj)</span></code>. First we check that it is the toy’s rule, by comparing it with the NumPy
 implementation in <code class="docutils literal notranslate"><span class="pre">toy_data</span></code> applied to the same <span class="math notranslate nohighlight">\(M\)</span> particles:</p>
 <div class="cell docutils container">
@@ -628,10 +629,14 @@ PASS  per-neighbour contributions: max error 1.1e-16 (tol 1e-12)  [3 random perm
 \frac{\partial \mathbf m_j}{\partial (\boldsymbol\xi_k, \mathbf e_k, \mathbf x_{fk})} = 0 \quad (k \neq j).
 \]</div>
 <p>So <strong>deleting particle <span class="math notranslate nohighlight">\(k\)</span> removes <span class="math notranslate nohighlight">\(\mathbf m_k\)</span> from the sum and leaves every other message exactly as it
-was</strong>. In the shielded target, deleting <span class="math notranslate nohighlight">\(k\)</span> also <em>restores</em> the contributions <span class="math notranslate nohighlight">\(k\)</span> was shadowing. A pairwise
+was</strong>, provided the remaining input attributes stay fixed. This is a statement about the message map, not
+about physically removing a particle and recomputing its neighbours’ slip states or local volume fractions. In the shielded target, deleting <span class="math notranslate nohighlight">\(k\)</span> also <em>restores</em> the contributions <span class="math notranslate nohighlight">\(k\)</span> was shadowing. A pairwise
 model has no term that can do that. The best it can do is the closest sum of pair functions, which behaves
 roughly like an average attenuation for each pair geometry, averaged over all the places where other
 particles might be.</p>
+<p>We can test the total output as well as the individual messages. Any additive sum <span class="math notranslate nohighlight">\(F(A)=\sum_{j\in A}m_j\)</span> obeys</p>
+<div class="math notranslate nohighlight">\[F(\{j,k\})-F(\{j\})-F(\{k\})+F(\varnothing)=0.\]</div>
+<p>At fixed input attributes the shielding target instead gives <span class="math notranslate nohighlight">\(-\sigma(w_k(j)G_j\mathbf s_j+w_j(k)G_k\mathbf s_k)\)</span>, generally nonzero. If the two particles are collinear with the query and have slips in the same transverse direction, the terms have the same sign and cannot cancel. Thus no alternative additive message decomposition can reproduce this target on all such sets, not merely the particular contributions we chose.</p>
 <p>This holds for <strong>any weights</strong>, so we can check it on untrained models. We take one query point, pick the
 particle <span class="math notranslate nohighlight">\(k\)</span> whose removal changes the other contributions the most, and delete it.</p>
 <div class="cell docutils container">
