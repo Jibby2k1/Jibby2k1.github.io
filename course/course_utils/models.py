@@ -82,6 +82,11 @@ class MiniB(nn.Module):
     def messages(self,s,e,x):
         c=self.coefficients(s,e,x);return c[...,:1]*x+c[...,1:]*e
     def forward(self,s,e,x):return self.messages(s,e,x).sum(-2)
+    def attention_weights(self):
+        """Attention matrices from the most recent forward pass, one per block."""
+        weights=[blk.attn.last_weights for blk in self.blocks]
+        if any(w is None for w in weights):raise RuntimeError("Run a forward pass before inspecting attention weights")
+        return [w.detach() for w in weights]
 def param_count(model):return sum(p.numel() for p in model.parameters() if p.requires_grad)
 def augment(s,e,x,y):
     g,r=torch.linalg.qr(torch.randn(len(x),3,3,device=x.device,dtype=x.dtype));g=g*torch.sign(torch.diagonal(r,dim1=-2,dim2=-1)).unsqueeze(-2)

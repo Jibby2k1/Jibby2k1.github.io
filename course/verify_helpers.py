@@ -1,7 +1,8 @@
 """Small CPU smoke checks; use python verify_helpers.py from this folder."""
 import numpy as np
 import torch
-from course_utils import toy_data as td, models, attention, refinement, fixed_point, training, shielding, metrics
+import matplotlib.pyplot as plt
+from course_utils import toy_data as td, models, attention, refinement, fixed_point, training, shielding, metrics, plotting
 from course_utils.equivariance import check_equivariance, check_permutation, random_o3
 torch.manual_seed(2);torch.set_num_threads(1)
 s=td.make_snapshot(n_particles=16,box=6,seed=2)
@@ -18,6 +19,17 @@ data=td.make_dataset([s],n_points=32,M=8,state='true');args=tuple(data[k] for k 
 for model in [models.MiniA0(8,2).double(),models.PairMLP(8,2).double(),models.MiniB(8,2,2).double()]:
     check_equivariance(model,args,('scalar','vector','vector'))
     check_permutation(model,args)
+probe=models.MiniB(8,2,2).double()
+with torch.no_grad():probe(*args)
+weights=probe.attention_weights()
+assert len(weights)==2 and all(w.shape==(32,2,8,8) and not w.requires_grad and torch.allclose(w.sum(-1),torch.ones_like(w.sum(-1)),atol=1e-12) for w in weights)
+fig,ax=plotting.draw_vectors_2d({'x':np.array([1.,0.]),'y':np.array([0.,1.])})
+assert ax.get_xlim()[1]>1 and ax.get_ylim()[1]>1
+fig,ax=plotting.attention_heatmap(np.eye(2),xlabel='Key',ylabel='Query',cbar_label='Weight')
+assert (ax.get_xlabel(),ax.get_ylabel(),fig.axes[-1].get_ylabel())==('Key','Query','Weight')
+fig,ax=plotting.learning_curves({'one':[1.,2.,3.]})
+assert np.array_equal(ax.lines[0].get_xdata(),[1,2,3])
+plt.close('all')
 plain=models.MiniA0(8,2).double();e3=models.MiniA0E3nn(8,2).double();models.copy_parameters(plain,e3)
 assert torch.allclose(plain(*args),e3(*args),atol=1e-11,rtol=1e-11)
 q=torch.randn(2,4,5,dtype=torch.float64)

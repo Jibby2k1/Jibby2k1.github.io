@@ -1,4 +1,4 @@
-# Public teaching edition 0.1.1: accuracy and checks
+# Public teaching edition 0.1.2: accuracy and checks
 
 Checked 30 December 2026. These are synthetic teaching helpers reconstructed from the published e3nn lectures, not the original research source or a reproduction of the private CFD simulations. The website's historical figures and numerical tables have not been regenerated or re-labelled as results of this reconstructed code.
 
@@ -24,3 +24,12 @@ Published empirical guards remain intact. Some long lessons compare against the 
 - The public avatar site is explicitly a reading publication: no private Avatar helper/package is supplied. The secondary-motion lesson now states the damped semi-implicit Euler stability bound for its actual update, rather than the undamped bound, and the kinematic tree wording excludes the root from the parent requirement. We did not rerun the original private Avatar notebooks.
 
 The public reading pages retain their original design, interactive assets, saved code and outputs. Claims that depend on the unavailable original DNS or avatar artifacts remain attributed to the original reported experiments; this audit does not independently establish those numbers.
+
+
+## Follow-up helper interface checks (0.1.2)
+
+Lesson 05a inspects MiniB's per-block attention maps after a forward pass; that documented method was
+missing from the reconstructed helper. Added it using the actual cached attention matrices. Three plotting
+checks also exposed clipped vectors (axes scaled only around the arrow origins), dropped attention axis
+and colour-bar labels, and training curves starting at epoch zero rather than epoch one. These were
+corrected and regression-tested; the original website's plotted figures and saved outputs are unchanged.

@@ -53,15 +53,22 @@ def residual_plot(runs,ax=None,title='',**kwargs):
     ax.set(xlabel='iteration',ylabel='relative residual',title=title);ax.legend();return fig,ax
 def learning_curves(hists,ax=None,key='train',title='',**kwargs):
     fig,ax=_ax(ax)
-    for k,v in hists.items():ax.plot(v[key] if isinstance(v,dict) else v,label=k)
+    for k,v in hists.items():
+        loss=v[key] if isinstance(v,dict) else v
+        ax.plot(np.arange(1,len(loss)+1),loss,label=k)
     ax.set(xlabel='epoch',ylabel='MSE',title=title);ax.legend();return fig,ax
-def attention_heatmap(w,ax=None,labels=None,title='',vmin=0,vmax=None,colorbar=True,cmap=CMAP_SEQUENTIAL,**kwargs):
-    fig,ax=_ax(ax);im=ax.imshow(_np(w),vmin=vmin,vmax=vmax,cmap=cmap)
+def attention_heatmap(w,ax=None,labels=None,title='',vmin=0,vmax=None,colorbar=True,cmap=CMAP_SEQUENTIAL,
+                      xlabel='',ylabel='',cbar_label='',**kwargs):
+    fig,ax=_ax(ax);im=ax.imshow(_np(w),vmin=vmin,vmax=vmax,cmap=cmap,interpolation='nearest')
     if labels is not None:ax.set_xticks(range(len(labels)),labels);ax.set_yticks(range(len(labels)),labels)
-    if colorbar:fig.colorbar(im,ax=ax)
-    ax.set_title(title);return fig,ax
+    if colorbar:fig.colorbar(im,ax=ax,label=cbar_label)
+    ax.set(title=title,xlabel=xlabel,ylabel=ylabel);ax.grid(False);return fig,ax
 def draw_vectors_2d(vectors,ax=None,title='',**kwargs):
-    fig,ax=_ax(ax)
+    fig,ax=_ax(ax);limit=0.
     for i,(k,v) in enumerate(vectors.items()):
-        v=_np(v);ax.quiver(0,0,*v[:2],angles='xy',scale_units='xy',scale=1,color=PALETTE[i%len(PALETTE)],label=k)
-    ax.autoscale();ax.set_aspect('equal');ax.legend();ax.set_title(title);return fig,ax
+        v=_np(v);limit=max(limit,float(np.max(np.abs(v[:2]))))
+        ax.quiver(0,0,*v[:2],angles='xy',scale_units='xy',scale=1,color=PALETTE[i%len(PALETTE)],label=k)
+    # quiver autoscaling alone considers the arrow origins (all zero), not the ends.
+    limit=1.15*limit if limit>0 else 1.
+    ax.set(xlim=(-limit,limit),ylim=(-limit,limit),title=title)
+    ax.set_aspect('equal');ax.legend();return fig,ax
