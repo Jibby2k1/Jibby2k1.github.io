@@ -24,18 +24,6 @@
       "featured": true,
       "links": [
         {
-          "label": "GitHub",
-          "href": "https://github.com/Jibby2k1/KAM"
-        },
-        {
-          "label": "Research note (PDF)",
-          "href": "https://github.com/Jibby2k1/KAM/blob/main/Kernel_Adaptive_Memory_Research_Specification.pdf"
-        },
-        {
-          "label": "Benchmark scorecard",
-          "href": "https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md"
-        },
-        {
           "label": "First-principles course",
           "href": "https://www.raulv.dev/KAM/"
         }
@@ -163,8 +151,8 @@
               "heading": "November 2026 checkpoint · Grading mathematical equivalence",
               "body": [
                 "Our matched HiPerGator comparison reuses three KAM and three dot-attention adapters per frozen backbone. The KL weight was selected on separate development questions and held fixed. The full MATH-500 evaluation used one neutral prompt, greedy generation up to 1,024 tokens, and a shared symbolic equivalence grader that accepts different answer forms.",
-                "Both full-set KAM–dot intervals span zero. The Llama ranking differed by answer type on MATH-500. In a [balanced replication](https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATH_ANSWER_TYPES.md) on 478 disjoint questions, the KAM–dot gap was +1.67 points on integer answers and +0.14 on noninteger answers. The paired interval for the difference between those effects spans zero. The [full report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/FULL_MATH500.md) includes the original scores and reproducibility records.",
-                "A separate study on 512 unused GSM8K questions changed only the grader on the same marked Llama answers. Shared mathematical equivalence gave KAM 87.37% and dot 84.64%. Applying equivalence just to the marked line gave 86.20% and 84.18%. Strict marker and bare-number grading gave 53.45% and 58.92%. The [grading experiment](https://github.com/Jibby2k1/KAM/blob/main/docs/research/GSM8K_FORMAT_EFFECTS.md) isolates the effect of bare-number syntax."
+                "Both full-set KAM–dot intervals span zero. The Llama ranking differed by answer type on MATH-500. In a balanced replication on 478 disjoint questions, the KAM–dot gap was +1.67 points on integer answers and +0.14 on noninteger answers. The paired interval for the difference between those effects spans zero.",
+                "A separate study on 512 unused GSM8K questions changed only the grader on the same marked Llama answers. Shared mathematical equivalence gave KAM 87.37% and dot 84.64%. Applying equivalence just to the marked line gave 86.20% and 84.18%. Strict marker and bare-number grading gave 53.45% and 58.92%. The grading experiment isolates the effect of bare-number syntax."
               ],
               "breakdown": [
                 { "label": "SmolLM2, KL weight 4", "text": "22.80% untouched, 23.53% KAM, 22.80% dot. The paired KAM–dot difference was +0.73 percentage points." },
@@ -175,26 +163,30 @@
               "heading": "When early stopping lowers GPU time",
               "body": [
                 "A fixed repetition rule stops a response at token 384 when its recent text repeats heavily. A replay across the 478-item balanced MATH cohort preserved every previously verified answer across the three Llama adapter seeds.",
-                "On a separate measured HPG RTX PRO 6000 profile, the rule shortened three requests for each adapter in the same 48-request panel. At batch size eight, the measured elapsed time decreased by 12.95% for KAM and 24.10% for dot. One KAM batch and two dot batches got shorter because a fixed batch runs until the longest remaining request finishes. The [timing report and figure](https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATH_DECODING_DIAGNOSTICS.md#measured-latency-at-small-batch-widths) show the individual batch lengths and the separate singleton results."
+                "On a separate measured HPG RTX PRO 6000 profile, the rule shortened three requests for each adapter in the same 48-request panel. At batch size eight, the measured elapsed time decreased by 12.95% for KAM and 24.10% for dot. One KAM batch and two dot batches got shorter because a fixed batch runs until the longest remaining request finishes. Singleton requests were measured separately."
               ]
             },
             {
               "heading": "When evidence order changes the result",
               "body": [
                 "In a HiPerGator study on 168 MuSiQue questions, each Llama adapter saw two plausible earlier passages and two possible endpoints. With the verified earlier passage first, dot led by 11.31 percentage points on independent choices in both endpoint orders. Moving it to the second slot gave KAM an 8.33-point lead with the same evidence.",
-                "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct. The [matched evidence report](https://github.com/Jibby2k1/KAM/blob/main/docs/research/PRETRAINED_ENDPOINT_CHOICE.md#both-earlier-passages-visible) shows the paired results and the scope of the two-pass rule.",
-                "Choosing the earlier passage first restored much of the order consistency for both adapters. A separate [TabMWP study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/TABMWP_ARCHIVE_NOISE.md) found that putting a plausible archived table nearest the question reduced KAM from 64.06% to 38.02% and dot from 65.10% to 36.46%. On a 94-question subset at the same input length, a different-topic archive recovered 28.01 points for KAM and 22.70 for dot. Together the studies motivate testing explicit source selection and measuring its end-to-end cost."
+                "Across all four independent presentations, KAM got 12.90% and dot got 17.86%. Combining mirrored A/B logit margins gave 71.63% for KAM and 73.61% for dot when both early orders had to be correct.",
+                "Choosing the earlier passage first restored much of the order consistency for both adapters. A separate TabMWP study found that putting a plausible archived table nearest the question reduced KAM from 64.06% to 38.02% and dot from 65.10% to 36.46%. On a 94-question subset at the same input length, a different-topic archive recovered 28.01 points for KAM and 22.70 for dot. Together the studies motivate testing explicit source selection and measuring its end-to-end cost."
               ]
             },
             {
               "heading": "What fits under a 60 ms routing deadline?",
               "body": [
-                "On 128 fresh MuSiQue questions from the benchmark’s published training split, we timed retrieval choices on HPG with a fixed set of passages. A question counted as solved only if all four passage placements were correct and each decision took at most 60 ms. Choosing one earlier passage with BM25 and scoring both endpoint orders in one launch solved 78.39% for KAM, 82.55% for dot and 89.84% for untouched Llama. At 40 ms, one endpoint view solved more questions. The [live routing study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/OVERNIGHT_ROUTING.md#mirroring-with-a-shorter-context) reports the full latency and accuracy comparison.",
-                "On 128 fresh TabMWP questions, selecting the current table by its supplied record ID gave 50.78% verified accuracy for KAM and 49.48% for dot. Reading both tables with the archive nearest the question gave 27.86% and 24.48%. The [source-selection study](https://github.com/Jibby2k1/KAM/blob/main/docs/research/OVERNIGHT_ROUTING.md#fresh-tabmwp-results) measures the gain available when the source ID is known."
+                "On 128 fresh MuSiQue questions from the benchmark’s published training split, we timed retrieval choices on HPG with a fixed set of passages. A question counted as solved only if all four passage placements were correct and each decision took at most 60 ms. Choosing one earlier passage with BM25 and scoring both endpoint orders in one launch solved 78.39% for KAM, 82.55% for dot and 89.84% for untouched Llama. At 40 ms, one endpoint view solved more questions.",
+                "On 128 fresh TabMWP questions, selecting the current table by its supplied record ID gave 50.78% verified accuracy for KAM and 49.48% for dot. Reading both tables with the archive nearest the question gave 27.86% and 24.48%. The source-selection study measures the gain available when the source ID is known."
               ]
             }
           ],
           "faq": [
+            {
+              "q": "Is the code public?",
+              "a": "Not at the moment. The repository is private for now; the method, the results, and the first-principles course are public."
+            },
             {
               "q": "Does KAM beat a transformer?",
               "a": "No general advantage has been established. The first matched grid favored dot-product attention on most tasks, and the one underpowered pilot that favored sparse KAM (three seeds, p = 0.25) was filed as diagnostic only. The follow-up confirmation is described in the repo's later documents as not meeting its primary gate. The program's decision memo still reads \"no promotion decision.\""

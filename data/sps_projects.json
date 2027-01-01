@@ -792,9 +792,9 @@
         "Digital-twin research"
       ],
       "meta": "IEEE SPS @ UF · app systems · biomechanics",
-      "desc": "A co-founded, local-first training and progress app for lifters: on-device logging, optional cloud or on-device language models under strict contracts, and a biomechanics research spine that says what it will not claim.",
+      "desc": "A local-first training and progress app for lifters, and past work of mine on its science and engineering side: on-device logging, optional cloud or on-device language models under strict contracts, and a biomechanics research spine that says what it will not claim.",
       "featured": false,
-      "kicker": "Co-founded app",
+      "kicker": "Past team project",
       "links": [
         {
           "label": "Ora website",
@@ -803,9 +803,9 @@
       ],
       "details": {
         "overview": "Ora is a training and progress app for lifters that keeps core records in an on-device SQLite database and opens without an account, cloud key, or Firebase. The coach drafts one change to today's session with one reason and a confidence level, and nothing changes until the lifter applies it. Beside the app sit two research packages: one with a deterministic planar mechanics engine and an explicit wall of allowed and barred outputs, and a finite-element muscle-tendon-bone demonstrator run as a contract-and-decision-log research loop.",
-        "status": "Private beta (waitlist on the public site, live at oracoach.app since June 2026; current version deployed 2026-06-22, last updated 2026-07-18); last app commit 2026-08-17; research packages active through 2026-09-05.",
+        "status": "Past project; I no longer work on Ora. My last work was on the research packages, through 2026-09-05, and this page describes the codebase as it stood then. Orbi Labs LLC released the app for iPhone in December 2026.",
         "collaborators": [
-          "The Ora team at IEEE SPS @ UF — co-founded with a small student team"
+          "The Ora student team at IEEE SPS @ UF"
         ],
         "stack": [
           "Flutter + Dart",
@@ -840,7 +840,7 @@
             {
               "heading": "What Ora is",
               "body": [
-                "Ora started in January 2026 as an IEEE SPS @ UF team project and has become a co-founded app in private beta. The shell has four surfaces — Training, Diet, Progress, and Hub — and a floating input hub called the **Ora Orb** that gives camera, upload, microphone, and text entry from anywhere in the app. Training covers programs, day selection, live session logging with a rest timer and next-set targets, and exercise sheets with technique, safety, and personal history. Diet is deliberately basic logging: search, barcode scan, recipes, and step-calorie carryover. Progress is a weekly review built around estimated one-rep max (e1RM) trends, hard sets per muscle, and weekly volume.",
+                "Ora started in January 2026 as an IEEE SPS @ UF team project. I no longer work on it, and this page describes the codebase as it stood in September 2026, so the current app may differ. The shell has four surfaces — Training, Diet, Progress, and Hub — and a floating input hub called the **Ora Orb** that gives camera, upload, microphone, and text entry from anywhere in the app. Training covers programs, day selection, live session logging with a rest timer and next-set targets, and exercise sheets with technique, safety, and personal history. Diet is deliberately basic logging: search, barcode scan, recipes, and step-calorie carryover. Progress is a weekly review built around estimated one-rep max (e1RM) trends, hard sets per muscle, and weekly volume.",
                 "The coach follows one rule from the public site: it drafts a change to today's session with one reason and a confidence level, and nothing changes until you apply it. Estimates are labeled as estimates and missing data is shown before a recommendation rather than hidden behind one."
               ],
               "breakdown": [
@@ -904,14 +904,14 @@
             {
               "heading": "My role and the team",
               "body": [
-                "Ora is co-founded with a small student team from the IEEE SPS @ UF chapter, and the app is a team effort. My own workstreams are machine learning — how voice, cloud, and on-device models may touch training data — the coach experience, and the two mechanics and digital-twin research packages, which I authored. The public site, a separate public repository, carries the positioning and privacy copy this page quotes."
+                "Ora began as a student team project at the IEEE SPS @ UF chapter, and the app was a team effort. I pushed hardest on the science and engineering side rather than the user experience: machine learning — how voice, cloud, and on-device models may touch training data — the logic behind the coach, and the two mechanics and digital-twin research packages, which I authored. The public site's positioning and privacy copy quoted on this page dates from the same period."
               ]
             },
             {
               "heading": "Where it stands",
               "body": [
-                "Ora is in private beta with a waitlist on the public site, which has been live at oracoach.app since June 2026; the current version was deployed 2026-06-22 and last updated 2026-07-18. The site lists voice logging as upcoming for beta users even though the on-device pipeline described here is in the codebase, and it is explicit that the app does not analyze form from video. The last commit touching the Flutter app on my working branch is 2026-08-17.",
-                "Since mid-August the activity has been the research packages: canonical-msk-twin's contract and decision log ran through 2026-09-05. None of the mechanics or twin results are published, and the honest framing is that they are structural benchmarks with no validation claim. Nothing here is a medical device, and the site says so."
+                "I no longer work on Ora. The last commit touching the Flutter app on my working branch is 2026-08-17, when the app was in private beta. Orbi Labs LLC released it for iPhone in December 2026; for what it does today, see oracoach.app.",
+                "From mid-August my work was on the research packages: canonical-msk-twin's contract and decision log ran through 2026-09-05. None of the mechanics or twin results are published, and the honest framing is that they are structural benchmarks with no validation claim. Nothing here is a medical device, and the site says so."
               ]
             }
           ],

@@ -156,7 +156,7 @@ const trackMeta = {
     label: 'IEEE SPS @ UF',
     name: 'IEEE SPS & independent projects',
     kicker: 'IEEE Signal Processing Society at UF · independent work',
-    description: 'Workshops, student research projects, and open-source systems through IEEE SPS at UF, alongside the apps and tools I build independently: Ora, Gradus, and Media Cull Suite.'
+    description: 'Workshops, student research projects, and open-source systems through IEEE SPS at UF, alongside other apps and tools I have worked on: Gradus, Media Cull Suite, and Ora.'
   }
 };
 
@@ -876,7 +876,7 @@ async function main() {
       slug: 'ora',
       icon: 'assets/img/projects/ora-mark.webp',
       url: 'https://oracoach.app/',
-      label: 'Co-founded app',
+      label: 'Past team project',
       description: 'A local-first training and progress app for lifters: fast set logging, a coach that drafts one change with its confidence, and a biomechanics research spine beside the app.'
     },
     {
