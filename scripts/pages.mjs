@@ -110,7 +110,7 @@ export function aboutPage({ imgTag, orgList, affiliationMarks, about, escapeHtml
       <article class="card reveal">
         <h3>Education</h3>
         <p><strong>University of Florida</strong> — Ph.D., Electrical &amp; Computer Engineering (expected 2030)</p>
-        <p style="margin-top:10px;"><strong>University of Florida</strong> — B.S., Electrical &amp; Computer Engineering (2020–2025)</p>
+        <p style="margin-top:10px;"><strong>University of Florida</strong> — B.S., Computer Engineering (2020–2025)</p>
         <p style="margin-top:10px;"><strong>Doral Academy Charter School</strong> — STEM diploma (2013–2020)</p>
         <div class="meta">Concentration: analysis, signal processing, and machine learning</div>
       </article>
@@ -214,7 +214,7 @@ export function cvPage({ escapeHtml, awards }) {
       <article class="card reveal">
         <ul class="cv-list">
           <li><strong>Ph.D., Electrical &amp; Computer Engineering</strong> — University of Florida, Gainesville, FL (expected 2030). Concentration: analysis, signal processing, and machine learning.</li>
-          <li><strong>B.S., Electrical &amp; Computer Engineering</strong> — University of Florida (2020–2025)</li>
+          <li><strong>B.S., Computer Engineering</strong> — University of Florida (2020–2025)</li>
           <li><strong>STEM diploma</strong> — Doral Academy Charter School (2013–2020)</li>
         </ul>
       </article>
@@ -247,7 +247,7 @@ export function cvPage({ escapeHtml, awards }) {
         <h3>IEEE Signal Processing Society at UF</h3>
         <div class="meta">Chapter President, 2026–2027 · workshops, prototypes, and open-source systems · since 2024</div>
         <ul class="cv-list">
-          <li>Built and taught the chapter's public workshop curriculum: 87 Jupyter workshops (258 half-hour sessions) across 12 topics from real analysis and DSP to machine learning, GPU and FPGA systems, and a full-system capstone; every notebook opens in Google Colab. <a href="https://github.com/Jibby2k1/SPS_Curriculum" target="_blank" rel="noreferrer">github.com/Jibby2k1/SPS_Curriculum</a></li>
+          <li>Built the chapter's public workshop curriculum: 87 Jupyter workshops (85 written by me; 70 verified, 17 still drafts) in 258 sessions of 30–40 minutes across 12 topics from real analysis and DSP to machine learning, GPU and FPGA systems, and a full-system capstone; every notebook opens in Google Colab. <a href="https://github.com/Jibby2k1/SPS_Curriculum" target="_blank" rel="noreferrer">github.com/Jibby2k1/SPS_Curriculum</a></li>
           <li>Designed and taught the "Foundations of Signal Processing" workshop series connecting analysis, probability, and machine learning to applied signal-processing case studies (recorded at the DSI Spring Symposium 2025).</li>
           <li>Chartered and advised student research projects including Aude (audio scene analysis), Vie (video scene analysis), and Ergo (EMG/EEG acquisition), each run with a charter, issue-driven workflow, and review-gated merges.</li>
           <li>Redesigned and maintain the chapter website (React, TypeScript, Vite; GitHub Pages) with content kept as typed data so future boards can edit without touching components. <a href="https://ieee-sps-uf.raulv.dev/" target="_blank" rel="noreferrer">ieee-sps-uf.raulv.dev</a></li>
@@ -260,9 +260,9 @@ export function cvPage({ escapeHtml, awards }) {
       <article class="card reveal">
         <ul class="cv-list">
           <li><strong>Gradus</strong> — a reasoning-mastery platform for rigorous STEM courses (Flutter; web, Android, iOS). Concept-graph courses with author-defined fail points, deterministic grading with no runtime language-model grading, prerequisite repair, and transfer checks. Closed beta with a public demo. <a href="https://gradus.raulv.dev/" target="_blank" rel="noreferrer">gradus.raulv.dev</a></li>
-          <li><strong>Ora</strong> — a local-first training and progress app for lifters, co-founded with a small student team. My work: the machine-learning and coach-experience layers and the biomechanics research packages beside the app. <a href="https://oracoach.app/" target="_blank" rel="noreferrer">oracoach.app</a></li>
+          <li><strong>Ora</strong> — a local-first training and progress app for lifters that began as an IEEE SPS @ UF student team project. Past work on the science and engineering side: the machine-learning and coach layers and the biomechanics research packages beside the app. <a href="https://oracoach.app/" target="_blank" rel="noreferrer">oracoach.app</a></li>
           <li><strong>Media Cull Suite</strong> — local-first photo and video culling tools (Python, FastAPI, React) that rank a shoot, learn the photographer's taste, and feed a capture recipe back to the camera over the Sony Camera Remote SDK.</li>
-          <li><strong>Kernel Adaptive Memory</strong> — public research code and experiment infrastructure for a six-phase, preregistered study of persistent kernel memory in sequence models, run on UF HiPerGator. <a href="https://github.com/Jibby2k1/KAM" target="_blank" rel="noreferrer">github.com/Jibby2k1/KAM</a></li>
+          <li><strong>Kernel Adaptive Memory</strong> — research code and experiment infrastructure for a six-phase, preregistered study of persistent kernel memory in sequence models, run on UF HiPerGator. Code is private for now. <a href="projects/kernel-adaptive-memory.html">Project page</a></li>
         </ul>
       </article>
     </section>
@@ -340,7 +340,7 @@ export function cvPage({ escapeHtml, awards }) {
       <article class="card reveal">
         <h3>Official UF mentions</h3>
         <ul class="cv-list">
-          <li><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">UF AI biography</a> — HiPerGator Early Career Award profile.</li>
+          <li><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">UF AI award listing</a> — HiPerGator Early Career Award, 2025.</li>
           <li><a href="https://ece.ufl.edu/2025/11/10/uf-student-hackers-enter-platos-cave-for-first-place-win/" target="_blank" rel="noreferrer">UF student hackers enter 'Plato's Cave' for first-place win</a> — UF ECE coverage.</li>
           <li><a href="https://www.ufdsi.com/symposium" target="_blank" rel="noreferrer">DSI Spring Symposium 2025</a> — workshop talk context.</li>
         </ul>
@@ -411,10 +411,10 @@ export function contactPage({ site, escapeHtml }) {
         <p class="section-subtitle reveal">If you need to confirm you are looking at the right Raul Valle, these official University of Florida references are the shortest path.</p>
         <div class="grid two">
           <article class="card reveal">
-  <h3>UF AI biography</h3>
-  <p>Official University of Florida profile for the HiPerGator Early Career Award.</p>
+  <h3>UF AI award listing</h3>
+  <p>Official University of Florida list of AI award winners, including the 2025 HiPerGator Early Career Award.</p>
   <div class="cta-row">
-    <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">Open UF AI bio</a>
+    <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">Open UF AI awards</a>
   </div>
 </article><article class="card reveal">
   <h3>UF ECE news</h3>

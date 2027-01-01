@@ -20,7 +20,7 @@ takeaways:
   - Moving a quantity across the wall is a reviewed decision with a named validation bar, and an audit showed the nine barred outputs need at least three different bars.
   - A conservation check that only tests where a term vanishes cannot see that term; a sub-interval work-energy check caught a bug the endpoint check had passed.
 ---
-The mechanics engine inside Ora, the training app I co-founded with a small student team, answers one narrow question: given two exercise setups, how does the joint moment differ across the range of motion? It is a deterministic, planar, quasi-static solver: not a muscle model, not an injury model, not a clinician. The design problem I care about most is making that sentence true in code, not only in a README.
+The mechanics engine I built for Ora, a training app that began as a student team project, answers one narrow question: given two exercise setups, how does the joint moment differ across the range of motion? It is a deterministic, planar, quasi-static solver: not a muscle model, not an injury model, not a clinician. The design problem I care about most is making that sentence true in code, not only in a README.
 
 ## Two enums, one wall
 

@@ -23,7 +23,7 @@ takeaways:
 ---
 Kernel Adaptive Memory (KAM) started as a bridge between two things I like: kernel least-mean-squares filters, which predict with localized basis functions and adapt cheaply online, and Transformers, which learn context-dependent routing. The first version replaced dot-product attention with a radial kernel score under a learned metric, added a bank of persistent support vectors, and kept a normalized least-mean-squares (NLMS) readout for adaptation after a distribution shift.
 
-I liked the idea enough to distrust myself with it. So I ran it the way a clinical trial is run: every phase got a written brief, a set of validity checks that had to pass before anyone was allowed to interpret anything, and a decision memo mapping each possible outcome to an action. The [repository is public](https://github.com/Jibby2k1/KAM), and by August it held 34 commits, 19 briefs and memos for the phases, and 82 report files. Most of them say some version of "not established."
+I liked the idea enough to distrust myself with it. So I ran it the way a clinical trial is run: every phase got a written brief, a set of validity checks that had to pass before anyone was allowed to interpret anything, and a decision memo mapping each possible outcome to an action. The repository is private for now; by August it held 34 commits, 19 briefs and memos for the phases, and 82 report files. Most of them say some version of "not established."
 
 ## Phase I: the grid I was sure would work
 

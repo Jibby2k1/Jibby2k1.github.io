@@ -16,7 +16,7 @@ Use this file as the primary entry point for LLM-assisted browsing of this site.
 
 - [SmartDATA Lab — Physics & simulation](https://www.raulv.dev/research-physics.html): Current research on machine-learning surrogates for computational fluid dynamics.
 - [Computational NeuroEngineering Lab](https://www.raulv.dev/research-cnel.html): Work related to neuroengineering and lab activity.
-- [IEEE SPS at UF & independent projects](https://www.raulv.dev/research-sps.html): Chapter workshop curriculum, student research projects, the chapter website, and independently built apps and tools (Ora, Gradus, Media Cull Suite).
+- [IEEE SPS at UF & independent projects](https://www.raulv.dev/research-sps.html): Chapter workshop curriculum, student research projects, the chapter website, and other apps and tools (Gradus, Media Cull Suite, and past work on Ora).
 
 ## Secondary Archives
 
