@@ -247,7 +247,7 @@ export function cvPage({ escapeHtml, awards }) {
         <h3>IEEE Signal Processing Society at UF</h3>
         <div class="meta">Chapter President, 2026–2027 · workshops, prototypes, and open-source systems · since 2024</div>
         <ul class="cv-list">
-          <li>Built and taught the chapter's public workshop curriculum: 87 Jupyter workshops (258 half-hour sessions) across 12 topics from real analysis and DSP to machine learning, GPU and FPGA systems, and a full-system capstone; every notebook opens in Google Colab. <a href="https://github.com/Jibby2k1/SPS_Curriculum" target="_blank" rel="noreferrer">github.com/Jibby2k1/SPS_Curriculum</a></li>
+          <li>Built the chapter's public workshop curriculum: 87 Jupyter workshops (85 written by me; 70 verified, 17 still drafts) in 258 sessions of 30–40 minutes across 12 topics from real analysis and DSP to machine learning, GPU and FPGA systems, and a full-system capstone; every notebook opens in Google Colab. <a href="https://github.com/Jibby2k1/SPS_Curriculum" target="_blank" rel="noreferrer">github.com/Jibby2k1/SPS_Curriculum</a></li>
           <li>Designed and taught the "Foundations of Signal Processing" workshop series connecting analysis, probability, and machine learning to applied signal-processing case studies (recorded at the DSI Spring Symposium 2025).</li>
           <li>Chartered and advised student research projects including Aude (audio scene analysis), Vie (video scene analysis), and Ergo (EMG/EEG acquisition), each run with a charter, issue-driven workflow, and review-gated merges.</li>
           <li>Redesigned and maintain the chapter website (React, TypeScript, Vite; GitHub Pages) with content kept as typed data so future boards can edit without touching components. <a href="https://ieee-sps-uf.raulv.dev/" target="_blank" rel="noreferrer">ieee-sps-uf.raulv.dev</a></li>
@@ -340,7 +340,7 @@ export function cvPage({ escapeHtml, awards }) {
       <article class="card reveal">
         <h3>Official UF mentions</h3>
         <ul class="cv-list">
-          <li><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">UF AI biography</a> — HiPerGator Early Career Award profile.</li>
+          <li><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">UF AI award listing</a> — HiPerGator Early Career Award, 2025.</li>
           <li><a href="https://ece.ufl.edu/2025/11/10/uf-student-hackers-enter-platos-cave-for-first-place-win/" target="_blank" rel="noreferrer">UF student hackers enter 'Plato's Cave' for first-place win</a> — UF ECE coverage.</li>
           <li><a href="https://www.ufdsi.com/symposium" target="_blank" rel="noreferrer">DSI Spring Symposium 2025</a> — workshop talk context.</li>
         </ul>
@@ -411,10 +411,10 @@ export function contactPage({ site, escapeHtml }) {
         <p class="section-subtitle reveal">If you need to confirm you are looking at the right Raul Valle, these official University of Florida references are the shortest path.</p>
         <div class="grid two">
           <article class="card reveal">
-  <h3>UF AI biography</h3>
-  <p>Official University of Florida profile for the HiPerGator Early Career Award.</p>
+  <h3>UF AI award listing</h3>
+  <p>Official University of Florida list of AI award winners, including the 2025 HiPerGator Early Career Award.</p>
   <div class="cta-row">
-    <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">Open UF AI bio</a>
+    <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">Open UF AI awards</a>
   </div>
 </article><article class="card reveal">
   <h3>UF ECE news</h3>

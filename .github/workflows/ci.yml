@@ -63,10 +63,14 @@ jobs:
       - name: Discoverability gate (titles, canonicals, sitemap, JSON-LD)
         run: node scripts/check-seo.mjs
 
+      # Run the browser checks even when an earlier gate fails, so one red gate
+      # cannot hide the results of the others.
       - name: Smoke test (console errors, reveal, lightbox, theme)
+        if: ${{ !cancelled() }}
         run: node scripts/smoke.mjs
 
       - name: Accessibility scan (axe-core)
+        if: ${{ !cancelled() }}
         run: node scripts/check-a11y.mjs
 
   lighthouse:

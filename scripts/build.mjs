@@ -723,7 +723,7 @@ function outputsSection({ includeIntro = false } = {}) {
         <h3>UF coverage and recognition</h3>
         <p>University pages connect the work to UF AI, UF ECE, and public award context.</p>
         <div class="cta-row">
-          <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">UF AI bio</a>
+          <a class="btn primary" href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">UF AI award listing</a>
           <a class="btn" href="https://ece.ufl.edu/2025/11/10/uf-student-hackers-enter-platos-cave-for-first-place-win/" target="_blank" rel="noreferrer">UF ECE news</a>
         </div>
       </article>
@@ -1016,7 +1016,7 @@ async function main() {
           </div>
         </div>
         <figure class="hero-portrait reveal">
-          ${imgTag('assets/img/me/portrait-680.webp', { alt: 'Portrait of Raul Valle', eager: true })}
+          ${imgTag('assets/img/me/portrait-680.webp', { alt: 'Raul Valle with Jensen Huang at the Malachowsky Hall grand opening, University of Florida', eager: true })}
         </figure>
       </section>
 
@@ -1040,7 +1040,7 @@ async function main() {
           <dl class="kv kv-links">
             <div class="kv-row"><dt class="kv-key">Citations</dt><dd class="kv-val"><a href="https://scholar.google.com/citations?user=v5_9hm8AAAAJ&amp;hl=en" target="_blank" rel="me noreferrer">Google Scholar</a> · <a href="https://orcid.org/0009-0004-0487-0086" target="_blank" rel="me noreferrer">ORCID</a></dd></div>
             <div class="kv-row"><dt class="kv-key">Code</dt><dd class="kv-val"><a href="https://github.com/Jibby2k1" target="_blank" rel="me noreferrer">GitHub</a></dd></div>
-            <div class="kv-row"><dt class="kv-key">University</dt><dd class="kv-val"><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/biography/raul-valle.html" target="_blank" rel="noreferrer">UF AI bio</a> · <a href="https://ece.ufl.edu/2025/11/10/uf-student-hackers-enter-platos-cave-for-first-place-win/" target="_blank" rel="noreferrer">UF ECE news</a></dd></div>
+            <div class="kv-row"><dt class="kv-key">University</dt><dd class="kv-val"><a href="https://ai.ufl.edu/ai-university/ai-faculty-awards/" target="_blank" rel="noreferrer">UF AI award listing</a> · <a href="https://ece.ufl.edu/2025/11/10/uf-student-hackers-enter-platos-cave-for-first-place-win/" target="_blank" rel="noreferrer">UF ECE news</a></dd></div>
             <div class="kv-row"><dt class="kv-key">Talks</dt><dd class="kv-val"><a href="https://www.youtube.com/watch?v=yuJaMaA18js" target="_blank" rel="noreferrer">Foundations of Signal Processing (video)</a></dd></div>
             <div class="kv-row"><dt class="kv-key">Chapter</dt><dd class="kv-val"><a href="https://ieee-sps-uf.raulv.dev/" target="_blank" rel="noreferrer">IEEE SPS @ UF</a></dd></div>
           </dl>

@@ -476,6 +476,10 @@
       "featured": true,
       "links": [
         {
+          "label": "Paper (arXiv)",
+          "href": "https://arxiv.org/abs/2603.23526"
+        },
+        {
           "label": "GitHub",
           "href": "https://github.com/matheusmaldaner/PlatosCave"
         }
